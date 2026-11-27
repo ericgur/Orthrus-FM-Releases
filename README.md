@@ -38,8 +38,7 @@ GitHub for the latest release; "Update Now" downloads it, closes the program, re
 starts the new version (portable packages, the Windows installer's per-user folder and an app
 anywhere you can write; a Linux .deb is updated by hand). The releases are in the public
 repository [Orthrus-FM-Releases](https://github.com/ericgur/Orthrus-FM-Releases), so no GitHub
-account or access token is needed (Options > Misc > GitHub access token is only for releases in a
-private repository). To build from source, see DEVELOPMENT.md in the source
+account is needed. To build from source, see DEVELOPMENT.md in the source
 repository.
 
 ## Using Orthrus-FM
