@@ -1,0 +1,125 @@
+# Orthrus-FM
+
+> This repository publishes the Orthrus-FM packages ([releases](https://github.com/ericgur/Orthrus-FM-Releases/releases)) and this
+> guide. The source code and the development documents are in a separate, private repository.
+
+A fast, keyboard-driven, cross-platform dual-panel file manager in the spirit of Total Commander,
+for Windows, macOS and Linux. Written in C++20 with Qt 6.
+
+> Status: early development. The long-term goal is feature parity with
+> Total Commander; see the feature inventory, the roadmap
+> and the [changelog](https://github.com/ericgur/Orthrus-FM-Releases/releases) for what each version brought.
+
+## Installing
+
+Downloads are on the [releases page](https://github.com/ericgur/Orthrus-FM-Releases/releases). Every
+platform has a **portable** package (unpack and run; nothing else to install) and an
+**installer**:
+
+| Platform | Portable | Installer |
+|---|---|---|
+| Windows 10/11 x64 | `OrthrusFM-<version>-windows-x64.zip`: unpack anywhere, start `OrthrusFM.exe` | `OrthrusFM-<version>-windows-x64-setup.exe`: installs for the current user (no administrator rights), with Start menu entry and uninstaller; run over an existing installation, it updates it without any questions (a running Orthrus-FM is closed) and says when it is done |
+| macOS 13+ (Apple Silicon) | `OrthrusFM-<version>-macos-arm64.zip`: unpack, move `OrthrusFM.app` where you like | `.dmg` (drag `OrthrusFM.app` to Applications) or `.pkg` (installs into Applications) |
+| Linux x64 | `OrthrusFM-<version>-linux-x64.zip`: unpack, start `OrthrusFM/OrthrusFM`; Qt and the other libraries are included | `sh OrthrusFM-<version>-linux-x64-setup.sh`: installs into `~/.local/opt/Orthrus-FM` with a menu entry and `~/.local/bin/orthrus-fm` (as root: `/opt/Orthrus-FM`); `--uninstall` removes it |
+
+First start of a download:
+
+- **Windows**: the program is not code-signed, so SmartScreen may warn: "More info" > "Run anyway".
+- **macOS**: the app is ad-hoc signed only (no Apple Developer ID, not notarized). Open it the
+  first time with Control-click > Open, or remove the quarantine flag:
+  `xattr -dr com.apple.quarantine /Applications/OrthrusFM.app`.
+- **Linux**: the portable build needs a C library (glibc) at least as new as the one of the
+  build machine (Ubuntu 26.04 for the published packages). It brings Qt and its libraries but
+  uses what every desktop has from the system (GLib, GTK, fontconfig, X11/Wayland, CUPS,
+  libproxy); the setup script names any that are missing.
+
+**Updates**: every 7 days (Options > Misc) and with Help > Check for Updates, Orthrus-FM asks
+GitHub for the latest release; "Update Now" downloads it, closes the program, replaces it and
+starts the new version (portable packages, the Windows installer's per-user folder and an app
+anywhere you can write; a Linux .deb is updated by hand). The releases are in the public
+repository [Orthrus-FM-Releases](https://github.com/ericgur/Orthrus-FM-Releases), so no GitHub
+account or access token is needed (Options > Misc > GitHub access token is only for releases in a
+private repository). To build from source, see DEVELOPMENT.md in the source
+repository.
+
+## Using Orthrus-FM
+
+Orthrus-FM works like Total Commander: two file panels side by side, the active one is the
+**source** and the other the **target**. If you know TC, the keys are the same.
+
+- **Moving around**: arrow keys, Home/End, Enter opens a folder or file, Backspace goes up, Tab
+  switches panels; Alt+F1 / Alt+F2 open the drive list, Ctrl+D the directory hotlist, Alt+Down
+  the history, Ctrl+T a new folder tab.
+- **Selecting**: Insert or Space marks files, Num+ / Num- / Num* mark by pattern, Ctrl+A marks all;
+  with the option "Mark with the right mouse button", holding the right button opens the context
+  menu.
+- **File operations**: F3 view (Lister), F4 edit, F5 copy, F6 move/rename, F7 new folder,
+  F8 delete (to the trash; Shift+F8 permanently), Shift+F6 rename in place, Ctrl+M Multi-Rename
+  Tool, Alt+F5 pack, Alt+F9 unpack, Alt+F7 find files, Ctrl+F FTP/SFTP. In the F5/F6 dialog and
+  the Multi-Rename Tool, Enter starts (the Multi-Rename Tool closes when it is done).
+- **Quick search**: by default Ctrl+Alt+letters (TC's default) jump to matching names, plain
+  letters go to the command line at the bottom; Options > Quick Search offers Alt+letters or plain
+  letters. Ctrl+S filters the list (the filter mode stays on until switched off).
+- **Names to the clipboard**: Ctrl+Shift+Up copies the name under the cursor, Ctrl+Alt+Shift+Up
+  its base name without extension.
+- **Commands everywhere**: every menu item is a named command (`cm_Copy`, ...) that can be typed in
+  the command line, put on the button bar or given another key (Configuration > Options > Misc).
+  Help > Keyboard lists all keys.
+- **macOS keys**: by default TC's Ctrl is the Control key (⌃) and Alt the Command key (⌘), as on a
+  PC keyboard and as VNC viewers send them, so no key needs Option; Options > Misc offers
+  Command-based layouts instead (applies at the next start).
+- **Look**: Configuration > Options > Colors chooses light, dark or the system's mode and the
+  theme: the native look or the Orthrus look, which is the same on every platform (the default
+  on Linux).
+- **Languages**: English, German, French, Spanish, Hebrew, Japanese, Traditional and Simplified
+  Chinese (Options > Language, from the next start).
+
+### Settings
+
+- Settings are INI files: `%APPDATA%\ericgur\OrthrusFM.ini` on Windows,
+  `~/.config/ericgur/OrthrusFM.ini` on macOS and Linux.
+- **Portable use**: an `OrthrusFM.ini` next to the program (create an empty one, e.g. in the
+  unpacked zip on a USB stick) keeps all settings there; the start switch `/I=file.ini` (or
+  `-I=file.ini` on macOS/Linux) names another file.
+- **Moving settings to another computer**: Configuration > Export Settings writes colors, fonts,
+  options, view modes, hotkeys and more into a file (window positions, paths, tabs and histories
+  stay behind), Import Settings reads it on the other system, also on another platform. For
+  scripts: `OrthrusFM --export-settings file.ini` and `OrthrusFM --import-settings file.ini`
+  (`--settings-categories colors,options,...` or `all` chooses what; `--help` lists them).
+- Options dialog: the search field above the page list finds an option by its text, "Reset Page"
+  restores the defaults of the shown page.
+
+## Features
+
+- **Panels**: Brief, Full, Comments, Thumbnails and custom column views with automatic view modes;
+  sorting, filters, natural sort, hidden files, colors by file type, extensions in their own
+  column or directly after the name (Options > Display); folder tabs with locking; directory
+  tree; quick view; breadcrumbs, history and hotlist.
+- **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
+  confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
+  attributes and timestamps, checksums, split/combine, encode/decode, print lists.
+- **Find files** with text search, duplicates, saved searches and Everything (Windows);
+  **compare directories**, **synchronize directories** (with FTP), **compare files by content**
+  with an editable diff.
+- **Archives**: browse, unpack, test and pack ZIP, 7z, TAR (gz, bz2, xz, zst), RAR (read), ISO and
+  many more through libarchive, with encrypted ZIP and archive encodings.
+- **FTP, FTPS and SFTP** with saved connections, background transfers and download lists.
+- **Multi-Rename Tool** laid out like Total Commander's, with placeholders, counters, search and
+  replace, regular expressions, undo and saved settings.
+- **Lister**: text (encodings, wrap, hex, binary), HTML and images, with search and printing.
+- **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows) and content
+  (WDX) plugins through TC's plugin interface.
+- **Customization**: button bars, user commands, Start menu, main menu files (.mnu), redefined
+  hotkeys, colors and fonts, eight languages, settings export/import.
+- **Platform integration**: Explorer's context menu, network shares and drive labels on Windows;
+  Mac keyboard layouts and the menu bar on macOS; a desktop entry on Linux.
+
+The complete list, compared with Total Commander, is in docs/TC_FEATURES.md;
+the changes of each version in [the release notes](https://github.com/ericgur/Orthrus-FM-Releases/releases).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+Total Commander is a trademark of Christian Ghisler. Orthrus-FM is an independent project and is
+not affiliated with or endorsed by Total Commander or its author.
