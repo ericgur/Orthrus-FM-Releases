@@ -48,14 +48,29 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 
 - **Moving around**: arrow keys, Home/End, Enter opens a folder or file, Backspace goes up, Tab
   switches panels; Alt+F1 / Alt+F2 open the drive list, Ctrl+D the directory hotlist, Alt+Down
-  the history, Ctrl+T a new folder tab.
-- **Selecting**: Insert or Space marks files, Num+ / Num- / Num* mark by pattern, Ctrl+A marks all;
-  with the option "Mark with the right mouse button", holding the right button opens the context
-  menu.
+  the history, Ctrl+T a new folder tab. The path above each panel is a breadcrumb bar: click a part
+  to go there, a separator for the subdirectories, beside the path to type one; Alt+F11 / Alt+F12
+  open it from the keyboard. The mouse's back and forward buttons walk the history of the panel
+  under the mouse.
+- **Selecting**: Insert or Space marks files (Space on a folder also measures it; a spinner shows
+  in its Size column when that takes longer than half a second, Esc stops), Num+ / Num- / Num*
+  mark by pattern, Ctrl+A marks all, Alt+'+' / Alt+'-' (also of the main keyboard; Command on
+  macOS) mark and unmark the extension under the cursor; with the option "Mark with the right mouse
+  button", holding the right button for a second opens the context menu. Names sort naturally by
+  default (file2 before file10; Options > Display).
 - **File operations**: F3 view (Lister), F4 edit, F5 copy, F6 move/rename, F7 new folder,
   F8 delete (to the trash; Shift+F8 permanently), Shift+F6 rename in place, Ctrl+M Multi-Rename
-  Tool, Alt+F5 pack, Alt+F9 unpack, Alt+F7 find files, Ctrl+F FTP/SFTP. In the F5/F6 dialog and
+  Tool, Alt+F5 pack (macOS: Control+Command+F5, since Command+F5 is VoiceOver), Alt+F9 unpack,
+  Alt+F7 find files ("Feed to listbox" shows the results in the panel; F2, Ctrl+R or the back button
+  return to the folder), Ctrl+F FTP/SFTP. In the Pack dialog the archive name follows the chosen
+  packer (an existing archive of that name is updated). In the F5/F6 dialog and
   the Multi-Rename Tool, Enter starts (the Multi-Rename Tool closes when it is done).
+  "Only files of this type" takes masks with exclusions (`*.txt | old\`), paths (`\sub\*.txt`,
+  `sub\**\`; `| \` leaves out the files of the current folder), related files (`*.jpg>*.cr2`) and
+  saved searches of Find Files (`>Name`, also in Select Group and Synchronize Directories);
+  Shift+F5 with several files can ask a new name for each file. When a file
+  exists, the dialog offers overwrite, skip, rename, append and more; F3 / Shift+F3 view the two
+  files and Ctrl+F3 compares them. Dragging with Ctrl+Shift (macOS: Command+Option) creates links.
 - **Quick search**: by default Ctrl+Alt+letters (TC's default) jump to matching names, plain
   letters go to the command line at the bottom; Options > Quick Search offers Alt+letters or plain
   letters. Ctrl+S filters the list (the filter mode stays on until switched off).
@@ -64,6 +79,13 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Commands everywhere**: every menu item is a named command (`cm_Copy`, ...) that can be typed in
   the command line, put on the button bar or given another key (Configuration > Options > Misc).
   Help > Keyboard lists all keys.
+- **Terminal**: Commands > Open Terminal starts the terminal chosen in Options > Viewer/Editor:
+  the common terminals of the system that are installed (Windows Terminal, PowerShell, Git Bash;
+  iTerm2, Ghostty, WezTerm, kitty; GNOME Terminal, Konsole, Ptyxis, ...) or your own command line,
+  in which `%P` stands for the folder.
+- **macOS privacy**: without Full Disk Access, macOS asks before Orthrus-FM opens Desktop,
+  Documents, Downloads and external volumes and keeps some folders closed; at the start Orthrus-FM
+  offers to open the System Settings page (Configuration > Full Disk Access does it any time).
 - **macOS keys**: by default TC's Ctrl is the Control key (⌃) and Alt the Command key (⌘), as on a
   PC keyboard and as VNC viewers send them, so no key needs Option; Options > Misc offers
   Command-based layouts instead (applies at the next start).
@@ -85,8 +107,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   stay behind), Import Settings reads it on the other system, also on another platform. For
   scripts: `OrthrusFM --export-settings file.ini` and `OrthrusFM --import-settings file.ini`
   (`--settings-categories colors,options,...` or `all` chooses what; `--help` lists them).
-- Options dialog: the search field above the page list finds an option by its text, "Reset Page"
-  restores the defaults of the shown page.
+- Options dialog: Configuration > Options opens the page shown last; the search field above the
+  page list finds an option by its text, "Reset Page" restores the defaults of the shown page. On
+  macOS, Options is Settings in the application menu, which also has Check for Updates.
 
 ## Features
 
@@ -96,8 +119,12 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   tree; quick view; breadcrumbs, history and hotlist.
 - **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
-  attributes and timestamps, checksums, split/combine, encode/decode, print lists.
-- **Find files** with text search, duplicates, saved searches and Everything (Windows);
+  attributes and timestamps (also in parts), checksums (CRC32, MD5, SHA1/2/3, BLAKE3; checked from
+  files, the clipboard or names), split/combine, encode/decode (MIME, UUE, XXE, BinHex, yEnc), file
+  comments that follow the files, print lists.
+- **Find files** with text search (also inside archives and Office documents), path masks
+  (`dir1\**\dir2\*.dll`), list files, searches in the marked entries or the last results, a history
+  of results, duplicates, saved searches and Everything (Windows);
   **compare directories**, **synchronize directories** (with FTP), **compare files by content**
   with an editable diff.
 - **Archives**: browse, unpack, test and pack ZIP, 7z, TAR (gz, bz2, xz, zst), RAR (read), ISO and
@@ -105,7 +132,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **FTP, FTPS and SFTP** with saved connections, background transfers and download lists.
 - **Multi-Rename Tool** laid out like Total Commander's, with placeholders, counters, search and
   replace, regular expressions, undo and saved settings.
-- **Lister**: text (encodings, wrap, hex, binary), HTML and images, with search and printing.
+- **Lister**: text (code pages, wrap, hex, binary), HTML and images, with search (whole words,
+  regular expressions, hex), go to a position in percent and printing.
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows) and content
   (WDX) plugins through TC's plugin interface.
 - **Customization**: button bars, user commands, Start menu, main menu files (.mnu), redefined
