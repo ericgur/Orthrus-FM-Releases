@@ -35,8 +35,13 @@ First start of a download:
 
 **Updates**: every 7 days (Options > Misc) and with Help > Check for Updates, Orthrus-FM asks
 GitHub for the latest release; "Update Now" downloads it, closes the program, replaces it and
-starts the new version (portable packages, the Windows installer's per-user folder and an app
-anywhere you can write; a Linux .deb is updated by hand). The releases are in the public
+starts the new version (portable packages, the Windows installer's per-user folder; a Linux .deb is
+updated by hand). On macOS "Restart to Update" installs the release's .pkg into Applications
+(macOS asks for an administrator password) and starts the new version.
+
+**Sizes** with a unit (free space, totals, progress) are shown in kB, MB, GB, TB of 1000 bytes, as
+drives are labeled and macOS counts; Options > Misc > Size units switches to KiB, MiB, GiB, TiB of
+1024 bytes. The releases are in the public
 repository [Orthrus-FM-Releases](https://github.com/ericgur/Orthrus-FM-Releases), so no GitHub
 account is needed. To build from source, see DEVELOPMENT.md in the source
 repository.
@@ -125,8 +130,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Find files** with text search (also inside archives and Office documents), path masks
   (`dir1\**\dir2\*.dll`), list files, searches in the marked entries or the last results, a history
   of results, duplicates, saved searches and Everything (Windows);
-  **compare directories**, **synchronize directories** (with FTP), **compare files by content**
-  with an editable diff.
+  **compare directories**, **synchronize directories** (with FTP), **compare files by content**:
+  type into both files, copy differences across, align lines by hand, side by side or above each
+  other, and save with backups.
 - **Archives**: browse, unpack, test and pack ZIP, 7z, TAR (gz, bz2, xz, zst), RAR (read), ISO and
   many more through libarchive, with encrypted ZIP and archive encodings.
 - **FTP, FTPS and SFTP** with saved connections, background transfers and download lists.
