@@ -56,7 +56,11 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   the history, Ctrl+T a new folder tab. The path above each panel is a breadcrumb bar: click a part
   to go there, a separator for the subdirectories, beside the path to type one; Alt+F11 / Alt+F12
   open it from the keyboard. The mouse's back and forward buttons walk the history of the panel
-  under the mouse.
+  under the mouse. The drive list includes network shares and removable media (on Linux also the
+  desktop's network places); a new installation's hotlist holds the home folder, Documents,
+  Downloads, Desktop and Pictures.
+- **Links**: symbolic links and Windows shortcuts show `<LNK>` as their size and their target in
+  the tip; Enter on a shortcut to a folder opens the folder.
 - **Selecting**: Insert or Space marks files (Space on a folder also measures it; a spinner shows
   in its Size column when that takes longer than half a second, Esc stops), Num+ / Num- / Num*
   mark by pattern, Ctrl+A marks all, Alt+'+' / Alt+'-' (also of the main keyboard; Command on
@@ -75,7 +79,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   saved searches of Find Files (`>Name`, also in Select Group and Synchronize Directories);
   Shift+F5 with several files can ask a new name for each file. When a file
   exists, the dialog offers overwrite, skip, rename, append and more; F3 / Shift+F3 view the two
-  files and Ctrl+F3 compares them. Dragging with Ctrl+Shift (macOS: Command+Option) creates links.
+  files and Ctrl+F3 compares them, "Custom fields" shows more about both (e.g. picture sizes).
+  Dragging with Ctrl+Shift (macOS: Command+Option) creates links.
 - **Quick search**: by default Ctrl+Alt+letters (TC's default) jump to matching names, plain
   letters go to the command line at the bottom; Options > Quick Search offers Alt+letters or plain
   letters. Ctrl+S filters the list (the filter mode stays on until switched off).
@@ -112,6 +117,11 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   stay behind), Import Settings reads it on the other system, also on another platform. For
   scripts: `OrthrusFM --export-settings file.ini` and `OrthrusFM --import-settings file.ini`
   (`--settings-categories colors,options,...` or `all` chooses what; `--help` lists them).
+- **Coming from Total Commander**: Configuration > Import from Total Commander reads TC's
+  wincmd.ini (on Windows the one TC uses is preselected) and takes over the chosen parts: options,
+  colors and fonts, custom columns, hotkeys, saved searches, hotlist, Start menu and user commands,
+  associations, plugins, folder tabs and histories. `OrthrusFM --import-tc-settings wincmd.ini`
+  does the same from a script.
 - Options dialog: Configuration > Options opens the page shown last; the search field above the
   page list finds an option by its text, "Reset Page" restores the defaults of the shown page. On
   macOS, Options is Settings in the application menu, which also has Check for Updates.
@@ -120,8 +130,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 
 - **Panels**: Brief, Full, Comments, Thumbnails and custom column views with automatic view modes;
   sorting, filters, natural sort, hidden files, colors by file type, extensions in their own
-  column or directly after the name (Options > Display); folder tabs with locking; directory
-  tree; quick view; breadcrumbs, history and hotlist.
+  column or directly after the name, icons on or off (Options > Display); folder tabs with
+  locking; directory tree; quick view; breadcrumbs, history and hotlist.
 - **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
   attributes and timestamps (also in parts), checksums (CRC32, MD5, SHA1/2/3, BLAKE3; checked from
@@ -141,9 +151,12 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Lister**: text (code pages, wrap, hex, binary), HTML and images, with search (whole words,
   regular expressions, hex), go to a position in percent and printing.
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows) and content
-  (WDX) plugins through TC's plugin interface.
+  (WDX) plugins through TC's plugin interface; content plugin fields show in columns, file tips,
+  below thumbnails and in the overwrite dialog, and are searched, compared (Synchronize
+  Directories, duplicates) and changed (Change Attributes).
 - **Customization**: button bars, user commands, Start menu, main menu files (.mnu), redefined
-  hotkeys, colors and fonts, eight languages, settings export/import.
+  hotkeys, colors and fonts, eight languages, settings export/import, import of Total
+  Commander's settings.
 - **Platform integration**: Explorer's context menu, network shares and drive labels on Windows;
   Mac keyboard layouts and the menu bar on macOS; a desktop entry on Linux.
 
