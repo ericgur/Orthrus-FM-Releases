@@ -18,7 +18,7 @@ platform has a **portable** package (unpack and run; nothing else to install) an
 
 | Platform | Portable | Installer |
 |---|---|---|
-| Windows 10/11 x64 | `OrthrusFM-<version>-windows-x64.zip`: unpack anywhere, start `OrthrusFM.exe` | `OrthrusFM-<version>-windows-x64-setup.exe`: installs for the current user (no administrator rights), with Start menu entry and uninstaller; run over an existing installation, it updates it without any questions (a running Orthrus-FM is closed) and says when it is done |
+| Windows 10/11 x64 | `OrthrusFM-<version>-windows-x64.zip`: unpack anywhere, start `OrthrusFM.exe` | `OrthrusFM-<version>-windows-x64-setup.exe`: installs for the current user (no administrator rights) or, if you choose so, for all users (Program Files), with Start menu entry and uninstaller; run over an existing installation, it updates it without any questions (a running Orthrus-FM is closed) and says when it is done; an installation for all users can exclude the program folder from Microsoft Defender scans (faster start; checked by default) |
 | macOS 13+ (Apple Silicon) | `OrthrusFM-<version>-macos-arm64.zip`: unpack, move `OrthrusFM.app` where you like | `.dmg` (drag `OrthrusFM.app` to Applications) or `.pkg` (installs into Applications) |
 | Linux x64 | `OrthrusFM-<version>-linux-x64.zip`: unpack, start `OrthrusFM/OrthrusFM`; Qt and the other libraries are included | `sh OrthrusFM-<version>-linux-x64-setup.sh`: installs into `~/.local/opt/Orthrus-FM` with a menu entry and `~/.local/bin/orthrus-fm` (as root: `/opt/Orthrus-FM`); `--uninstall` removes it |
 
@@ -34,10 +34,14 @@ First start of a download:
   libproxy); the setup script names any that are missing.
 
 **Updates**: every 7 days (Options > Misc) and with Help > Check for Updates, Orthrus-FM asks
-GitHub for the latest release; "Update Now" downloads it, closes the program, replaces it and
-starts the new version (portable packages, the Windows installer's per-user folder; a Linux .deb is
-updated by hand). On macOS "Restart to Update" installs the release's .pkg into Applications
-(macOS asks for an administrator password) and starts the new version.
+GitHub for the latest release; "Update Now" downloads it, closes the program, puts the new version
+in place and starts it. A copy installed with the Windows installer is updated by the new
+installer, without its pages (only the progress shows; for an installation for all users in
+Program Files, Windows asks for permission); portable packages are replaced file by file when
+their folder is writable; a Linux .deb is updated by hand. On macOS "Restart to Update" installs
+the release's .pkg into Applications (macOS asks for an administrator password) and starts the
+new version. After the restart Orthrus-FM says whether the update was installed (and if not, where
+the log is).
 
 **Sizes** with a unit (free space, totals, progress) are shown in kB, MB, GB, TB of 1000 bytes, as
 drives are labeled and macOS counts; Options > Misc > Size units switches to KiB, MiB, GiB, TiB of
@@ -54,8 +58,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Moving around**: arrow keys, Home/End, Enter opens a folder or file, Backspace goes up, Tab
   switches panels; Alt+F1 / Alt+F2 open the drive list, Ctrl+D the directory hotlist, Alt+Down
   the history, Ctrl+T a new folder tab. The path above each panel is a breadcrumb bar: click a part
-  to go there, a separator for the subdirectories, beside the path to type one; Alt+F11 / Alt+F12
-  open it from the keyboard. The mouse's back and forward buttons walk the history of the panel
+  to go there, a separator for the subdirectories, beside the path to type one, a double click
+  on it for the hotlist; Alt+F11 / Alt+F12 open it from the keyboard. The mouse's back and forward buttons walk the history of the panel
   under the mouse. The drive list includes network shares and removable media (on Linux also the
   desktop's network places); a new installation's hotlist holds the home folder, Documents,
   Downloads, Desktop and Pictures.
@@ -65,7 +69,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   in its Size column when that takes longer than half a second, Esc stops), Num+ / Num- / Num*
   mark by pattern, Ctrl+A marks all, Alt+'+' / Alt+'-' (also of the main keyboard; Command on
   macOS) mark and unmark the extension under the cursor; with the option "Mark with the right mouse
-  button", holding the right button for a second opens the context menu. Names sort naturally by
+  button", holding the right button for 0.7 seconds opens the context menu. Names sort naturally by
   default (file2 before file10; Options > Display).
 - **File operations**: F3 view (Lister), F4 edit, F5 copy, F6 move/rename, F7 new folder,
   F8 delete (to the trash; Shift+F8 permanently), Shift+F6 rename in place, Ctrl+M Multi-Rename
@@ -117,6 +121,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   stay behind), Import Settings reads it on the other system, also on another platform. For
   scripts: `OrthrusFM --export-settings file.ini` and `OrthrusFM --import-settings file.ini`
   (`--settings-categories colors,options,...` or `all` chooses what; `--help` lists them).
+  Settings files are UTF-8 with Unix (LF) line ends on every platform, also on Windows.
 - **Coming from Total Commander**: Configuration > Import from Total Commander reads TC's
   wincmd.ini (on Windows the one TC uses is preselected) and takes over the chosen parts: options,
   colors and fonts, custom columns, hotkeys, saved searches, hotlist, Start menu and user commands,
