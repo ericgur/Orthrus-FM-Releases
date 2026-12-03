@@ -76,7 +76,11 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Tool, Alt+F5 pack (macOS: Control+Command+F5, since Command+F5 is VoiceOver), Alt+F9 unpack,
   Alt+F7 find files ("Feed to listbox" shows the results in the panel; F2, Ctrl+R or the back button
   return to the folder), Ctrl+F FTP/SFTP. In the Pack dialog the archive name follows the chosen
-  packer (an existing archive of that name is updated). In the F5/F6 dialog and
+  packer (an existing archive of that name is updated), "Split into volumes" writes
+  `name.zip.001`, `.002`, ... of the size you type or pick (CD, DVD, Blu-ray, FAT32), and
+  "Configure..." opens Options > Packer (default levels, ZIP and 7z methods, encryption, testing
+  after packing, opening archives with Enter). Volume sets (`.001`, `.part1.rar`) open from their
+  first file. In the F5/F6 dialog and
   the Multi-Rename Tool, Enter starts (the Multi-Rename Tool closes when it is done).
   "Only files of this type" takes masks with exclusions (`*.txt | old\`), paths (`\sub\*.txt`,
   `sub\**\`; `| \` leaves out the files of the current folder), related files (`*.jpg>*.cr2`) and
@@ -105,7 +109,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Command-based layouts instead (applies at the next start).
 - **Look**: Configuration > Options > Colors chooses light, dark or the system's mode and the
   theme: the native look or the Orthrus look, which is the same on every platform (the default
-  on Linux).
+  on Linux); "Separate colors for dark mode" keeps a second set of colors that applies whenever
+  the system is dark. Options > Icons sets the icons (kind, size, extra space, marks on hidden
+  files, menu icons), Options > Data Formats the size, date and time formats and the column
+  widths (dragged widths are kept).
 - **Languages**: English, German, French, Spanish, Hebrew, Japanese, Traditional and Simplified
   Chinese (Options > Language, from the next start).
 
@@ -124,8 +131,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Settings files are UTF-8 with Unix (LF) line ends on every platform, also on Windows.
 - **Coming from Total Commander**: Configuration > Import from Total Commander reads TC's
   wincmd.ini (on Windows the one TC uses is preselected) and takes over the chosen parts: options,
-  colors and fonts, custom columns, hotkeys, saved searches, hotlist, Start menu and user commands,
-  associations, plugins, folder tabs and histories. `OrthrusFM --import-tc-settings wincmd.ini`
+  colors and fonts (also the dark mode set), icons and data formats, custom columns, hotkeys, saved
+  searches, hotlist, Start menu and user commands, associations, plugins, folder tabs and
+  histories. `OrthrusFM --import-tc-settings wincmd.ini`
   does the same from a script.
 - Options dialog: Configuration > Options opens the page shown last; the search field above the
   page list finds an option by its text, "Reset Page" restores the defaults of the shown page. On
@@ -133,10 +141,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 
 ## Features
 
-- **Panels**: Brief, Full, Comments, Thumbnails and custom column views with automatic view modes;
-  sorting, filters, natural sort, hidden files, colors by file type, extensions in their own
-  column or directly after the name, icons on or off (Options > Display); folder tabs with
-  locking; directory tree; quick view; breadcrumbs, history and hotlist.
+- **Panels**: Brief, Full, Comments, Thumbnails and custom column views with automatic view modes
+  (with their own colors, tab icon and auto-run commands); sorting, filters, natural sort, hidden
+  files, colors by file type, extensions in their own column or directly after the name; folder
+  tabs with locking; directory tree; quick view; breadcrumbs, history and hotlist.
 - **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
   attributes and timestamps (also in parts), checksums (CRC32, MD5, SHA1/2/3, BLAKE3; checked from
@@ -150,7 +158,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   other, and save with backups.
 - **Archives**: browse, unpack, test and pack ZIP, 7z, TAR (gz, bz2, xz, zst), RAR (read), ISO and
   many more through libarchive, with encrypted ZIP and archive encodings.
-- **FTP, FTPS and SFTP** with saved connections, background transfers and download lists.
+- **FTP, FTPS and SFTP** with saved connections in folders (passwords optionally encrypted with a
+  master password), firewalls and proxies, commands after connecting, keep-alive, custom server
+  types, retries, background transfers with auto-resume, a log file and download lists.
 - **Multi-Rename Tool** laid out like Total Commander's, with placeholders, counters, search and
   replace, regular expressions, undo and saved settings.
 - **Lister**: text (code pages, wrap, hex, binary), HTML and images, with search (whole words,
