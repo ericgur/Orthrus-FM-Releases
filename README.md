@@ -62,7 +62,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   on it for the hotlist; Alt+F11 / Alt+F12 open it from the keyboard. The mouse's back and forward buttons walk the history of the panel
   under the mouse. The drive list includes network shares and removable media (on Linux also the
   desktop's network places); a new installation's hotlist holds the home folder, Documents,
-  Downloads, Desktop and Pictures.
+  Downloads, Desktop and Pictures, and the hotlist checks the current folder's entry. A right
+  click on the separator between the panels picks a split (20/80 ... 80/20) or shows the vertical
+  button bar.
 - **Links**: symbolic links and Windows shortcuts show `<LNK>` as their size and their target in
   the tip; Enter on a shortcut to a folder opens the folder.
 - **Selecting**: Insert or Space marks files (Space on a folder also measures it; a spinner shows
@@ -88,10 +90,18 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Shift+F5 with several files can ask a new name for each file. When a file
   exists, the dialog offers overwrite, skip, rename, append and more; F3 / Shift+F3 view the two
   files and Ctrl+F3 compares them, "Custom fields" shows more about both (e.g. picture sizes).
-  Dragging with Ctrl+Shift (macOS: Command+Option) creates links.
+  Dragging with Ctrl+Shift (macOS: Command+Option) creates links. Files dragged out of an
+  archive are unpacked as with F5 (packed, when dropped on another archive); other programs get
+  them unpacked to a temporary folder.
+- **Root / administrator** (Windows and Linux): Commands > Restart as Administrator (Linux: Restart
+  as Root) starts Orthrus-FM again with full rights after the system's password prompt. A red
+  strip below the button bar and the window title show it, and the drive list also offers root's
+  home (`~root`). macOS does not support programs with windows running as root, so the command is
+  not offered there.
 - **Quick search**: by default Ctrl+Alt+letters (TC's default) jump to matching names, plain
   letters go to the command line at the bottom; Options > Quick Search offers Alt+letters or plain
-  letters. Ctrl+S filters the list (the filter mode stays on until switched off).
+  letters. Ctrl+S filters the list (the Filter switch in the search box stays on until switched
+  off).
 - **Names to the clipboard**: Ctrl+Shift+Up copies the name under the cursor, Ctrl+Alt+Shift+Up
   its base name without extension.
 - **Commands everywhere**: every menu item is a named command (`cm_Copy`, ...) that can be typed in
@@ -110,7 +120,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Look**: Configuration > Options > Colors chooses light, dark or the system's mode and the
   theme: the native look or the Orthrus look, which is the same on every platform (the default
   on Linux); "Separate colors for dark mode" keeps a second set of colors that applies whenever
-  the system is dark. Options > Icons sets the icons (kind, size, extra space, marks on hidden
+  the system is dark; without it, your colors are inverted in brightness in dark mode (an option
+  there). Options > Icons sets the icons (kind, size, extra space, marks on hidden
   files, menu icons), Options > Data Formats the size, date and time formats and the column
   widths (dragged widths are kept).
 - **Languages**: English, German, French, Spanish, Hebrew, Japanese, Traditional and Simplified
