@@ -8,7 +8,7 @@ for Windows, macOS and Linux. Written in C++20 with Qt 6.
 
 > Status: early development. The long-term goal is feature parity with
 > Total Commander; see the feature inventory, the roadmap
-> and the [changelog](https://github.com/ericgur/Orthrus-FM-Releases/releases) for what each version brought.
+> and the [changelog](CHANGELOG.md) for what each version brought.
 
 ## Installing
 
@@ -187,7 +187,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Mac keyboard layouts and the menu bar on macOS; a desktop entry on Linux.
 
 The complete list, compared with Total Commander, is in docs/TC_FEATURES.md;
-the changes of each version in [the release notes](https://github.com/ericgur/Orthrus-FM-Releases/releases).
+the changes of each version in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

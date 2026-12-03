@@ -1,0 +1,1276 @@
+# Changelog
+
+What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
+notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
+
+## 0.51.2 (2026-12-03): no Restart as Root on macOS
+- **Restart as Root is no longer offered on macOS**: the root instance came up, but its menu bar
+  did not respond. macOS does not support programs with windows running as root (the system does
+  not treat such a process as an application of the logged-in user). Windows and Linux keep the
+  command. The roadmap describes the planned replacement: a root helper without a window that
+  does the file operations which need rights, as Apple recommends and as Total Commander does
+  with its "As Administrator" button.
+
+## 0.51.1 (2026-12-03): owner's issues: root mode, archive drag, switches, faster tabs
+- **Restart as root / administrator** (Commands menu, `om_RestartAsRoot`): saves the state and
+  starts Orthrus-FM again with root rights after the system's password prompt (macOS
+  administrator prompt, Linux pkexec, Windows UAC), with the same settings file and directories;
+  the old window closes once the new one runs. A process with root / administrator rights (also
+  one started with sudo, or an elevated Windows process) shows a red strip with "root" /
+  "Administrator" below the button bar and says so in the window title. As root the drive menu
+  and the drive buttons also offer root's home (`~root`) and the home of the user who started it;
+  the settings files written as root are given back to that user at the end.
+- **Drag from archives**: files and folders inside an archive can be dragged like any others:
+  onto a panel or folder tab they are unpacked as with F5 (Shift moves them out of the archive),
+  onto an archive in the other panel they are packed into it, and other programs get them
+  unpacked to a temporary folder when they are dropped there.
+- **Switches instead of check boxes** in the dialogs and option pages (text left, the switch at
+  the right edge); check boxes with a third "don't care" state stay check boxes. The quick search
+  Filter button is a "Filter" switch.
+- **Folder tabs** switch about 40% faster between big directories: the list is sorted once
+  instead of once per restored setting, and names are compared through collation keys.
+- **Panel separator menu**: a right click on the separator between the panels offers the splits
+  20/80 to 80/20 and "Show vertical button bar" (TC).
+- **Colors**: "Invert the brightness of custom colors in dark mode" (Options > Colors, on by
+  default): colors without a dark mode color of their own keep their hue, but light ones become
+  dark and dark ones light. The active panel's header is grey in dark mode and light yellow in
+  light mode by default; menu separators are lighter in dark mode; the color buttons show the
+  real default color after "Default" (it was almost invisible in dark mode). With an inverted
+  cursor the inactive panel shows the cursor as a frame.
+- **Status line sizes** default to the new style "Automatic": each size with its own unit
+  (`10 B / 10.1 TB`); Options > Data Formats offers it for the headers and footers.
+- The **Name column** can be resized with the mouse also when the extension follows the name; with
+  "Adjust the Name column to the window width" a dragged Name column takes the space from the
+  next column.
+- The **Directory Hotlist** checks the entry of the current directory.
+- **Packing** runs on threads of lower priority (Windows below normal, macOS utility QoS, Linux
+  nice 10), also the compression threads of the 7z writer.
+- An inaccessible directory (e.g. on a network drive that is not mapped) is no longer reported
+  as an archive: only existing files are treated as archives.
+- The history menu no longer overlaps its button by a pixel or two when long paths are shortened
+  to fit left of it.
+
+## 0.51.0 (2026-12-03): display complete: icons, data formats, dark mode colors
+- **Options > Icons** (TC's Icons page, cm_IconConfig): all icons with the own icons of programs,
+  links and icon files, one icon per file type, only the standard folder and file icons, or none;
+  own icons also on network drives (off avoids slow networks), link arrows, a red "!" on the icons
+  of hidden and system files and pale icons of hidden files; the icon size of the file lists (8
+  to 64 pixels) and extra space around the icons; the system's drive icons or simple ones; icons
+  of the commands in the main menu.
+- **Options > Data Formats** (TC's Tabstops/Data formats, cm_ConfTabChange): the size style of the
+  file lists and, separately, of the headers and the status line (bytes, kilobytes, or dynamic
+  units with 0, 1 or 2 decimals up to MB, GB or TB, as in Total Commander); the date order (as in
+  the system, month, day or year first), the century, a 12 hour clock, seconds, and own
+  separators for dates, times, thousands and decimals, with an example line; whether the status
+  line counts directories; the widths of the Full view's columns. Dragging a column divider keeps
+  the new widths (for both panels and the next start); "Adjust the Name column to the window
+  width" can be turned off for a fixed Name column.
+- **Dark mode colors**: Options > Colors has "Separate colors for dark mode" with a second set of
+  all colors, edited with the "Edit: Colors of light/dark mode" switch; colors by file type have a
+  dark mode color of their own ("Dark Mode Color" button, or double-click the column). Orthrus-FM
+  switches the colors when the system switches between light and dark mode.
+- **View modes**: a dark mode background, background 2 and tab color; a **tab icon** (an icon,
+  image or program file, `file,index` for one of several icons); **auto-run commands** as in Total
+  Commander: internal or user commands separated by commas when the mode starts, after `|` those
+  when it ends, `*` in front also after each directory change within the mode, `-` in front not
+  when switching folder tabs (e.g. `cm_SrcThumbs|cm_SrcFull`).
+- **Import from Total Commander** also takes the icon settings (Showicons, ShowEXEandLNKicons,
+  IconsOnNet, ShowHiddenSystemOverlay, Iconsize32, OldDriveIcons, IconsInMenus), the size styles,
+  century, seconds and DirsInFooter, the [ColorsDark] set (as separate dark mode colors) and the
+  dark colors of color filters. TC's view modes are still not imported.
+- Fixed: changing options did not apply the new colors of the view mode in effect; the view mode
+  editor showed "&" in some labels.
+
+## 0.50.0 (2026-12-02): FTP complete: folders, master password, firewalls, server types
+- **Folders of saved connections** in the connect dialog (Ctrl+F): "New Folder...", drag
+  connections onto a folder, or type `Folder|Name` as the session name. Folders are renamed with
+  "Edit..." and deleted (with their connections) with "Delete".
+- **Master password** ("Encrypt..." in the connect dialog, as in Total Commander): saved passwords
+  are encrypted with a key derived from the master password (PBKDF2-SHA256 with 100,000 rounds;
+  every password is encrypted and authenticated with HMAC-SHA256), so the settings file holds no
+  usable password. The master password is asked once when a protected connection opens, and again
+  after the window was minimized. Set, change or remove it; "Encrypt All Saved Passwords" protects
+  the passwords saved before; the connection details have "Protect the saved password with the
+  master password".
+- **Firewall (proxy server)** in Options > FTP: HTTP proxy with CONNECT, SOCKS4, SOCKS4A, SOCKS5
+  (also with host names resolved by the proxy), and the FTP firewalls `USER user@hostname` and
+  `USER user@firewalluser@hostname` with `PASS pass@firewallpass`. Saved connections use it with
+  "Use firewall"; typed URLs use it whenever one is set.
+- **Connection details**: "Send commands" after connecting (separated by `;`, `;;` for a
+  semicolon; commands the server refuses are skipped), a keep-alive command (NOOP by default) sent
+  every N seconds while the connection is idle (up to an hour after its last use), and a server
+  type.
+- **Custom server types** ("Define..." next to the server type) with Total Commander's definition
+  strings, e.g. `pppppppppp !S* TTT DD UUUUU n*`: several definitions per type (the one with the
+  fewest errors reads the line; lines with more than 2 errors are skipped), entries on two lines
+  (`\`), month names of other languages (`TTT=...`) and sizes in blocks (`S=1024`). The
+  dialog reads a listing from the server (or takes a pasted one), shows how the line under the
+  cursor is read and loads definitions from a Total Commander definition file.
+- **Options > FTP**: retries when the server is busy ("421 Too many users", "530 ... maximum
+  number ..."; 10 retries 5 seconds apart by default), auto-resume of transfers that receive no
+  data for 30 seconds or break off (downloads continue at the received size, uploads at the size
+  of the file on the server), active (PORT) mode on a range of ports, and a log file of the
+  dialog with the servers (`ftp.log` next to the settings by default; passwords are masked).
+- Not available: compression during transfers (MODE Z) and direct server-to-server copies (FXP),
+  which libcurl does not support; copies between servers still go through a temporary file.
+
+## 0.49.0 (2026-12-02): archives complete: volumes, packer options, parameters
+- **Multi-volume archives**: the Pack dialog's "Split into volumes of" writes any archive type as
+  volumes `name.zip.001`, `name.zip.002`, ... (as 7-Zip does; 7-Zip and other programs open them).
+  Type a size (`700 MB`, `4.7 GB`, `100 MiB`, `650m`) or pick CD, DVD, Blu-ray or the largest
+  FAT32 file. Volume sets open, unpack and test from their first file: `.001` sets and RAR sets
+  (`name.part1.rar`, or `name.rar` with `name.r00`, ...). They cannot be changed; when volumes of
+  the name exist you are asked whether to overwrite, skip or rename.
+- **Options > Packer** (also cm_PackerConfig, cm_ZipPackerConfig, cm_7ZipPackerConfig and the Pack
+  dialog's "Configure..." button), with Total Commander's Packer, ZIP and 7-Zip settings:
+  - open archives like directories with Enter (turned off, Enter opens them with their program;
+    Ctrl+PgDn still enters them),
+  - test archives after packing (on by default): "Move to archive" deletes the files only after
+    the new archive passed its test,
+  - give packed archives the date of their newest file,
+  - keep unpacked files whose check fails (bad CRC); by default they are deleted,
+  - default compression of ZIP (also tar.gz, tar.bz2, tar.xz, tar.zst) and of 7z, the ZIP method
+    (Deflate, BZip2, LZMA, XZ, Zstandard), the ZIP encryption (AES-256, AES-128, ZIP 2.0), the 7z
+    method (LZMA2, LZMA, PPMd, BZip2, Deflate) and the number of threads.
+  The Pack dialog starts with the packer's default level and chooses the encryption method next to
+  "Encrypt".
+- **Command parameters** as in TC: cm_PackFiles, cm_CopyToArchive and cm_MoveToArchive take
+  `/T="archive"` (`/T=""` = the source folder), `/D /R /S /M /A /B` (the dialog's check boxes,
+  each with an optional 0 or 1), `/O1..8` (overwrite all, skip all, overwrite older, ...),
+  `/C0..3` and `/P="password"` (encryption), `/E="7z"` (packer), `/Z0..10` (ZIP level, 10 = LZMA),
+  `/F="-mx=9 -m0=PPMd -mmt4 -v700m"` (7-Zip switches) and `/G` (pack at once, without the dialog).
+  cm_UnpackFiles takes `/T="folder"` (`/T="."` = the archive's folder), `/D`, `/O`, `/S`,
+  `/P="password"`, `/W="*.txt"` (`/W=""` unpacks the selection of an open archive) and `/G`.
+- **ZIPFROMLIST** knows `-o`, `-os`, `-on` (overwrite all, skip all, overwrite older) and
+  `-c0`..`-c3` with an optional password (`-c3secret`: AES-256).
+- **Log file**: packing, archive tests, changes inside archives (delete, rename, new folder) and
+  operations on file system plugins are logged too.
+- **Import from Total Commander** takes the packer settings (`[Packer]`) along with the options.
+
+## 0.48.1 (2026-12-02): update test release
+- No changes from 0.48.0 other than the version number. This release lets an installed 0.48.0
+  update itself (Windows installer and zip, macOS package, Linux portable installation), to test
+  the update path.
+
+## 0.48.0 (2026-12-02): locked tabs like TC, hotlist on the path, font sizes, Defender, LF settings
+- **Locked tabs** ("Locked, but directory changes allowed"): a tab now returns to its locked
+  directory as soon as you switch to another tab, as in Total Commander, instead of when you come
+  back; the cursor stands on the subdirectory you were in. Options > Folder tabs > "Return to the
+  locked directory when switching to another tab" turns it off.
+- **Hotlist**: a double click on the path above a panel (beside the path parts, or on the free
+  space) opens the directory hotlist, as in TC. A single click there still edits the path, once
+  the double-click time has passed.
+- **Font sizes 13 and 15** in the font dialog. Windows and Linux now use the same font dialog as
+  macOS (Qt's own dialog lists only its standard sizes).
+- **Right mouse button**: holding it opens the context menu after 0.7 seconds by default (was 1
+  second); a saved value stays (Options > Operation).
+- **Microsoft Defender** (Windows installer): an installation for all users can exclude the
+  program folder from Defender's scans ("Exclude the program folder from Microsoft Defender
+  scans", checked by default; also applied by updates). Only Orthrus-FM's own files are
+  excluded, not the files it works with; uninstalling removes the exclusion.
+- **Settings files with LF line ends**: the settings file (when the program ends), exported
+  settings and saved folder tabs are written with Unix line ends on Windows too, so they are the
+  same on every platform. They were UTF-8 already.
+
+## 0.47.2 (2026-12-01): history menu exactly at the button
+- **History button**: the menu is placed when it appears, with its final width: with shortened
+  paths it could end up to 2 pixels right of where it belongs (seen on the Mac), i.e. over the
+  button's edge. Its tests also wait until the test window has settled.
+
+## 0.47.1 (2026-12-01): Windows updates through the installer, version resource, history menu
+- **Updating an installed copy on Windows**: a copy installed with the installer is now updated by
+  the release's installer instead of the portable zip. "Update Now" downloads it, closes the
+  program, runs it without its pages (only the progress shows; for an installation for all users
+  in Program Files Windows asks for permission) and starts the new version. Until now the zip's
+  files were copied over the installation, which fails in Program Files (only administrators may
+  write there): the program closed and the old version came back without a word. A portable copy
+  in a folder without write access is no longer offered "Update Now" (Windows reported such
+  folders as writable).
+- **After an update** the program says whether it was installed ("Orthrus-FM has been updated to
+  version ...") or not, with the exit code of the installation and its log.
+- **Version in the file properties**: OrthrusFM.exe showed an old version in Explorer's file
+  properties (0.45.0 said 0.42.0, 0.47.0 too): the build did not compile the version resource
+  again when only the version changed. The release script now checks it.
+- **History button**: its menu ends just left of the button also with long paths, which are
+  shortened in the middle (the full path is the item's tool tip); the menu is measured with the
+  font it is shown with. (The 0.47.0 change was not visible on Windows because the update to 0.47.0
+  had not been installed.)
+
+## 0.47.0 (2026-12-01): import from Total Commander, links, icons, drives
+- **Import from Total Commander** (Configuration > Import from Total Commander): reads TC's
+  wincmd.ini (the one TC uses is preselected on Windows) and lets you choose what to take over:
+  options (layout, display, operation, quick search, folder tabs, confirmations, editor, log file,
+  ignore list, both button bars), colors and fonts (TC's dark mode colors when it uses them; colors
+  by file type, also those of saved searches), custom columns and fields by file type, redefined
+  hotkeys, saved searches, the directory hotlist, the Start menu and the user commands
+  (usercmd.ini), internal associations, plugins (the 64-bit files on Windows), the folder tabs with
+  the panels' directories, views and sort orders, and the histories (directories, command line,
+  masks, Find Files). Only what the file has is changed; paths of Windows are left out on macOS and
+  Linux. Values that TC writes as UTF-8 in its 8-bit file (e.g. Hebrew folder names) are read
+  correctly, here and in .bar and .mnu files. For scripts: `OrthrusFM --import-tc-settings
+  wincmd.ini` (with `--settings-categories`).
+- **Icons** can be turned off (Options > Display > "Show icons next to the file names").
+- **Links**: symbolic links and Windows shortcuts (.lnk) show `<LNK>` in the Size column, and their
+  tip names the target ("Link to: ..."). Enter or a double click on a shortcut to a folder opens
+  the folder instead of Explorer.
+- **History button**: its menu opens next to the button (ending just left of it) instead of at
+  the left side of the panel; Alt+Down still opens it below the path.
+- **Hotlist of a new installation**: the home folder, Documents, Downloads, Desktop, Pictures and
+  (Windows) Videos; Documents, Downloads and Pictures on Windows and macOS.
+- **Drives on macOS and Linux**: network shares and removable media (USB sticks, external disks,
+  disk images, phones) get their own icons in the drive menu and bar; on Linux the network places
+  and phones that the desktop mounts (GVFS) are listed too, with names such as "media" for
+  smb://nas/media. Volume names keep their case on the drive buttons; system mounts below /usr are
+  hidden.
+
+## 0.46.0 (2026-12-01): content plugin fields everywhere
+Fields of content plugins (TC's WDX plugins) and the built-in `[=tc....]` fields of the custom
+columns now work everywhere Total Commander uses them. Each place has a list of file types (masks)
+with the fields to use; the first matching type counts.
+- **Change Attributes**: a new section "Change plugin attributes" sets fields that plugins can
+  change (e.g. comments or tags), on all selected files and with "Recurse subdirectories" also
+  below. A value can be made of the file's own fields ("+": e.g. `[=tc.name]` as the comment), a
+  plugin's own edit dialog opens with "Plugin Dialog...", and "Load from file under cursor" loads
+  the plugin values when plugin fields are chosen. Columns show the new values right away.
+- **File tips**: Options > Display > "User-Defined Tips..." shows other fields by file type below
+  the name, e.g. picture dimensions from an EXIF plugin. Values that a plugin is still reading
+  appear in the open tip when they arrive.
+- **Thumbnails**: a new Options page "Thumbnails" sets the thumbnail size and the custom fields
+  below the names (for all files, or by file type); the cells grow by as many lines as needed
+  (cm_ThumbnailsConfig).
+- **Overwrite dialog**: "Custom fields" shows fields of both files below their size and date; "+"
+  defines them.
+- **Synchronize Directories**: the button behind "By content" (">>", "++" when on) compares files
+  of chosen types by plugin fields instead of their bytes, e.g. MP3 tags, or as text with
+  `[=tc.compare as text]`, which ignores whether lines end with CR LF, LF or CR. All fields must be
+  equal, or at least one when the list starts with `|`.
+- **Find Files**: "Plugins:" also searches the text that plugins return, e.g. the text of PDF or
+  Word files through a plugin; full text fields are read piece by piece and found across the
+  pieces. "Find duplicate files" has "same plugin fields" (e.g. `[=tc.name:1-3]` or a plugin
+  field), alone or with the other criteria.
+- **Reread** (Ctrl+R) asks content plugins for their values again; plugin menus leave out full text
+  fields, which only searches can use.
+
+## 0.45.0 (2026-11-30): 7z packing on several threads
+- **7z archives are compressed on several threads** (up to 8 threads, 4 at levels 4-6, 2 at
+  levels 7-9 for the memory of the large dictionaries, as for xz): the data is cut into blocks of
+  three dictionary sizes, which liblzma's LZMA2 encoder compresses in parallel, and the blocks are
+  joined into one solid LZMA2 stream, as 7-Zip itself does with several threads. 176 MB took 6.9 s
+  instead of 38 s on 8 threads; the archives open in 7-Zip (tested: "Everything is Ok") and in
+  every libarchive reader. This applies to new 7z archives and to files added to existing ones;
+  storing without compression (level 0) still uses libarchive.
+
+## 0.44.1 (2026-11-30): fixes from the review of 0.43.1
+- **Dialogs on macOS**: confirmations (delete and all other message boxes) are Qt's own dialogs
+  instead of the system's alerts, which ignored the cursor keys: the cursor keys move between the
+  buttons and Enter presses the chosen one, as on Windows and Linux.
+- **Font dialog**: sizes go up to 48; clicking a size selects it (the list scrolled under the
+  mouse, so a click could pick a neighboring size).
+- **Settings file**: no Qt special values are left: empty lists (e.g. an empty command line
+  history) remove their key instead of "@Invalid()", and the time of the last update check that
+  an earlier version stored as "@DateTime" is rewritten as ISO text at the start.
+- **Find Files**: "Go to File", a double click on a result and "Feed to Listbox" close the window,
+  as in TC; reopening it (Alt+F7) shows the last search with its results, in the current
+  directory; after a restart the window starts with the last search's mask, text and options.
+- **Lister**: byte counts carry their unit ("1,234 B") in the status line and the directory
+  summary.
+
+## 0.44.0 (2026-11-30): size units, macOS updates through the installer package
+- **Size units** (Options > Misc): sizes with a unit are shown in kB, MB, GB and TB of 1000 bytes
+  (the default, as drives are labeled and macOS counts) or in KiB, MiB, GiB and TiB of 1024 bytes.
+  Before, values of 1024 were labeled "TB" (a 2 TB drive showed as "1.8 TB"). This covers the free
+  space in the path header and the drive menu, the totals in the status line ("kB" / "KiB" instead
+  of TC's "k"), the sizes of Calculate Space, Synchronize Directories, file operation and transfer
+  progress, the system information, custom columns with dynamic units, and the size units of Find
+  Files. The Size column keeps exact byte counts.
+- **macOS updates**: "Restart to Update" downloads the release's installer package, removes a
+  quarantine flag, installs it into Applications (macOS asks for an administrator password: a
+  package for Applications cannot do without), closes Orthrus-FM and starts the new version.
+  Before, a copy installed from the .pkg (owned by the system) could not update itself.
+
+## 0.43.1 (2026-11-30): fixes from macOS testing
+- **Quick filter**: a character that would leave no file is not accepted, as in TC (the quick
+  search without the filter already worked that way).
+- **Lister**: large images fit the window again (they were fitted to the initial size of the image
+  page: 1 % - 9 %); + and - zoom from the fitted scale instead of jumping to 125 % / 80 %; the
+  status line shows the image's width x height.
+- **Icons**: the hotlist button shows a flame instead of "*"; locked folder tabs show a padlock
+  instead of "*" (Options > Folder tabs: "Show locked tabs with a lock icon"; a tab that left its
+  locked folder still starts with "!").
+- **Dialogs**: the cursor keys move between the buttons of message boxes and other button rows,
+  and Enter presses the chosen button, on all platforms. On macOS Tab reaches buttons and check
+  boxes too, as with the system's keyboard navigation switched on.
+- **macOS**: a font dialog of its own lists the system font first as "System Font" (Qt's dialog
+  leaves it out and silently switched to Helvetica when only the size was changed); folder tabs
+  in dark mode: the current tab is black, the others dark gray, without the blue stripe; Back and
+  Forward also with Command+[ / Command+] and horizontal swipes, which mouse software often sends
+  for the side buttons; "Move icon to the system tray when minimized" is disabled (also on Linux
+  desktops without a tray); the Full Disk Access message says that macOS lets no program ask for
+  this permission, and "Open System Settings" also shows Orthrus-FM in the Finder, to drag it into
+  the list.
+- **Settings file**: window positions are plain numbers (x, y, width, height, maximized) instead of
+  Qt's binary values, the divider between the panels is a percentage, the time of the last update
+  check is an ISO date, and empty lists are empty texts instead of "@Invalid()". Values written by
+  earlier versions are read once and replaced.
+
+## 0.43.0 (2026-11-30): Compare by content complete
+- **Typing in edit mode** (F6): both files can be edited directly, with a text cursor, selections
+  (Shift+cursor keys, mouse, double click selects a word, triple click a line, Ctrl+A), Ctrl+Left/
+  Right word moves, Backspace/Delete (with Ctrl: whole words), Enter, Ctrl+C/X/V and input methods.
+  Text typed into a gap becomes a line of that side. The comparison follows each change; as in TC,
+  new and changed lines get the line number 0 and stay visible with "only differences". Undo
+  (Ctrl+Z, Alt+Backspace) takes back typed words at once and puts the cursor where it was.
+  F2 / Shift+F2 jump to the next / previous changed characters, also in the following lines.
+- **Resync comparison from here** (context menu): click a line on each side to align them by hand
+  when the comparison went out of step, e.g. after paragraphs moved; several alignments can be
+  combined and survive editing.
+- **Layout**: "Above Each Other" shows the files one above the other for wide texts; the divider
+  between the files can be dragged; "Font..." chooses the font of both files and the two-line list.
+  These settings, the options below and the window position are kept.
+- **Options of TC's compare tool**: "Ignore frequent lines" (blank lines and braces do not end a
+  difference, on by default as in TC), "In-line sync" 0-3 (characters by position for tables,
+  anywhere, at spaces, or at your own separators), and under Options: ignore line numbers at the
+  line starts, end a difference only after 1, 2, 3 or 5 matching lines or compare line by line,
+  backups when saving, deleting them when closing, always a byte order mark for UTF-8/16.
+- **Saving**: Ctrl+S opens a save dialog that saves either file, also under another name; the old
+  file is kept as name.bak (TC's default, can be turned off).
+- **More**: the encodings include the code pages of the Lister; files can be dropped on the path
+  fields; find (Ctrl+F) has case sensitivity and a search direction (Ctrl+F3 reverses it, Shift+F3
+  searches upwards once), selects the found text in edit mode and underlines all occurrences;
+  read-only mode: Space/Insert select lines, Left/Right scroll by one character, Alt+Left/Right by
+  30; each side keeps its own cursor and selection; Ctrl+Tab jumps to the two-line list and back.
+- **Colors**: Options > Colors has TC's colors of Compare by content (text, background, lines with
+  differences, changed characters and bytes, selection, search results) and of the selected lines
+  in Synchronize Directories.
+- Typing in large files stays fast: changes inside lines update only their rows, and the full
+  comparison follows when typing pauses (100,000 lines: 3 ms per key instead of 38).
+
+## 0.42.0 (2026-11-29): terminal choice, Full Disk Access, threaded packing
+- **Terminal**: Options > Viewer/Editor chooses the program of Commands > Open Terminal: Automatic
+  (as before: Command Prompt, macOS Terminal, $TERMINAL or the first terminal found on Linux), the
+  common terminals of the platform that are installed (Windows: Command Prompt, Windows
+  PowerShell, PowerShell 7, Windows Terminal, Git Bash; macOS: Terminal, iTerm2, Ghostty,
+  WezTerm, Alacritty, kitty, Warp; Linux: GNOME Terminal, Ptyxis, Konsole, Xfce Terminal, MATE
+  Terminal, Tilix, Terminator, kitty, Alacritty, WezTerm, foot, xterm) or terminals of your own:
+  a name and a command line in which `%P` stands for the folder.
+- **macOS Full Disk Access**: at the start Orthrus-FM checks whether it may read all files; if not,
+  it explains what macOS then blocks (Desktop, Documents, Downloads and external volumes need a
+  permission each, Mail, Messages, Safari and Time Machine stay closed, folder sizes miss what
+  cannot be read) and opens System Settings > Privacy and Security > Full Disk Access on request
+  ("Don't Ask Again" stops the question). Configuration > Full Disk Access shows the state any
+  time. The app also names itself in macOS's permission questions for Desktop, Documents,
+  Downloads, removable and network volumes, and for controlling Terminal. Note: the app is signed
+  ad hoc, so after an update macOS may ask for the permission again.
+- **Packing with several threads**: tar.xz and .xz use up to 4 threads (2 at levels 7-9, which need
+  much more memory per thread), tar.zst and .zst up to 8; with 256 MB of text, tar.xz level 6
+  took 36 s instead of 120 s and tar.zst level 9 0.8 s instead of 3.8 s (16 cores). ZIP (deflate)
+  and 7z (LZMA2) stay single-threaded: libarchive has no threaded mode for them.
+
+## 0.41.1 (2026-11-29): macOS testing fixes
+- **New defaults**: names sort naturally (file2 before file10), holding the right mouse button opens
+  the context menu after 1 second instead of 2.5, and the file lists use 14 pt on macOS (12 pt
+  elsewhere). Settings saved by an earlier version keep their values (Options > Display and
+  Operation; "Reset Page" sets the new defaults).
+- **macOS**: the font of the file lists, the main window and the dialogs can be changed again
+  (Qt's font dialog replaces the system font panel, whose choice did not arrive); the current
+  folder tab is marked with an accent stripe in light and dark mode; Pack is Control+Command+F5,
+  since Command+F5 turns VoiceOver on; Check for Updates is in the application menu below About
+  Orthrus-FM.
+- **Options**: Configuration > Options (Settings on macOS) opens the page shown last.
+- **Space on a folder** measures it with a native directory walk instead of a file information
+  object per entry (about ten times faster on macOS: 139,000 files in 0.6 s instead of 6 s), and a
+  spinner turns in the folder's Size column while a measurement takes longer than half a second.
+- **Mouse**: the back and forward buttons walk the directory history of the panel under the mouse.
+- **Search results / branch view**: F2, Ctrl+R (also the Refresh button) and Back return to the
+  normal file display of the folder, as in TC.
+- **Keys**: Alt+'+' and Alt+'-' of the main keyboard (Command+'+' / Command+'-' on macOS) select
+  and unselect all files with the extension under the cursor, like Alt+Num+ / Alt+Num-.
+- **Pack**: changing the packer always changes the extension of the archive name, also when an
+  archive of the proposed name exists (before, that archive was updated in its own format); an
+  archive of the new name is updated if it exists.
+- Function key bar: "F7 New Folder"; About Qt is no longer in the Help menu (the command
+  om_AboutQt stays).
+
+## 0.41.0 (2026-11-29): file tools complete
+- **Checksums**: BLAKE3, SHA224, SHA384, SHA3-224 and SHA3-384 join CRC32, MD5, SHA1, SHA256,
+  SHA512 and the other SHA3 sizes (all of TC's methods). "Create a separate checksum file for each
+  directory" writes one file into every directory, named after it.
+- **Verify Checksums** also checks the file under the cursor against a checksum copied to the
+  clipboard (with every method of that length, e.g. BLAKE3, SHA256 and SHA3-256 for 64 digits; the
+  result names the one that matched), and files with a CRC32 in their names ("Show [1A2B3C4D].mkv").
+  Several selected checksum files are checked together; checksum files in UTF-16 are read too.
+- **Encode File**: "Lines per file" and "Bytes per file" split the output into parts (name.b01,
+  name.u01, ...; the headers do not count), which Decode File joins again.
+- **Decode File** reads BinHex 4.0 (.hqx, the data fork, with CRC checks) and yEnc (also in
+  parts, checked with its size and CRC32).
+- **Change Attributes**: the times are typed as date and time with letters as placeholders, as in
+  TC: `yyyy-05-dd` only changes the month, `hh:10:ss` only the minutes (each file keeps its other
+  parts); a time without seconds sets them to 0. "Load from file under cursor" takes the attributes
+  and times of the file under the cursor in the source or target panel.
+- **File comments follow the files** (Options > Copy/Delete, off by default as in TC): copying,
+  moving, renaming and deleting carry the descript.ion comments along; the comments files
+  themselves are not copied as files.
+
+## 0.40.0 (2026-11-29): Find Files complete
+- **Path masks** (TC 9+) in Find Files, "Only files of this type" of Copy/Move, Synchronize
+  Directories and Select Group:
+  - `sub\*.txt` finds text files in folders named "sub" anywhere, `\sub\*.txt` only in "sub"
+    directly in the folder searched, and `**` stands for any number of folders
+    (`dir1\**\dir2\*.dll`). In branch view and search results, Select Group matches the paths.
+  - Folder names ending with `\` now work like TC's traverse filters: `*.txt sub\` takes the files
+    of the folder searched and of every "sub" folder, `\sub\**\` those of "sub" with all its
+    subfolders. `| \` leaves out the files of the folder searched itself, and in Find Files
+    `| **\` leaves out folders in which nothing was found. A selected folder that the filter
+    excludes is not copied and stays selected.
+- **Text search inside archives**: with "Search archives", the files in archives are unpacked on
+  the fly and searched (encrypted ones are skipped).
+- **Office xml**: searches the text of Word, Excel and PowerPoint files, OpenOffice/LibreOffice
+  documents and EPUB books instead of their compressed bytes (a separate encoding option, as in
+  TC). **ASCII (DOS)** searches the DOS code page.
+- In "Find text", `\t` finds a tab, `\n` a line break and `\\` a backslash (TC).
+- **Only search in selected directories/files**: searches only the entries marked in the panel.
+- **Search in found files (F2)**: the next search looks only at the results shown (folders
+  among them are searched).
+- **`<` and `>`** go back and forth between the results of the window's earlier searches.
+- **List files** (`@list.txt` in "Search in") may now hold files, folders (searched within) and
+  lines with their own masks (`c:\dir\*.txt *.doc`, `c:\dir\<regular expression`); relative lines
+  start at the list file, and UTF-8 / UTF-16 files with a byte order mark are read correctly.
+  "Current directory only" finds the listed entries themselves.
+- The **Drives** button adds drives to "Search in" (or all of them).
+- A saved search whose "Search for" or "Search in" starts with `>` keeps those fields when it is
+  loaded (TC).
+
+## 0.39.0 (2026-11-28): search filters
+- **Saved searches as filters** (TC search filters): a saved search of Find Files (Load/Save page)
+  can be used wherever a mask is typed, as `>Name`. The mask lists offer the saved searches.
+  - **Select Group** (Num+ / Num-): selects the entries the search accepts (name, date, size,
+    attributes, text, plugin fields).
+  - **Copy / Move** "Only files of this type": copies only the files the search accepts (local
+    copies; the search's place, depth, archives and "Everything" do not apply, as in TC).
+  - **Synchronize Directories**: the mask field takes `>Name`, and TC's compare modes decide when
+    the search judges the two sides differently: 1x (one side matches), 2x (both, or the only
+    file), <- / -> (the left / right file must match), <+ / +>, and "!" for the files that do
+    not match. Saved with the settings.
+- **Related files in Select Group**: `*.jpg>*.cr2` also selects the .cr2 files that have a .jpg
+  of the same name.
+
+## 0.38.0 (2026-11-28): navigation and display details
+- **Breadcrumb submenus**: the separators between the path parts open a menu of the
+  subdirectories (the one after the last part: those of the current directory). **Alt+F11 /
+  Alt+F12** open the breadcrumb bar of the left / right panel as TC does: a menu of the path parts,
+  each with its subdirectories, and "Edit Path" (without breadcrumbs they edit the path, as before).
+- **One shared drive button bar** (Show > Two Drive Button Bars off, or Options > Layout): one row
+  of drive buttons above both panels that works for the active panel.
+- **Sort methods** (Options > Display): besides alphabetical and natural sorting, TC's "strictly by
+  numeric character code" (accented letters after Z) and "natural sorting by character code and
+  numbers". Settings of earlier versions keep their choice.
+- **Append \ to directory names** (Options > Display; / on macOS and Linux), alone or with the
+  square brackets.
+- `cm_OpenDriveByIndex` opens the n-th drive of the drive buttons (the number is the parameter).
+- The directory tree (Alt+F10) has **Rescan (F5)**.
+
+## 0.37.0 (2026-11-28): Lister code pages, position and regular expressions
+- **Encoding menu** in the Lister (TC): ANSI and ASCII/DOS of the system, UTF-8, UTF-16 LE/BE,
+  22 code pages (Central Europe, Cyrillic, Greek, Turkish, Hebrew, Arabic, Baltic, Vietnamese,
+  Thai, the DOS code pages, Mac Roman, KOI8-R/U and ISO 8859 variants) and Japanese, Chinese and
+  Korean where the system converts them (always on Windows); "Other Code Page..." takes a number.
+  Searches use the chosen code page too.
+- **ASCII/DOS mode** now shows DOS characters (box drawing, accented letters) on Windows; before,
+  it fell back to Latin-1 there. It uses the system's DOS code page.
+- **Position in percent** at the right of the Lister's menu bar (TC's "xxx%"): where the last
+  visible line is; click it to jump to a position (decimals with a dot or comma).
+- **Find**: "Whole words" and "Regular expression" (text and HTML modes); without a regular
+  expression, `\t` stands for a tab and `\\` for a backslash (TC).
+- The archive name encodings use the same code page tables (`tools/make_codepages.py` generates
+  them from Python's codecs).
+
+## 0.36.0 (2026-11-27): file operations complete
+- **Overwrite dialog**: "Append" adds the source to the end of the existing file; More Options
+  has "Compare by Content" (also Ctrl+F3), "Rename Existing Target File..." (the existing file
+  gets a name you choose, then the copy takes its place) and "Rename older target files, skip
+  newer". F3 shows the existing file in the Lister, Shift+F3 the one being copied. "Thumbnails"
+  shows pictures of both files (remembered).
+- **Rename each file separately**: Shift+F5 / Shift+F6 with several files offers this option in
+  the dialog; you are then asked for a new name for every file (unchanged names are left out).
+- **Related files** in "Only files of this type": `*.jpg>*.cr2` copies the .jpg files plus the
+  .cr2 files that have a .jpg with the same name; `|**\` at the end leaves out folders that would
+  stay empty.
+- **Hidden and system files** (Windows) are confirmed before they are overwritten or deleted
+  permanently, like read-only files (Options > Operation: "Overwriting/deleting read-only, hidden
+  or system files"). Overwriting such a file used to fail with "access denied"; now it works.
+- **Drag and drop with Ctrl+Shift** (Command+Option on macOS) creates links to the dropped files:
+  shortcuts on Windows, symbolic links elsewhere.
+- Progress window: click the counters to see what remains instead of what is done; the full
+  names of the current files appear when hovering over them.
+
+## 0.35.5 (2026-11-27): panels no longer jump back after operations
+- **A panel no longer returns to the previous directory** when a file operation (copy, pack,
+  delete, ...) finishes just after you opened another directory: the refresh at the end of the
+  operation now reads the directory being opened instead of the one shown before. The same applies
+  to Reread (Ctrl+R) pressed while a directory is still loading.
+
+## 0.35.4 (2026-11-27): no access token for updates
+- **The "GitHub access token" field is gone** from Options > Misc: the releases are public, so the
+  update check and one-click update always ask GitHub anonymously. A token saved by 0.35.0 - 0.35.3
+  is deleted from the settings file the next time the options are saved.
+- Help > Check for Updates says "none has been published yet" when GitHub finds no release, without
+  the hints about tokens and private repositories.
+
+## 0.35.3 (2026-11-27): releases in a public repository
+- **Releases are published in the public repository
+  [Orthrus-FM-Releases](https://github.com/ericgur/Orthrus-FM-Releases)**, which holds the
+  packages, the user guide (the README) and the license; the source repository stays private. The update
+  check (Help > Check for Updates and the automatic one) reads the latest release there, so it
+  works without a GitHub account or access token, and copies can be shared with testers.
+  Versions up to 0.35.2 look in the private source repository: install 0.35.3 by hand once.
+- Help (F1), Help > Visit Homepage, the About box and the packages' homepage (installer, .deb,
+  Linux desktop metadata) lead to the public repository too.
+- Development: `tools/publish_release.sh` publishes the packages built by
+  `tools/release_packages.sh` there (with the user guide generated from the README by
+  `tools/public_docs.py`) and checks that the release is visible without logging in.
+
+## 0.35.2 (2026-11-27): installer updates without questions
+- **Updating with the Windows installer asks nothing**: run over an existing installation, it
+  skips the license, folder, desktop icon and "Ready to Install" pages (the installation's folder
+  and desktop icon choice are kept) and closes a running Orthrus-FM without the "applications are
+  using files" question. Its last page says "Orthrus-FM has been updated to version X" and offers
+  to start it. A first installation shows its pages as before, now with "Launch Orthrus-FM" at the
+  end.
+- **Logging off, or an installer closing the program** (the Windows Restart Manager), saves the
+  state (panels, tabs, histories) before the program ends, also when the window gets no close
+  event. While file operations or background transfers run, the program refuses to end, so they
+  are not cut off.
+- Building the Windows packages no longer prints CMake's "Invalid escape sequence" warning.
+- Development: the dev branch of a step is pushed together with `main` and the version tag, after
+  the squash merge (it keeps the step's individual commits).
+
+## 0.35.1 (2026-11-27): default column widths and window size
+- **Compact default column widths** (they are not saved, so every start uses them): one letter
+  of padding instead of two, sizes up to 9.3 GB instead of 931 GB, the platform's attributes
+  ("rahs" on Windows instead of the Unix "rwxrwxrwx"), and never narrower than the column title.
+  In a 1100 pixel window the Name column now gets about twice the room (on Linux it could be
+  squeezed to nothing).
+- **Larger first window** on big screens: 85% of the screen, up to 1400 x 900 (small screens keep
+  1100 x 720); a saved window position and size still win.
+- Size and Date columns are measured with the font's widest digit (macOS fonts have proportional
+  digits, which cut some dates off); the sort triangle is at least 11 pixels, also on macOS, whose
+  style reserves only 6.
+
+## 0.35.0 (2026-11-27): Enter starts, extensions after names, update token, smaller Linux package
+- **Enter starts** the operation in the F5/F6 Copy/Move dialog again: Qt's inline completion
+  replaced the selected target with the newest history entry instead. The same fix applies to the
+  other history fields (Find Files, Synchronize Directories, New Connection, Split File).
+- **Multi-Rename Tool**: Start! is the default button, so Enter in a field renames the files; the
+  tool closes after a successful run (Undo stays available the next time it is opened).
+- **Extensions directly after the name** (Options > Display, TC's "Show file extensions: directly
+  after filename"): the Full view shows "name.ext" in the Name column; the Ext column stays empty
+  but its header still sorts by extension.
+- **Larger sort indicator** in the column header: a filled triangle twice the size of the style's
+  (the Windows 11 style draws a 6 pixel chevron), in light and dark mode and after theme changes.
+- **Update check of a private repository**: GitHub answers 404 for the releases of a private
+  repository unless the request has a token, which the check reported as "no release published".
+  It now says so, and Options > Misc has a **GitHub access token** (stored obfuscated, never
+  exported) that the check and the download use; 401 (token rejected) gets its own message.
+- **Linux package about a third smaller** (zip 58 MB -> 40 MB, setup script 58 MB -> 28 MB,
+  installed 153 MB -> 101 MB): the bundling script follows only the libraries each file needs
+  directly and leaves GLib, the GTK stack (the GTK theme uses the desktop's own GTK), HarfBuzz,
+  CUPS and libproxy (whose backend brought libcurl, GnuTLS, OpenSSL, LDAP and Kerberos) to the
+  system; the unused Vulkan display platform plugin (libinput, libudev) is gone, the program is
+  stripped and the setup script carries a tar.xz. CUPS printers now work in the portable build
+  (Qt's CUPS print support plugin is included). ICU (40 MB, Qt's text support) remains the main
+  difference to Windows and macOS, which have ICU built in. The setup script names missing system
+  libraries.
+- macOS keyboard: the owner confirmed that TigerVNC sends the PC Alt key as Command and Ctrl as
+  Control, which is the default layout since 0.31.0.
+
+## 0.34.1 (2026-11-27): release script fixes
+- 0.34.0 is the first version published as a GitHub release with packages for all platforms.
+  Note: the update check reads releases anonymously, so it sees them only while the repository
+  is public.
+- `tools/release_packages.sh` works as documented: it runs `package.bat` by its full path (and
+  keeps cmd's `/c` when MSYS path conversion is off), sends the tag to the Mac as a git bundle
+  instead of fetching it from GitHub, and no longer stops on the Mac's zsh when there are no old
+  packages to remove. The `/release` skill also checks the release the way installed copies see it.
+
+## 0.34.0 (2026-11-27): updates
+- **Automatic update check** every 7 days (Options > Misc, 0 = only on request; the check runs
+  a few seconds after the start and stays quiet when offline or up to date). A new version is
+  offered with **Update Now**, Release Page, Skip This Version and Later.
+- **One-click update**: Update Now downloads the portable package of the platform from the GitHub
+  release, unpacks it, closes Orthrus-FM, puts the new version in place (the program folder on
+  Windows and in the portable Linux build, the app bundle on macOS; a portable `OrthrusFM.ini`
+  stays) and starts it again. Copies that cannot update themselves (a .deb, a build, a folder
+  without write access) open the release page instead.
+- The **Copy/Move dialog** (F5/F6) shows the size and the number of selected files and folders
+  next to "Only files of this type", as TC does, and has TC's **Tree** button to pick the target
+  directory from the directory tree.
+
+## 0.33.0 (2026-11-27): documentation, packages and releases
+- **README** rewritten for users: installing (portable packages and installers per platform,
+  first start of unsigned downloads), everyday use, settings and a feature overview; the history
+  of the versions moved into this **CHANGELOG**.
+- **DEVELOPMENT.md**: requirements, setting up a build from scratch on Windows, macOS and Linux,
+  building and testing, code rules, the workflow with its merge gate (clean compilation and all
+  tests on every platform) and a version tag for every merge into main, and how releases are made.
+- **Packages for every platform**, each portable (nothing else to install) and with an installer:
+  Windows zip and a per-user Inno Setup installer (no administrator rights, Start menu entry,
+  uninstaller); macOS zip of the app, .dmg and .pkg; Linux zip with Qt and its libraries bundled
+  and a setup script that installs it for the user (or system-wide as root) with a menu entry.
+  `./package.sh deb` still builds a .deb that uses the distribution's Qt.
+- `tools/release_packages.sh` builds the packages of a tagged version on all three platforms from
+  Windows; the `/release` skill for Claude Code runs the whole release.
+
+## 0.32.0 (2026-11-27): settings transfer, Options search and themes
+- **Export and import settings** (Configuration > Export Settings / Import Settings) to carry
+  them to other computers and platforms: colors and fonts, options, custom columns and view
+  modes, redefined hotkeys and saved Multi-Rename/search/sync settings by default; directory
+  hotlist, user commands and Start menu, associations, FTP connections (without passwords) and
+  plugins on request. Window positions, panel paths, tabs and histories stay on each computer.
+  An import replaces the chosen categories and applies at once.
+- The same from the **command line**, for automation:
+  `OrthrusFM --export-settings file.ini [--settings-categories colors,hotkeys|all]` and
+  `OrthrusFM --import-settings file.ini [--settings-categories ...]` (with `/I=` for another
+  settings file); exit code 0 on success, 1 on an error, 2 for an unknown category.
+- **Search in the Options dialog**: the field above the page list hides the pages without a
+  matching option and marks the matching options.
+- **Reset Page** in the Options dialog sets the options of the shown page to their defaults.
+- **Theme** (Options > Colors): the native look, or the **Orthrus look** with its own light and
+  dark colors on Qt's Fusion style, the same on every platform. It is the default on Linux, where
+  many desktops cannot switch Qt between light and dark, so "Light", "Dark" and "Follow system"
+  work there now.
+
+## 0.31.0 (2026-11-27): keyboard, quick filter and Multi-Rename layout
+- **macOS keyboard** (Options > Misc, from the next start): no default key needs the Option key.
+  The default places TC's keys as on a PC keyboard (and as VNC viewers send them): **Ctrl is
+  Control (⌃) and Alt is Command (⌘)**, so Alt+F1 is ⌘F1 and Ctrl+C is ⌃C; ⌘Q still quits.
+  Alternatives: Ctrl = ⌘ with Alt = ⌃⌘, Alt = ⌃, or Alt = ⌥ (Qt's mapping). Menus, tooltips, the
+  function key bar and the quick search follow the choice.
+- **Ctrl+Shift+Up** copies the name under the cursor to the clipboard, **Ctrl+Alt+Shift+Up** its
+  base name without extension (`report.final.txt` -> `report.final`); `om_CopyNameToClip` and
+  `om_CopyBaseNameToClip`, also in the Mark menu. TC's Ctrl+Shift+Up (open the directory in a new
+  tab of the other panel) keeps its command without a default key.
+- The **quick filter is sticky**: once switched on (Filter button or Ctrl+S), every quick search
+  filters the list until it is switched off; the state is saved (Options > Quick Search).
+- **Right-button marking**: holding the right button opens the context menu after 2.5 s (a small
+  progress bar shows the time; Options > Operation sets it), the keyboard menu key works too.
+- "Alt+letters" quick search never takes a key that belongs to a command.
+- The **Multi-Rename Tool** is laid out like TC's: placeholder buttons with names ("[N] Name",
+  "[YMD] Date", ...), "+" and "#" menus with less used fields, upper/lowercase below search &
+  replace, "F2 Load/save settings" below the counter, Ext. and Location columns and a status line
+  with Start!, Undo, Result list and Close.
+
+## 0.30.1 (2026-11-26): fixes
+- The file lists use a **12 point font** by default (the system's 9 points on Windows were too
+  small); a font chosen in Options > Font is used as it is.
+- macOS: **folder tabs** are drawn from the palette, so their titles are readable in dark mode.
+- Windows: **Delete** in Explorer's context menu runs Orthrus-FM's delete, with its confirmations
+  (also for non-empty folders) instead of Explorer's silent move to the recycle bin; Shift
+  deletes permanently, as with Shift+F8.
+
+## 0.30.0 (2026-11-26): packaging
+- **Packages** built with `package.bat` / `./package.sh` (CMake's CPack) into `dist/`: on
+  Windows a zip of the program with the Qt runtime, plus an installer when Inno Setup 6 is
+  installed; on macOS a drag-and-drop `.dmg` with the ad-hoc signed `OrthrusFM.app`; on Linux a
+  `.deb` with a desktop entry, icon and AppStream metadata, depending on the distribution's Qt.
+- **Portable use**: an `OrthrusFM.ini` next to the program keeps the settings there instead of
+  in the user profile (like a portable Total Commander); `/I=` still takes precedence.
+- Release notes with the first-start notes for unsigned downloads.
+
+## 0.29.0 (2026-11-26): localization
+- The user interface is available in **German, French, Spanish, Hebrew, Japanese, Traditional
+  Chinese and Simplified Chinese** besides English. Hebrew uses a right-to-left layout (file
+  names, dates and sizes keep their own reading order).
+- **Language page** (Configuration > Options > Language, `cm_LanguageConfig`): "System language"
+  (the default: the first supported language of the operating system, else English) or one of
+  the languages; like TC, the new language is used from the next start. `OPENLANGUAGEFILE` in
+  buttons and user commands takes a language code or the path of a compiled translation (.qm).
+- Qt's own texts (standard buttons, file dialogs) are translated too where Qt ships the language.
+
+## 0.28.0 (2026-11-26): appearance
+- **Colors** (Configuration > Options > Colors, `cm_ColorConfig`), each with "Default" for the
+  system's: file list text, background, **background 2** for every second line, cursor and cursor
+  text, **inverted cursor** (a bar, or TC's dotted frame) and **inverted selection** (marked files
+  as bars in the mark color); path headers of the active and the inactive panel; Lister text and
+  background; tooltip (hint) text and background. View modes still override the backgrounds.
+- **Fonts** (Options > Font, `cm_FontConfig`): besides the file list font, a **main window font**
+  (menus, bars, path headers, command line) and a **dialog font** (dialogs and the other windows).
+
+## 0.27.1 (2026-11-26): fixes
+- Deleting a non-empty folder to the trash asks first, like deleting it directly (option
+  "Confirm deleting non-empty folders").
+- macOS: folder tab titles keep the system's colors (readable in dark mode); key names in tooltips,
+  options and the function key bar use the Mac symbols (⌘ ⌥ ⇧); quick search in the
+  "Alt+letters" mode also works with the Control key, since Option+E/U/I/N type accents.
+- The Multi-Rename Tool is arranged like TC's: file name mask, extension, search & replace, and
+  upper/lowercase with the counter side by side above the list.
+
+## 0.27.0 (2026-11-26): misc tools
+- **Ignore list** (Options > Ignore List, `cm_IgnoreConfig`; on/off with `cm_SwitchIgnoreList`):
+  listed names and paths are not shown, copied (also in subfolders), counted or synchronized.
+  TC syntax: names with wildcards (several per line), full paths, `\name` below the root of every
+  drive, `\*\` for any folders, a trailing `\` for folders only, `*:` / `plugin:` / `FTP:` /
+  `FTP:server:` prefixes.
+- **Log file** of file operations (Options > Log File, `cm_LogConfig`): copy/move/rename, delete,
+  folders, unpack, in TC's line format (`26.11.2026 14:03:12: Copy(OK): source -> target`), with
+  rotation every day or by size and a limit of kept copies.
+- **Directory history** options (Options > History, `cm_HistoryConfig`): saved on exit as
+  `[LeftHistory]`/`[RightHistory]` and restored at start, maximum saved and shown;
+  `cm_ConfigSaveDirHistory` saves it now.
+- **Save details to file**: `cm_SaveDetailsToFile` and `cm_SaveHdrDetailsToFile` (UTF-8, ANSI and
+  Unicode variants) write the shown columns of the selected entries.
+- **Printing**: Files > Print > file list (`cm_PrintDir`) and with subdirectories
+  (`cm_PrintDirSub`) with a print preview and a header with directory, date, time and pages;
+  **Ctrl+F9** prints the file under the cursor (the associated program on Windows, otherwise
+  text and pictures directly); the Lister prints with **Ctrl+P**.
+- **Help**: F1 opens the documentation, `cm_Keyboard` lists the keys of all commands (with a
+  filter), visit homepage, **check for updates** (asks GitHub for the latest release; only when
+  chosen).
+
+## 0.26.0 (2026-11-26): platform integration
+- **Command line parameters** (TC syntax; on macOS and Linux the switches start with `-`):
+  `[left [right]]`, `/L=` `/R=`, `/O` (pass to the running copy; `/O=0` never start a new one),
+  `/N` (new copy), `/T` and `/B` (new tabs, in the background), `/S` (source/target instead of
+  left/right), `/P` (parent with the cursor on the name), `/A` (archives as files), `/P=L|R`
+  (active panel), `/M=0|1|2` (light/auto/dark), `/I=file.ini` (another settings file), `/D=n`
+  (delay); paths can be `FTPOPEN:name`, `LOADLIST:file` and `.tab` files. Tools without the main
+  window: `/S=L[:AT1..7V F] file` (Lister), `/S=C file1 file2` (compare), `/S=F path` (Find
+  Files), `/S=S[:[=]profile] left right` (Synchronize dirs).
+- **Allow only one copy** and **move to the system tray when minimized** (Options > Operation):
+  a second start hands its command line to the running copy (local socket per user and
+  settings file) and brings it to the front.
+- **Explorer's context menu** (Windows, option): right click and Shift+F10 show the shell's menu of
+  the selected files with Orthrus-FM's own menu as a submenu; on empty space the folder's menu
+  with "New" and "Paste"; Shift adds the extended commands. Drive context menu
+  (`cm_DriveContextMenu`), Windows share dialog (`cm_ModernShare`), run as another user
+  (`cm_OpenAsUser`).
+- **Network** (Windows, Net menu): map and disconnect network drives, share/unshare a folder (its
+  Sharing page), show a server's shares including administrative ones (`\\server` lists them),
+  who opened a file over the network (administrators). **NTFS security**: permissions, auditing
+  and owner open the Security page.
+- **Trash in a panel** (Windows recycle bin, Linux freedesktop.org trash; Commands > Trash):
+  deleted entries with their deletion time; F5 copies out, F6 moves out, F8 deletes for good,
+  **Restore from Trash** (`om_RestoreFromTrash`, also in the context menu) moves them back.
+- **"Everything" searches** (Windows, voidtools' Everything must be running): a Find Files mask
+  starting with `ev:` passes the rest to Everything, `ed:` limits it to the "Search in" folders;
+  size, date, attribute, text and plugin conditions still apply.
+- Special folders: Fonts in the panel, Control Panel, Printers and Network in Explorer.
+
+## 0.25.0 (2026-11-26): plugins II (file system and Lister plugins)
+- **File system plugins (.wfx)**: Options > Plugins adds them under the plugin's root name
+  (TC `[FileSystemPlugins]`, `fsplugin.ini` next to the settings). They appear in the drive menu
+  (Alt+F1/F2) and open as panel paths `wfx://Plugin name/dir`: browse, F3/F4 and Enter (downloaded
+  to a temporary file; plugin "open" verbs, links to other plugin folders), F5/F6 in both
+  directions and between two plugins, F7, F8, Shift+F6 and Synchronize dirs, like FTP servers. The
+  plugins' questions (user name, password, ...) are dialogs; the disconnect button calls the
+  plugin's disconnect command.
+- **Lister plugins (.wlx, Windows)**: Options > Plugins adds them (TC `[ListerPlugins]` with
+  detect strings, `lsplugin.ini`). The Lister (F3) and the quick view (Ctrl+Q) ask the first
+  plugin whose detect string matches and embed its window; the find bar, Ctrl+C and Ctrl+A go to
+  the plugin, keys 1-7 switch back to the built-in views.
+- **Install from a plugin archive**: Enter on an archive with a `pluginst.inf` (TC format: type,
+  file, file64, defaultdir, defaultextension, description) offers to install the plugin into
+  `plugins/<type>/<dir>` next to the settings file and registers it (packer plugins with their
+  default extensions); "No" opens the archive as usual.
+- **Unload plugins** (`cm_UnloadPlugins`) releases all loaded plugins; they load again on use.
+
+## 0.24.0 (2026-11-26): plugins I (packer and content plugins)
+- **Total Commander plugins**: Orthrus-FM loads TC's plugin interface itself (our own headers,
+  written from the public plugin guides): 64-bit TC plugin DLLs on Windows, and Double Commander
+  style `.so`/`.dylib` plugins on Linux and macOS. **Configuration > Options > Plugins**
+  (`cm_PluginsConfig`) adds, removes and configures them; settings use TC's `[PackerPlugins]`
+  (`ext=flags,path`) and `[ContentPlugins]` (`N=path`, `N_detect=`) layout, and plugins get
+  `pkplugin.ini` / `contplug.ini` next to the settings file.
+- **Packer plugins (.wcx)**: archives of the assigned extensions open with Enter (or Ctrl+PgDn;
+  plugins that recognize archives by content too) and work like built-in archives: browse, F3,
+  F5/F6 out of them, Alt+F9, test, find files in them. With a plugin that can write archives:
+  **Alt+F5** offers its format in the Pack dialog (also `ext:` prefixes and separate archives),
+  F5 into such an archive adds files, F8 deletes, F7 creates folders. A plugin assigned to an
+  extension wins over the built-in formats, as in TC.
+- **Content plugins (.wdx)**: their fields appear in **custom columns** (`[=plugin.field.unit]`,
+  values are fetched in the background and sort as numbers or dates), in **Find Files** (new
+  "Plugins" page: conditions with =, !=, <, >, contains, regex, ... combined with AND or OR, saved
+  with the search) and in the **Multi-Rename Tool** (`[=plugin.field]`, also `[=tc.field]`).
+  Detect strings (`EXT="MP3" | [0]=255 & FIND("ID3")`) decide which files a plugin sees.
+- Field menus list the plugins' fields and units (column editor, Multi-Rename, Find Files).
+
+## 0.23.0 (2026-11-25): FTP, SFTP and the background transfer manager
+- **FTP and SFTP in the panels** (menu "Net"): a panel shows a directory on a server like a local
+  one (`ftp://user@host/dir`, also typed in the path editor or with `cd`); open connections are
+  listed in the drive menu. **FTP**, **FTP over TLS** (explicit, `ftpes://`), **FTPS** (implicit,
+  `ftps://`) and **SFTP** (`sftp://`, built in: password, private key or SSH agent; unknown host
+  keys are remembered in `known_hosts` next to the settings, changed keys refused). Listings in
+  Unix, Windows/IIS and MLSD format; IPv6 addresses (`[::1]:21`).
+- **Connect** (Ctrl+F, `cm_FtpConnect`): saved connections with name, protocol, host and port,
+  user, password (saved only on request, obfuscated), remote and local directory (for the other
+  panel), passive mode, transfer mode, hidden files, certificate check and private key; new,
+  duplicate, edit, delete. **New connection** (Ctrl+N, `cm_FtpNew`): a host name or URL with a
+  history; web addresses (`http://`, `https://`) are downloaded instead. A missing password is
+  asked for; the login directory is found in the background. **Disconnect** (Ctrl+Shift+F) returns
+  the panel to its last local directory and offers to save connections opened by URL.
+  `FTPOPEN name` opens a saved connection (buttons, menus, command line).
+- **File operations on servers**: F5/F6 download, upload and copy between two servers (moves on
+  one server are renames), Shift+F5/F6, F7 (several levels), F8 (recursive), Shift+F6, conflicts
+  and errors as for local files; drag and drop or paste onto a server uploads. F3, Enter and
+  Alt+Enter work on server files (downloaded to a temporary copy); **F4** edits a copy and uploads
+  it after a question when it was saved. `cm_FtpResumeDownload` continues partial downloads.
+- **Transfer mode** (Ctrl+Shift+M): binary, text (ASCII) or automatic by file type;
+  `cm_FtpHiddenFiles` lists hidden files (`LIST -a`); `cm_FtpAbort` stops running transfers.
+- **Command line on a server**: `cd dir` changes the server directory (`cd /`, `cd ..`, a URL),
+  `md` creates directories, anything else is sent to the server and the reply is shown (e.g.
+  `SITE CHMOD 644 file`, or SFTP's `chmod 644 /path`).
+- **Background transfer manager** (`cm_OpenTransferManager`): a queue of downloads, uploads,
+  copies and moves that runs one after the other while you keep working; **F2 Queue** in the
+  copy dialog adds a job; "+" adds a URL or the selected files (download, copy, move), Ctrl+V
+  pastes URLs, "-" removes entries or aborts the running one, Up/Down reorder, **Pause** and a
+  **speed limit** (KB/s, also for local copies). Progress of the file and the job with speed.
+- **Download lists** (TC format): `cm_FtpAddToList` adds the selected server files to a list,
+  `cm_FtpDownloadList` queues a list: URLs (to the target panel or `-> destination`),
+  `put:local -> ftp://...`, `copy:`/`move:` `a -> b`, `sleep:ms`, `header: Name: value`.
+- **Synchronize with FTP**: Synchronize directories (`cm_FileSync`) works with a server on
+  either side: compare (also by content, which downloads), copy in both directions and delete.
+  Uploaded files get the time the server reports, so both sides compare equal afterwards (TC).
+- **Options > FTP**: default transfer mode, passive mode, hidden files, the panel new
+  connections open in, connect timeout, all transfers in the background, the download list file.
+- The progress dialog shows the transfer **speed**; libcurl, libssh2 and OpenSSL come from vcpkg.
+
+## 0.22.0 (2026-11-25): button bars and user commands
+- **Button bars**: a horizontal bar below the menu and a **vertical bar** in the separator
+  between the panels (Configuration > Screen Layout, `cm_VisButtonBar`, `cm_VisButtonBar2`).
+  Bars are Total Commander **.bar files** (`default.bar` / `vertical.bar` next to the settings
+  file, or any file chosen in Options > Layout); TC's own bars can be used as they are. Buttons
+  run internal commands (by name or TC number), several commands at once (`cd "x",cm_SelectAll,
+  CM_WAIT 500,cm_Copy`), user commands, programs and documents with parameters, and **sub-bars**
+  (a .bar file as command: switches the bar, or opens it as a menu with "minimized"/Shift).
+  Right-click: change or delete a button, edit the whole bar (`cm_ButtonConfig`,
+  `cm_ButtonConfig2`: add, separator, line break, sub-bar, move with Shift+arrows), hide the bar.
+  Files dropped onto a program button are passed to it; **Shift+drop** adds them as buttons.
+  **Alt+Shift+F11 / Alt+Shift+F12** use a bar with the keyboard. Icons: icon files (.ico, .png,
+  .svg), program icons (Windows: also `file.exe,3`), theme icons for common commands, otherwise
+  a tile with the command's initials; `cm_ReloadBarIcons`.
+- **Parameters** as in TC: `%P %N %T %M %O %E`, selections `%S %R %P%S %T%R` (also `%S3`,
+  `%S+2-4`, `%S-1`, `"before%Safter"`), `%C1 %C2` (compare files), `%B %BT %B- %B+` (directory
+  names), list files `%L %F %UL %UF %WL %WF` (with `%a`, `%y`, `%Y`), `%Q` (no automatic
+  quotes), `%X`/`%x` (left/right), `%|VAR|`, substrings `%N:~0,5`, `?` (edit before starting),
+  start path, run minimized/maximized.
+- **Commands with parameters**: `CD` (with masks; the start path goes to the other panel),
+  `SELECTFILES[DBULRTS]`, `OPENBAR[1|2]`, `OPENBARMENU`, `OPENTABS`/`APPENDTABS[L|R]`,
+  `SAVETABS[2][L|R]`, `SAVESELECTION[A|W]`, `SAVEDETAILS[H][A|W]`, `LOADSELECTION`, `LOADLIST[0]`,
+  `OPENCUSTOMVIEW[LRSTB]`, `SYNCOPEN [=]name`, `LOADSEARCH [=|==]name`, `MULTIRENAME [=|==]name`
+  or `<UNDO>`, `ZIPFROMLIST`, `CM_WAIT`; and optional parameters of internal commands, e.g.
+  `cm_SrcViewModeList 2` (or a name), `cm_100Percent 60`, `cm_50Percent -10`, `cm_Select 5`,
+  `cm_GoToFirstFile 1`, `cm_SrcBySize 2`, `cm_SrcNegOrder 1`, `cm_SrcOpenDrives D`,
+  `cm_List file`, `cm_QuickFilter 1`, `cm_MkDir /N="a|b" /G`. They work on buttons, in menus,
+  the Start menu and on the **command line** (`cm_...`, `em_...` with parameters).
+- **User commands** (`em_*`): named commands with program, parameters, start path, icon and
+  tooltip, usable like internal commands (buttons, menus, hotkeys, command line). Words after the
+  name are passed on (`%A`, `%A1`, `%A2+`, ... in their parameters). Created and edited in the
+  **command browser**, which also imports TC's usercmd.ini.
+- **Command browser** (`cm_CommandBrowser`, also "..." next to every command field): all
+  commands by category with TC number, hotkeys and description, a filter, Ctrl+C copies the name;
+  the "User commands" page creates, copies, edits and deletes `em_` commands.
+- **Start menu** (menu "Start", `cm_ChangeStartMenu`): items with commands, separators and
+  submenus, each item with an optional hotkey; `cm_UserMenu1..n` run item n.
+- **Hotkeys** (Configuration > Options > Misc): redefine the key of any internal or user command
+  (or remove a key), see which command has a key, import TC's `[Shortcuts]` from a wincmd.ini.
+- **Main menu file**: the main menu can be replaced by a TC `.mnu` file (`POPUP`, `MENUITEM`,
+  `STARTMENU`; unknown commands are left out); the built-in menu is used otherwise.
+
+## 0.21.0 (2026-11-25): custom columns and view modes
+- **Custom columns views** (Configuration > Custom Columns): any number of named views with
+  columns made of fields like `[=tc.size.K] KB`, `[=tc.writedate.Y-M-D]`, `[=tc.creationdate]`,
+  `[=tc.comment]`, parts (`[=tc.name:1-8]`) and prefixes/suffixes shown only with a value. The
+  "Field..." button lists the fields. **Shift+F1** shows the menu of views; the views can be
+  sorted by their columns (numbers and dates compare as such). Next/previous view commands.
+- **View modes** (Configuration > View Modes): a columns view, sort order, panel background
+  (also for every second line) and tab color under a name; chosen from Show > View Mode or
+  switched **automatically** by rules: directory paths (`C:\Photos\*`) or a share of file types
+  (at least 60 % `*.jpg *.png`). When no rule matches any more, the previous view comes back.
+
+## 0.20.0 (2026-11-25): thumbnails, comments and trees
+- **Ctrl+Shift+F1** shows thumbnails (preview pictures loaded in the background); Zoom In/Out
+  change their size, "Reload Thumbnails" loads the selected ones again.
+- **Ctrl+Shift+F2** shows the Comments view (name and descript.ion comment); **Ctrl+Z** edits the
+  comment of the file under the cursor (also multi-line, in TC's descript.ion format).
+- **Ctrl+F8** shows a directory tree instead of the file list; the other panel shows the files of
+  the directory chosen in it.
+- **Ctrl+Shift+F8** cycles through one separate tree (for the active panel), two separate trees
+  (one per panel) and none; Show > Separate Tree has the three states.
+- File tips: hovering over a file shows its size, date and comment (Configuration > Display, or
+  "File Tips" to switch them; "Show File Tip" shows the tip of the file under the cursor).
+- Links and shortcuts get TC's arrow on their icons ("Icon Overlays" switches it; "Reload Icons").
+
+## 0.19.0 (2026-11-25): archives, pack and change
+- **Alt+F5** packs the selection (**Alt+Shift+F5** moves it into the archive): ZIP, 7z, tar, tgz,
+  tbz, txz, tzst, or a single file as gz/bz2/xz/zst; compression level 0-9, path names,
+  recursion, move to archive, one archive per file/folder (optionally without the folder itself),
+  and ZIP encryption (AES-256 where the system offers it, otherwise ZIP 2.0). The target accepts
+  TC's "zip:" style prefixes and a folder inside the archive ("C:\a.zip\docs").
+- Archives can be changed like folders: **F5/F6 into an archive**, paste or drop files on it,
+  **F6 out of an archive**, **F8** deletes, **F7** creates folders, **Shift+F6** renames, copying
+  from one archive into another works too. ZIP, 7z and tar archives can be changed; an archive is
+  replaced only once its new copy is complete.
+- **F4** on a file in an archive opens an unpacked copy in the editor; when it is saved, Orthrus
+  offers to pack it back.
+- **ZIPFROMLIST** *archive listfile* [-m] [-0..-9] in the command line packs the listed files.
+
+## 0.18.0 (2026-11-25): archives, browse and unpack
+- **Enter** opens archives like directories: ZIP, 7z, RAR, tar (also .tgz, .tar.bz2, .tar.xz,
+  .tar.zst), CAB, ISO, LZH, cpio, xar, deb/ar, rpm, and single compressed files (.gz, .bz2, .xz,
+  .zst, .lz4), which show the one file inside. **Ctrl+PgDn** opens any file as an archive.
+  Archives inside archives open too; going up leaves the archive with the cursor on it.
+- **F5** in an archive unpacks the selection (with or without the stored paths, overwrite or
+  ask), with the usual progress, pause, cancel and overwrite dialogs.
+- **Alt+F9** (also Alt+F6) unpacks the selected archives, or files of the open archive: target,
+  files to unpack (mask), name encoding, paths, overwrite, one subdirectory per archive.
+- **Alt+Shift+F9** tests archives (reads all data and checks the CRCs) and lists the results.
+- **Enter / F3** on a file in an archive unpacks it to a temporary directory and opens or views it.
+- Encrypted ZIP and 7z entries ask for the password.
+- **Files > Archive Name Encoding**: decode names of old ZIP files with a DOS or Windows code page
+  (437, 850, 852, 866, 1250, 1251, 1252) or UTF-8.
+- **Alt+Enter** in an archive shows the stored information (path, size, date, permissions,
+  encryption, format); on `..` it shows the archive's totals.
+- **Find Files** has a "Search archives" option (names, sizes, dates; not text).
+
+## 0.17.0 (2026-11-25): file tools
+- **Files > Change Attributes**: tri-state boxes for the Windows attributes (archive, read-only,
+  hidden, system) or the Unix permissions (checked sets, unchecked clears, gray keeps), recursion
+  into directories, and new modified/created/accessed times.
+- **Alt+Enter** shows the properties (Explorer's property sheet on Windows, an own window
+  elsewhere); **Version Information** reads the version resource of Windows programs.
+- **Ctrl+Shift+F5** creates shortcuts (Windows) or symbolic links (macOS, Linux) of the selection
+  in the target directory.
+- **Split File** into parts `name.001`, `name.002`, ... with TC's `.crc` file; **Combine Files**
+  joins them (also Unix `split` parts) and checks the CRC.
+- **Encode/Decode File**: MIME (Base64), UUE and XXE, decoding also from several parts.
+- **Create Checksum Files** (CRC32/SFV, MD5, SHA1, SHA256, SHA512, SHA3; one file for all or one
+  per file, Windows or Unix format) and **Verify Checksums** with a result list.
+- The tools run in the background with a progress window and Cancel.
+- **Commands > System Information** and **Volume Label** (Windows).
+
+## 0.16.0 (2026-11-25): compare by content
+- **Files > Compare By Content** compares two files side by side: the two marked files, the
+  marked file and the one marked in the other panel, or the file under the cursor and the file
+  with the same name in the other panel (as in TC). Double-clicking a pair in the Synchronize
+  window does the same.
+- Text files are compared line by line (unique lines anchor the comparison, so moved blocks and
+  large files work well); changed lines are paired, missing lines leave gaps, and the differing
+  characters are highlighted. Binary files are shown as hex rows (8/16/24/32 bytes).
+- **Alt+Down / Alt+Up** jump to the next/previous difference; "only differences" hides equal
+  lines except for a number of context lines; case sensitivity, "ignore repeated spaces" and the
+  encoding of each side can be changed; **Ctrl+F / F3** find text in both files; **Ctrl+U** swaps
+  the sides; **F9** toggles the two-line list of the current row.
+- **F6** edit mode: **Copy ->** / **Copy <-** copy a difference (or the selected rows) to the other
+  file, **Ctrl+Z** undoes, **Ctrl+S** saves (keeping encoding, byte order mark and line ends).
+- An external compare program can be configured (Options > Viewer/Editor, `%1 %2`);
+  "Compare by content (internal tool)" always uses the built-in one.
+
+## 0.15.0 (2026-11-25): synchronize directories
+- **Commands > Synchronize Dirs** compares the directories of both panels, including
+  subdirectories, and lists every file side by side with a direction: copy left to right,
+  copy right to left, equal, or different.
+- Options: subdirectories, compare by content, ignore the date (same size counts as equal),
+  asymmetric (the right side becomes a copy of the left; extra files there are deleted), empty
+  directories, a file mask (`*.cpp *.h | build\`) and "only selected" (the names marked in the
+  main window).
+- Show buttons hide entries by result (Ctrl+Shift+L/E/N/R/D/S); clicking the middle column or
+  pressing Space changes the direction; the context menu sets, removes or reverses it; F3 views
+  the files.
+- **Synchronize** copies the shown entries (keeping file times), deletes in asymmetric mode,
+  shows progress and compares again. Directories and options can be saved as named profiles.
+- Start directories can be given on the command line: `OrthrusFM <left> <right>` (on Windows
+  also TC's `/L=path /R=path`).
+
+## 0.14.0 (2026-11-25): compare directories and branch view
+- **Shift+F2** compares the directories of both panels: newer files and files missing on the
+  other side are marked (times within 2 seconds count as equal, as on FAT drives). Variants also
+  mark subdirectories missing on the other side, or show only the marked entries ("Mark newer,
+  hide same"; Mark menu).
+- **Ctrl+B** (branch view) lists all files of the current directory and its subdirectories with
+  their relative paths, read in the background (**Esc** cancels); all file commands work on them.
+  **Ctrl+B** again goes to the directory of the file under the cursor. **Ctrl+Shift+B** lists the
+  marked files and the files in the marked directories.
+- **Ctrl+L** calculates the space of the selection (files, folders, total size).
+
+## 0.13.0 (2026-11-25): Multi-Rename Tool
+- **Ctrl+M** renames the marked files and folders with Total Commander's mask language, previewed
+  live: `[N]` name, `[E]` extension, `[A]` full name, ranges such as `[N2-5]`, `[N2,5]`, `[N-8,5]`,
+  `[N2--5]`, `[N02-9]` (zero fill), `[P]` / `[G]` / `[B0]`..`[B9]` / `[B+0]`.. parent directories,
+  `[S]` size, `[C]` counter (`[C10+5:3]`, `[C+1/100]`, `[Caa+1]`, `[C:a]`), `[c]`, date and time
+  (`[YMD]`, `[hms]`, `[y]`, `[H]`, `[i]`, `[v]`, `[d]`, `[t]`) from the file time, the opening time
+  or the last change (`[T1]`..`[T3]`, offsets like `[T1+60m]`), case switches (`[U]`, `[L]`,
+  `[F]`, `[f]`, `[n]`), `[I]` (folders without extension), `[X]` clipboard, `[%VAR%]` environment
+  variables, `[u]`, `[[]` and `[]]`. A `\` in the mask moves files into (new) subdirectories.
+- **Search & Replace** after the mask: several texts separated by `|`, `*` and `?` wildcards,
+  case sensitive (`^`), first occurrence only (`1x`), in the extension (`[E]`), regular expressions
+  with `$1` groups and substitution of the whole name. Global case conversion including English
+  title case.
+- The list can be reordered (drag, **Shift+Up/Down**) and items removed (**Del**); name conflicts
+  are shown and can be resolved with `name (2).ext`; swaps (a->b, b->a) work.
+- **Undo** the last run (also after closing the tool), result list, **next step** (**F5**) to apply
+  another rule to the results, load new names from a file or edit them as text, presets.
+
+## 0.12.0 (2026-11-25): find files
+- **Alt+F7** opens **Find Files** (non-modal, results appear while searching). Search for TC
+  masks (`*.cpp *.h | *.bak build\` - names after `|` are excluded, directories ending in `\` are
+  not searched) or a regular expression, in one or more directories (`;`, or `@list.txt` with one
+  directory per line), to any depth or a limited one.
+- **Find text**: case sensitive, whole words, regular expression, hex bytes, NOT containing, in
+  ANSI, UTF-8 and/or UTF-16; files of any size are read in chunks.
+- **Advanced**: date range, not older than (minutes to years), size (=, <, >), attributes
+  (read-only, hidden, system, archive, directory; grayed = don't care), and **duplicate files**
+  with the same name, size and/or contents (shown in groups).
+- **Load/Save** searches by name. Mask and text histories.
+- Results: **Go to file** (double click), **View** (F3), **Feed to listbox**: the results appear
+  in the panel as a list (names relative to the search directory) where files can be viewed,
+  edited, copied, moved, renamed and deleted; ".." returns to the directory.
+- **Alt+Shift+F7** opens another search window; a command searches the directory under the cursor.
+
+## 0.11.0 (2026-11-25): editor, associations and context menu
+- **F4** edits the marked files (or the file under the cursor) with the configured editor, or the
+  system's: Notepad on Windows, the default text editor on macOS, `xdg-open` elsewhere.
+  **Shift+F4** asks for a name, creates the file if needed (also in new subdirectories), puts the
+  cursor on it and edits it.
+- **Internal associations** (Files > Internal Associations): commands per file type (TC masks)
+  for Enter, F3 and F4 that take precedence over the system associations, the Lister and the
+  editor. `%1` is the file, `%N` its name, `%P` its directory. Alt+F3 still opens the Lister.
+- **Open With** (Files menu): the system dialog on Windows, a program chooser elsewhere.
+- **Context menu** (right click, **Shift+F10**): open, open with, internal association, view,
+  edit, cut/copy/paste, copy names, rename, delete and a "New" submenu (folder, text file).
+
+## 0.10.0 (2026-11-25): Lister and quick view
+- **F3** opens the **Lister** for the marked files (or the file under the cursor), **Shift+F3** for
+  the file under the cursor only; **N** / **P** step through several files.
+- Modes (keys **1**-**7**): text, binary (fixed width), hex, image, HTML, Unicode (UTF-16) and
+  UTF-8, chosen automatically from the contents. Text encodings: ANSI (**A**), DOS (**S**),
+  UTF-8, UTF-16 with byte order mark detection. Hex and binary modes show files of any size
+  (memory-mapped); text modes show the first 16 MB.
+- Find (**F7** / **Ctrl+F**, **F3** / **Shift+F3** next and previous): text with or without case;
+  in hex and binary modes text or hex bytes (`4D 5A`). Copy and select all.
+- Word wrap (**W**), variable width font (**V**), zoom (**+** / **-**, **Ctrl+wheel**, **Ctrl+0**),
+  images fitted to the window (**F**) or zoomed (Qt's image formats). **F2** reloads, **F11**
+  maximizes, **Alt+Enter** full screen, **Esc** / **Q** / **F10** close.
+- **Ctrl+Q** shows the **quick view** in the other panel: it follows the cursor (directories show
+  their number of files and size). **Ctrl+Shift+Q** opens a separate quick view window.
+- An external viewer can be configured (Configuration > Options > Viewer); **Alt+F3** then opens
+  the Lister, and the other way around.
+
+## 0.9.0 (2026-11-24): clipboard and drag and drop
+- **Ctrl+C** / **Ctrl+X** put the marked files (or the one under the cursor) on the clipboard,
+  **Ctrl+V** copies or moves them into the current directory. The clipboard is shared with
+  Explorer, Finder, Nautilus and Dolphin in both directions (including "cut"). Pasting copies into
+  their own directory creates `name (2).ext`; cut files are pasted once.
+- **Drag and drop**: drag marked files (or the file under the mouse) to the other panel, onto a
+  directory or ".." in a list, onto a folder tab, or to other applications; files dragged from other
+  applications can be dropped too. Dropping copies, **Shift** moves. Drops into the files' own
+  directory or into themselves are refused. Directories dropped on the free space of the tab header
+  open as new tabs.
+- Drops show the copy/move dialog first (target and rename mask can be changed), which can be
+  turned off in Configuration > Options > Copy/Delete.
+
+## 0.8.0 (2026-11-24): navigation
+- **History**: **Alt+Left** / **Alt+Right** go back and forward through the visited directories
+  (per tab), **Alt+Down** or the ▾ button next to the path list them (each directory once; an
+  unfiltered list is available as a command).
+- **Directory hotlist** (**Ctrl+D** or the * button): bookmarked directories in nested submenus
+  with separators; **Shift** opens the chosen directory in a new tab. "Add current directory" and
+  an editor (add, submenus, separators, rename in place, drag or move entries). Stored in Total
+  Commander's `[DirMenu]` format.
+- **Breadcrumbs**: every part of the path above the list is clickable; a click beside the parts
+  (or `cm_EditPath`, **Alt+F11** / **Alt+F12** for the left/right panel) edits the path with
+  directory auto-completion. A typed file name opens its directory with the file selected.
+- **Directory tree** (**Alt+F10**): pick a directory from the tree of the current drive.
+- **Ctrl+U** swaps the directories of both panels, "Target = Source" copies the source directory
+  to the target panel, **Ctrl+Left** / **Ctrl+Right** show the directory under the cursor in the
+  left / right panel.
+- **Synchronous directory changing**: entering a subdirectory (or going up) in the source panel
+  does the same in the target panel when it has a subdirectory with that name.
+- **Drive buttons** above each panel (default on Windows), next/previous drive commands,
+  `cm_GoToDriveC`... The last directory of each drive is remembered across sessions (or always go
+  to the root, an option). The drive menu also lists Home, Desktop, Documents and Downloads;
+  commands for the desktop, the drive list and the trash / recycle bin.
+
+## 0.7.0 (2026-11-24): folder tabs
+- **Folder tabs** above each panel. Every tab keeps its own directory, cursor, marked files,
+  view (Brief/Full), sort order and file filter. The tab header appears as soon as there are two
+  tabs (optionally always).
+- **Ctrl+T** opens a new tab with the current directory, **Ctrl+Shift+T** in the background;
+  **Ctrl+Up** opens the directory under the cursor in a new tab (in the background unless
+  configured), **Ctrl+Shift+Up** in the other panel. Double or middle click on the free tab header
+  space opens a tab too.
+- **Ctrl+Tab** / **Ctrl+Shift+Tab** switch tabs, **Ctrl+Shift+A** lists all tabs as a menu;
+  internal commands activate tab N (`cm_SrcActivateTab1`..., also for the left/right panel).
+- **Ctrl+W** closes the tab (also middle click, optionally double click), **Ctrl+Shift+W** closes
+  all but the current and the locked tabs; close duplicates; recently closed tabs can be reopened.
+- Tabs can be dragged, moved left/right, renamed, duplicated and copied to the other panel
+  (right click on a tab). **Ctrl+Shift+U** swaps the panels together with their tabs.
+- **Locked tabs** (`*` in front): changing the directory opens a new tab instead. "Locked, but
+  directory changes allowed": the tab returns to its directory when activated, when its title
+  is clicked again, or with the root command (`!` shows it has left its directory).
+- Tabs are saved with the window. Save the tabs of one or both panels to a `.tab` file and load
+  them again, replacing or adding to the open tabs (tab context menu or Commands > Folder Tabs).
+- Configuration > Options > Folder Tabs: header with one tab, double click closes, Ctrl+Up in
+  the foreground, new tabs next to the current one, lock marker, return to the locked directory,
+  title length limit.
+
+## 0.6.0 (2026-11-24): command line and quick search
+- **Command line**: letters typed in a file list go to the command line; **Enter** runs it in
+  the active panel's directory (programs, documents, shell commands such as `dir` or `ls`),
+  **Shift+Enter** runs it in a console/terminal window that stays open. Enter on an empty
+  command line opens the entry under the cursor.
+- Built-in commands: `cd` (also `cd..`, `cd \`, `cd d:`, `cd ~`), `md` (several levels at
+  once), `rd`, and any internal command name (`cm_SrcShort`, ...). Variables: `%NAME%`
+  (environment, plus `%COMMANDER_PATH%`, `%COMMANDER_EXE%`, `%COMMANDER_INI%`), and `$NAME` for
+  cd/md/rd on macOS/Linux.
+- **Ctrl+Enter** / **Ctrl+Shift+Enter** append the name / full path under the cursor (quoted if it
+  has spaces), **Ctrl+P** appends the current path. **Alt+F8** or **Ctrl+Down** open the history,
+  **Ctrl+E** recalls the previous command. Editing keys: **Ctrl+Y** clear, **Ctrl+K** delete to
+  the end, **Ctrl+W** / **Ctrl+T** delete the word left / right, **Esc** clears and returns to
+  the list, **Tab** returns, **Up/Down/PgUp/PgDn** move the list cursor. The history is saved.
+- **Open terminal** (Commands menu): a command prompt on Windows, Terminal on macOS, the
+  configured terminal emulator on Linux.
+- **Quick search** with **Ctrl+Alt+letters** (AltGr+letters): a search box below the list moves
+  the cursor to the first name starting with the typed text; **Up/Down** jump between matches,
+  a `*` first searches anywhere in the name, text that matches nothing is refused, **Enter**
+  opens, **Esc** closes. Configurable: Alt+letters, letters only, or disabled; exact match at the
+  beginning and before a typed dot (Configuration > Options > Quick Search).
+- **Quick filter** (**Ctrl+S**, or the Filter button / Ctrl+S in the search box): only matching
+  entries stay visible, shown in the status line; it stays after closing the box and is removed
+  with **Esc**, F2/Ctrl+R or by changing the directory. **Ctrl+Shift+S** brings back the last filter.
+- **F10** activates the main menu.
+
+## 0.5.0 (2026-11-24): settings and appearance
+- **Options dialog** (Configuration > Options; Preferences / Cmd+, on macOS) with the pages
+  Layout, Display, Colors, Font, Operation and Copy/Delete. Apply and OK take effect at once;
+  everything is stored in the INI settings file.
+- **Layout**: show or hide the current directory, drive button, column header, status line,
+  command line and function key buttons (also from Configuration > Screen Layout); panels above
+  each other (vertical arrangement); window separator at 50% or 100% (only the active panel).
+- **Dark mode**: follow the system, always light or always dark (Configuration > Dark Mode
+  toggles it).
+- **Display**: hidden and system files, square brackets around directory names (`[dir]`),
+  natural or alphabetical sorting, directories always sorted by name.
+- **Colors**: the color of marked files, and **colors by file type**: TC masks such as
+  `*.zip *.7z *.rar` (or `*\` for directories) with a color each; the first matching rule wins
+  and the rules can be switched off. **Font** of the file lists.
+- **Operation**: Num+/Num* also select folders, automatic refresh, rename selects only the name,
+  and Total Commander's classic **right-button marking** (right click toggles a mark, dragging
+  with the right button marks or unmarks a run of entries).
+- **Copy/Delete**: F8/Del to the trash or not; confirmations for deleting, deleting non-empty
+  directories, overwriting files, and overwriting/deleting read-only files can be turned off.
+- Save the window position or all settings now, or open the settings file in the editor.
+
+## 0.4.0 (2026-11-24): file operations
+- **Copy (F5)** and **move/rename (F6)** the marked entries (or the one under the cursor) to the
+  other panel. The dialog proposes `<target>\*.*` and accepts, like Total Commander:
+  - a directory (created if needed), or a directory plus a rename mask such as `*.bak`,
+    `h?.txt`, `F*Rest.*` or `start_**_rest.*` (applied to all copied files);
+  - a new name for a single entry, also relative (`copy.txt` copies within the directory);
+  - "Only files of this type" (`*.txt | *.tmp`) to copy or move part of a tree.
+- **Shift+F5** copies within the same directory, **Shift+F6** renames in place (an editor over
+  the name with the part before the extension selected).
+- **F7** creates a directory (also several levels, `a\b\c`); **Shift+F7** creates it in the
+  other panel, proposing the name under the cursor.
+- **F8 / Del** move to the trash (recycle bin), **Shift+F8 / Shift+Del** delete permanently,
+  after a confirmation; non-empty directories and read-only files are confirmed again (Yes / All /
+  Skip / Cancel). Deleting a symbolic link or junction never touches what it points to.
+- When a file exists: Overwrite, Overwrite All, Skip, Skip All, Overwrite All Older, Rename, and
+  under "More Options" auto-rename copied files (`name (2).ext`), auto-rename the existing files,
+  overwrite older and equally old files, copy only larger or only smaller files. Errors offer
+  Retry, Skip, Skip All and Cancel.
+- Operations run in the background with a progress window (current file, total, pause, cancel);
+  you can keep browsing meanwhile. Moves within one drive are instant renames; files keep their
+  timestamps and attributes (Windows `CopyFileEx`, macOS `copyfile` with APFS cloning).
+- Processed entries are unmarked; Num / restores the selection from before the operation. Both
+  panels refresh afterwards.
+
+## 0.3.0 (2026-11-24): marking (selecting) files
+- Total Commander style marking, separate from the cursor: marked entries are shown in red
+  (a lighter red in dark mode). File commands act on the marked entries, or on the entry under
+  the cursor when nothing is marked.
+- **Keyboard**: Insert marks/unmarks and moves down; Space does the same and also measures an
+  unmarked directory (its size replaces `<DIR>`); Shift+Up/Down marks while moving.
+- **Mouse**: Ctrl+click marks/unmarks one entry, Shift+click marks a range; a plain click only
+  moves the cursor.
+- **Groups** (numeric keypad): Num+ select group and Num- unselect group by mask (e.g.
+  `*.txt *.doc | old*`), Num* invert, Ctrl+A / Ctrl+Num+ select all, Ctrl+Num- unselect all,
+  Alt+Num+/- same extension, Num/ restore selection; Shift variants include or exclude folders
+  like in TC. All TC variants exist as commands (`cm_SelectFiles`, `cm_ExchangeSelBoth`, ...).
+- **Mark menu**: save/restore selection, save the selection to a file (UTF-8, ANSI or Unicode),
+  load it from a file or the clipboard, copy names / full paths / UNC paths / all columns (with or
+  without headers) to the clipboard, calculate the size of all directories.
+- **Directory sizes**: Alt+Shift+Enter measures all subdirectories in the background; Esc aborts.
+- Show > Only Selected Files hides unmarked entries. The status line shows marked and total
+  sizes and counts.
+
+## 0.2.2 (2026-11-24): build fixes
+- The CMake configuration is refreshed automatically when the version changes, so the macOS
+  application bundle always reports the current version (it kept the version of the first build).
+- `tools/remote_test.sh` keeps the remote clone's `origin/main` in step after verifying `main`.
+
+## 0.2.1 (2026-11-24): macOS fixes
+- Verified on macOS (Apple Silicon, Qt 6.12.1): builds without warnings, all tests pass, and
+  `./install.sh` produces a self-contained `OrthrusFM.app`.
+- Dot files are reliably treated as hidden on macOS and Linux.
+- `./test.sh` and `./install.sh` set up the Qt environment themselves (they failed when CMake was
+  not already on the PATH).
+- `build.sh` / `build.bat` start a fresh configuration automatically when the Qt the build tree was
+  made with has been removed or replaced by a newer version (previously the build failed after a
+  Qt update until `build/` was deleted by hand).
+- `tools/remote_test.sh user@host` builds and tests the current branch on another Mac or Linux
+  machine over SSH.
+
+## 0.2.0 (2026-11-24): views, sorting and filtering
+- **Brief view** (Ctrl+F1): names only, flowing in columns; **Full view** (Ctrl+F2): all details.
+  Switching keeps the cursor on the same entry.
+- **Sorting**: Ctrl+F3 name, Ctrl+F4 extension, Ctrl+F5 date (newest first), Ctrl+F6 size
+  (largest first), Ctrl+F7 unsorted (file system order). Choosing the same order again, or
+  clicking the same column header, reverses it; "Reversed Order" in the Show menu does the same.
+  The column header shows the sort direction. Directories stay above files; with
+  `cm_SwitchDirSort` they are always sorted by name.
+- **File type filters**: Ctrl+F10 all files, Ctrl+F11 programs only, Ctrl+F12 a custom mask in
+  Total Commander syntax (`*.cpp *.h | moc_*`, `"name with spaces.txt"`, `build\` for
+  directories), with a history of recent masks; the Show menu re-applies the last mask. An
+  active filter is shown in the status line.
+- **Hidden and system files** are hidden by default, like in TC; Show > Show Hidden Files
+  (and Show System Files on Windows) toggles them for both panels.
+- **Auto-refresh**: a panel re-reads its directory shortly after files are added, removed or
+  changed, keeping the cursor in place (`cm_SwitchWatchDirs` turns this off).
+- The Show menu follows Total Commander's layout and its check marks show the active panel's
+  state. Every view/sort/filter command also exists for the left and right panel explicitly
+  (`cm_LeftShort`, `cm_RightByExt`, `cm_LeftSortByCol4`, ...) for future button bars and hotkeys.
+- View mode, sort order and filter of each panel, and the display options, are remembered.
+
+## 0.1.0 (2026-11-24): browsing local disks
+- Both panels list real directories in Total Commander's "Full" view: Name, Ext, Size, Date
+  and Attr columns, system file icons, a `..` entry at the top, directories before files,
+  names sorted case-insensitively. Directories are read in the background, so a slow drive
+  never freezes the window. Attributes show as `rahs` letters on Windows and as permissions
+  (`rwxr-xr-x`) on macOS/Linux.
+- Navigation: **Enter** or double-click opens a directory, starts a program or opens a file
+  with its associated application; **Backspace** / **Ctrl+PgUp** go to the parent directory
+  (the cursor lands on the directory you came from); **Ctrl+\\** (or Ctrl+<) goes to the root;
+  **Ctrl+PgDn** opens the directory under the cursor (on macOS also application bundles);
+  **Ctrl+R** / **F2** re-read the directory, keeping the cursor on the same entry. If the shown
+  directory was deleted, the panel moves up to the nearest existing directory.
+- **Tab** switches between the panels; the active (source) panel has a highlighted header.
+- Drive / volume menu per panel: **Alt+F1** (left), **Alt+F2** (right) or the drive button in the
+  panel header. It lists drives (Windows) or mounted volumes and the home folder (macOS/Linux)
+  with labels and free space, and returns to the last directory visited on that volume.
+- Each panel header shows the current drive, the path and the free space; the status line shows
+  the number of files and directories and their total size.
+- **Shift+Esc** minimizes the window. Both panel directories and the active side are remembered
+  between sessions.
+- Every action is an internal command with Total Commander's name (`cm_GoToParent`,
+  `cm_RereadSource`, ...); menus, keys and the function key bar all run these commands.
+
+## 0.0.1 (2026-11-24): project foundation
+- Main window laid out like Total Commander: two file panels in a resizable splitter, a command
+  line and the function key bar (F3 View ... Alt+F4 Exit). The panel with keyboard focus is the
+  active (source) panel and is highlighted. File lists are still empty; browsing arrives in 0.1.0.
+- Window size, position and splitter position are remembered between sessions (INI settings file).
+- Menus: Files > Quit, Help > About Orthrus-FM / About Qt.
+- Command line options: `--help`, `--version`, and the developer aids `--grab-window <file.png>`
+  (renders the main window invisibly into a PNG and exits) and `--grab-commands cm_A,cm_B`
+  (internal commands to run before grabbing).
+- Builds with CMake on Windows (Qt llvm-mingw), macOS and Linux, and with the Visual Studio 2026
+  solution (MSVC and clang-cl); unit tests with Qt Test; API docs with Doxygen.
