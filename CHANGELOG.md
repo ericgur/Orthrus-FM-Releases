@@ -3,6 +3,34 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.51.4 (2026-12-04): owner's issues: Windows 10 dark mode, dark colors, columns, switches
+- **Dark mode with the native look on Windows 10**: the Windows 10 style has no dark look, so
+  the window stayed light. In dark mode the native look now uses Qt's Fusion style with dark
+  colors there, and follows the system when it switches between light and dark.
+- **Choosing colors in dark mode**: without "Separate colors for dark mode", Options > Colors now
+  shows the colors of the current mode. A color chosen in dark mode is shown exactly as chosen
+  (it was inverted in brightness) and only in dark mode, so the light colors stay as they were.
+  Colors without a choice of their own are shown as dark mode shows them (inverted light
+  colors, when that option is on).
+- **No Ext column when the extension follows the name** (Options > Display): the column only
+  stayed empty. Ctrl+F4 still sorts by extension.
+- **Resizing columns**: with "Adjust the columns to the width" (the default) only the Name
+  column's divider followed the mouse; dragging another divider made the Name column shrink
+  instead, so that column kept growing while the divider stayed. Now every divider follows the
+  mouse and the column right of it gives or takes the room (as in Total Commander); a neighbor
+  at its smallest width stops the divider, and the last column keeps reaching the right edge.
+- **Switches** (in dialogs) show their new state right after a click or Space; they only showed
+  it when a dialog opened again.
+
+## 0.51.3 (2026-12-04): release notes of every version, public changelog
+- **Release notes**: not every version is released on its own (0.51.1 is part of 0.51.2, 0.49.0
+  and 0.50.0 of 0.51.0). A release's notes now hold the changes of every version since the
+  previous release, each under its own heading; the notes of the releases since 0.47.0 were
+  completed the same way.
+- **Changelog**: the complete changelog (CHANGELOG.md) is published next to the user guide on the
+  releases site, and every release links to it.
+- No change to the program itself.
+
 ## 0.51.2 (2026-12-03): no Restart as Root on macOS
 - **Restart as Root is no longer offered on macOS**: the root instance came up, but its menu bar
   did not respond. macOS does not support programs with windows running as root (the system does

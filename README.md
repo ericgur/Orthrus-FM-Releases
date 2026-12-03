@@ -120,10 +120,12 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Look**: Configuration > Options > Colors chooses light, dark or the system's mode and the
   theme: the native look or the Orthrus look, which is the same on every platform (the default
   on Linux); "Separate colors for dark mode" keeps a second set of colors that applies whenever
-  the system is dark; without it, your colors are inverted in brightness in dark mode (an option
-  there). Options > Icons sets the icons (kind, size, extra space, marks on hidden
+  the system is dark; without it, the page shows the colors of the current mode: a color chosen
+  in dark mode is used as chosen in dark mode only, and the other colors are inverted in
+  brightness in dark mode (an option there). Options > Icons sets the icons (kind, size, extra space, marks on hidden
   files, menu icons), Options > Data Formats the size, date and time formats and the column
-  widths (dragged widths are kept).
+  widths (dragged widths are kept; with "adjust to the width" a dragged divider takes the room
+  from the column right of it).
 - **Languages**: English, German, French, Spanish, Hebrew, Japanese, Traditional and Simplified
   Chinese (Options > Language, from the next start).
 
@@ -154,7 +156,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 
 - **Panels**: Brief, Full, Comments, Thumbnails and custom column views with automatic view modes
   (with their own colors, tab icon and auto-run commands); sorting, filters, natural sort, hidden
-  files, colors by file type, extensions in their own column or directly after the name; folder
+  files, colors by file type, extensions in their own column or directly after the name (then without Ext column); folder
   tabs with locking; directory tree; quick view; breadcrumbs, history and hotlist.
 - **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
