@@ -3,6 +3,36 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.53.2 (2026-12-04): color dialog starts with the default color, colors by file type
+- **Orthrus look by default** on every platform (it was the default on Linux only); the
+  native look stays one choice away in Options > Colors. Existing installations switch to the
+  Orthrus look once (the native look may go away in a later version).
+- **Color buttons** (Options > Colors) set to "Default" open the color dialog with the
+  default color their swatch shows (e.g. the blue-gray cursor), not with the text color.
+- **Colors by file type** follow the other colors in dark mode: the table has one color
+  column (the "Dark mode color" column and button are gone) that shows each rule's color as
+  the current mode draws it, inverted in brightness when that option is on, and a color chosen
+  in dark mode is what dark mode shows. A rule's own dark mode color belongs to the separate
+  dark mode set ("Edit: Colors of dark mode"); importing TC settings whose color filters have
+  dark colors turns that set on.
+
+## 0.53.1 (2026-12-04): owner's issues: color buttons, current tab in dark mode
+- **Color buttons** (Options > Colors) are one rounded button again in the Orthrus look: the
+  arrow that opens the "Default" menu sits behind a divider instead of in a second button. The
+  same goes for every button with a menu part.
+- **The current folder tab stands out in dark mode**: it is light gray (75% white) with dark
+  text, in the native and in the Orthrus look, on every platform (on macOS it was black).
+
+## 0.53.0 (2026-12-04): rounded controls in the Orthrus look
+- **Rounded controls**: the Orthrus look (Options > Colors > Theme) draws buttons, tool
+  buttons, combo boxes, text fields, spin boxes, progress bars, sliders, check boxes and radio
+  buttons flat, with rounded corners. Scroll bars show a thin rounded handle that grows while
+  the mouse is over the bar; their arrow buttons stay, drawn as plain arrows. Check boxes and
+  radio buttons are filled with the highlight color when they are on. Everything takes its
+  colors from the light or dark palette and the custom colors, as before.
+- **"Rounded corners"** next to the theme sets the radius (default 5 pixels, up to 12); 0 gives
+  Qt's Fusion style as it was. The native look is unchanged.
+
 ## 0.52.1 (2026-12-04): owner's issues: dark mode colors, Ext column
 - **Colors in dark mode** (Options > Colors, without "Separate colors for dark mode"): the page
   showed the custom colors as "Default" when it was opened in dark mode, and a color chosen in

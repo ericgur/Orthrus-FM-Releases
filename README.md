@@ -118,8 +118,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   PC keyboard and as VNC viewers send them, so no key needs Option; Options > Misc offers
   Command-based layouts instead (applies at the next start).
 - **Look**: Configuration > Options > Colors chooses light, dark or the system's mode and the
-  theme: the native look or the Orthrus look, which is the same on every platform (the default
-  on Linux); "Separate colors for dark mode" keeps a second set of colors that applies whenever
+  theme: the native look or the Orthrus look, which is the same on every platform (the default)
+  and has flat, rounded controls ("Rounded corners" sets the radius; 0 = Qt's Fusion
+  style); "Separate colors for dark mode" keeps a second set of colors that applies whenever
   the system is dark; without it, one set of colors serves both modes and the page shows the
   colors as the current mode draws them: with "Invert the brightness" (the default) a color
   chosen in dark mode is shown as chosen there and inverted in light mode, and a color chosen in
