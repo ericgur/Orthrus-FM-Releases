@@ -3,6 +3,16 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.53.4 (2026-12-04): rounded splitter grip
+- **The separator between the panels** (and every other splitter) shows a short rounded bar
+  in the Orthrus look instead of three dots; it gets darker while the mouse is over it and
+  while it is dragged.
+
+## 0.53.3 (2026-12-04): check marks in menus
+- **Menu items that can be checked** show a plain check mark when they are on and nothing
+  when they are off, instead of a square box with or without a check mark (Orthrus look;
+  items in a group of choices keep their dot).
+
 ## 0.53.2 (2026-12-04): color dialog starts with the default color, colors by file type
 - **Orthrus look by default** on every platform (it was the default on Linux only); the
   native look stays one choice away in Options > Colors. Existing installations switch to the
