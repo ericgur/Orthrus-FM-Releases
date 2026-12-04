@@ -120,9 +120,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Look**: Configuration > Options > Colors chooses light, dark or the system's mode and the
   theme: the native look or the Orthrus look, which is the same on every platform (the default
   on Linux); "Separate colors for dark mode" keeps a second set of colors that applies whenever
-  the system is dark; without it, the page shows the colors of the current mode: a color chosen
-  in dark mode is used as chosen in dark mode only, and the other colors are inverted in
-  brightness in dark mode (an option there). Options > Icons sets the icons (kind, size, extra space, marks on hidden
+  the system is dark; without it, one set of colors serves both modes and the page shows the
+  colors as the current mode draws them: with "Invert the brightness" (the default) a color
+  chosen in dark mode is shown as chosen there and inverted in light mode, and a color chosen in
+  light mode is inverted in dark mode. Options > Icons sets the icons (kind, size, extra space, marks on hidden
   files, menu icons), Options > Data Formats the size, date and time formats and the column
   widths (dragged widths are kept; with "adjust to the width" a dragged divider takes the room
   from the column right of it).
@@ -156,7 +157,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 
 - **Panels**: Brief, Full, Comments, Thumbnails and custom column views with automatic view modes
   (with their own colors, tab icon and auto-run commands); sorting, filters, natural sort, hidden
-  files, colors by file type, extensions in their own column or directly after the name (then without Ext column); folder
+  files, colors by file type, extensions in their own column or directly after the name (the Ext column then still sorts); folder
   tabs with locking; directory tree; quick view; breadcrumbs, history and hotlist.
 - **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
@@ -176,8 +177,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   types, retries, background transfers with auto-resume, a log file and download lists.
 - **Multi-Rename Tool** laid out like Total Commander's, with placeholders, counters, search and
   replace, regular expressions, undo and saved settings.
-- **Lister**: text (code pages, wrap, hex, binary), HTML and images, with search (whole words,
-  regular expressions, hex), go to a position in percent and printing.
+- **Lister**: text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
+  search (whole words, regular expressions, hex), go to a position in percent and printing.
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows) and content
   (WDX) plugins through TC's plugin interface; content plugin fields show in columns, file tips,
   below thumbnails and in the overwrite dialog, and are searched, compared (Synchronize

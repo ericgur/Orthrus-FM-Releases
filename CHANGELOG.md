@@ -3,6 +3,31 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.52.1 (2026-12-04): owner's issues: dark mode colors, Ext column
+- **Colors in dark mode** (Options > Colors, without "Separate colors for dark mode"): the page
+  showed the custom colors as "Default" when it was opened in dark mode, and a color chosen in
+  dark mode did not change light mode. Now one set of colors serves both modes and the buttons
+  show each color as the current mode draws it, with its value: with "Invert the brightness"
+  (the default) a color chosen in dark mode is shown exactly as chosen there and inverted in
+  light mode, and the other way round. The open page follows the system when it switches
+  between light and dark. Colors that 0.51.4 kept for dark mode only are taken over.
+- **The Ext column is back** when the extension follows the name (Options > Display): it stays
+  empty, but a click on its header sorts by extension.
+
+## 0.52.0 (2026-12-04): Lister for files of any size
+- **Text of any size in the Lister** (F3, quick view): the text modes (ANSI, ASCII, UTF-8,
+  UTF-16, code pages) showed only the first 16 MB of a file. Larger files are now shown whole:
+  the Lister opens them at once and finds their lines in the background (the scroll bar grows
+  while it counts), and only the lines on the screen are decoded. Wrapping, the fonts and zoom,
+  selecting with the mouse (double click: a word), Ctrl+A, Ctrl+C, going to a position in
+  percent and printing (the first 4 MB) work as for smaller files.
+- **Search in large files**: plain text is searched in the file's bytes (fast; case-insensitive
+  for ASCII letters), regular expressions, whole words and case-insensitive non-ASCII text line
+  by line; both directions, wrapping around at the end.
+- Lines longer than 8192 bytes are broken there in large files (a file without line breaks
+  stays readable).
+- Hex and binary searches without "Case" are much faster in large files.
+
 ## 0.51.4 (2026-12-04): owner's issues: Windows 10 dark mode, dark colors, columns, switches
 - **Dark mode with the native look on Windows 10**: the Windows 10 style has no dark look, so
   the window stayed light. In dark mode the native look now uses Qt's Fusion style with dark
