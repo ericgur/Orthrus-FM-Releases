@@ -73,7 +73,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   macOS) mark and unmark the extension under the cursor; with the option "Mark with the right mouse
   button", holding the right button for 0.7 seconds opens the context menu. Names sort naturally by
   default (file2 before file10; Options > Display).
-- **File operations**: F3 view (Lister), F4 edit, F5 copy, F6 move/rename, F7 new folder,
+- **File operations**: F3 view (Lister), F4 edit, F5 copy, F6 move/rename, F7 new folder
+  (`a|b` several, `<1-10>[C]` or `<[YMD] photos` from name templates, see the "±" button),
   F8 delete (to the trash; Shift+F8 permanently), Shift+F6 rename in place, Ctrl+M Multi-Rename
   Tool, Alt+F5 pack (macOS: Control+Command+F5, since Command+F5 is VoiceOver), Alt+F9 unpack,
   Alt+F7 find files ("Feed to listbox" shows the results in the panel; F2, Ctrl+R or the back button
@@ -200,7 +201,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   hotkeys, colors and fonts, eight languages, settings export/import, import of Total
   Commander's settings. Buttons and user commands can pass TC's parameters to commands, e.g.
   `cm_Copy /O1V T="d:\backup\" G` (copy without the dialog), `cm_Edit /T N="report.docx" G`
-  (a new file from the Templates folder), `cm_MkDir /N="a|b|c" G`.
+  (a new file from the Templates folder), `cm_MkDir /N="a|b|c" G`,
+  `cm_MkDir /N="<[Y]-[M]-[D]" G` (a folder named after today's date).
 - **Platform integration**: Explorer's context menu, network shares and drive labels on Windows;
   Mac keyboard layouts and the menu bar on macOS; a desktop entry on Linux.
 

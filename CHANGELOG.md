@@ -3,6 +3,27 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.59.0 (2026-12-05): F7 name templates
+- **The New Folder dialog (F7, Shift+F7) works like Total Commander's**:
+  - **Several folders at once**: `a|b|c` creates three folders (a name in quotes may contain `|`).
+  - **Name templates**: a name that starts with `<` may use the placeholders of the Multi-Rename
+    Tool. `<[Y]-[M]-[D] downloads` gives "2026-12-05 downloads", `<Copy of [N]` uses the name of
+    the file under the cursor. Dates and times are those of the moment the dialog opened;
+    `[T1]` switches to the time of the file under the cursor, `[T4]` to the date a photo was taken.
+  - **Ranges**: `<1-10>[C]` creates the folders 1 to 10, `<1-250>Project No [C:3]` "Project No
+    001" to "Project No 250", `<a-e>[C]` a to e. `["prefix"C"suffix"]` adds text around the number
+    and leaves the first folder without it: `<1-3>test[" ("C")"]` gives "test", "test (2)",
+    "test (3)".
+  - **Unique names**: `[C]` without a range adds a number only when needed: `<test[C]` creates
+    "test", or "test2" if "test" exists, and so on.
+  - The **"±" button** next to the name inserts the placeholders (with a `<` at the start when
+    the name has none); a line below the name shows the folders a template creates, or why it
+    cannot be used.
+  - The name box keeps a **history** of the last 20 entries. Import from Total Commander brings
+    its F7 history ([MkDirHistory]) along.
+- `cm_MkDir /N="..."` (buttons, user commands) takes name templates too, e.g.
+  `cm_MkDir /N="<[Y]-[M]-[D]" G`.
+
 ## 0.58.6 (2026-12-05): label fixes
 - Options > Icons: the label "Icon size (pixels)" showed a stray "&"; Alt+Z now moves to the size
   box. The same fix for the labels Command, Start path and Icon file of the button and user command
