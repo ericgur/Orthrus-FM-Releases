@@ -3,6 +3,13 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.58.3 (2026-12-05): smaller, blue switches
+- **Switches are 2 pixels lower and blue when on** (the macOS accent color) instead of green.
+
+## 0.58.2 (2026-12-05): pill-shaped switch knob
+- **Switches look like macOS ones**: the knob of the toggle switches is a pill (a rectangle
+  with half circles at both ends) instead of a circle, and the track is a little wider.
+
 ## 0.58.1 (2026-12-05): faster tab switching and painting
 - **Closing a locked tab asks first**: "Tab is locked. Close anyway?" (Ctrl+W, the middle
   button, double click and the tab menu; Close All Tabs keeps locked tabs as before).
