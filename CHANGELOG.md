@@ -3,6 +3,34 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.58.1 (2026-12-05): faster tab switching and painting
+- **Closing a locked tab asks first**: "Tab is locked. Close anyway?" (Ctrl+W, the middle
+  button, double click and the tab menu; Close All Tabs keeps locked tabs as before).
+- **Tabs show their directory at once**: a tab that is left keeps its listing, and coming
+  back shows it immediately while the directory is listed again in the background; the view
+  changes only if the directory did. Inactive tabs are not watched for changes: Windows would
+  then refuse to rename their parent directories. The kept listing keeps its sorted order too,
+  so returning to a tab sorts nothing (filters such as the quick filter no longer re-sort either).
+- **File lists paint about twice as fast** under the Orthrus theme: single-line cells are drawn
+  without Qt's repeated text layout and keep their laid-out text for the next paint, and the
+  color of the color rules is computed once per entry instead of once per column.
+- **Brief view lays out large directories about 3.5 times faster**: a column is as wide as its
+  widest name, so names are first estimated from their glyph widths and only the possible widest
+  name of each column is measured exactly (Qt measured every name with a full text layout, 40 us
+  each, twice per layout). Column widths stay exactly the same. Switching a 4,447-file directory
+  to Brief went from about 470 ms to about 130 ms, mostly the one-time loading of an emoji font
+  for one name; a new tab of it in Brief from about 100 ms to about 27 ms.
+- **Color rules are evaluated several times faster**: simple wildcards (`*.zip`, `name*`, `name`,
+  `*`) are compared as text instead of through a regular expression (10 us per entry with three
+  rules before).
+- Fixed: since the cached cell texts, names that start with right-to-left letters (Hebrew,
+  Arabic) were drawn in right-to-left order ("txt.שלום" instead of "שלום.txt").
+- A directory that brings up the scroll bar is **painted once**, not twice.
+- The **drive button** of the panel header no longer asks the system for the drive icon on
+  every repaint (about 10 ms per directory change).
+- Clicking a tab with 4,447 files (switching on the mouse press, as TC does) went from about 61 ms
+  to about 20 ms until the window is idle (Release build, Windows).
+
 ## 0.58.0 (2026-12-05): Change Attributes complete
 - **Saved plugin settings** in Change Attributes (TC F2 or the "Settings (F2)" button): the
   fields of "Change plugin attributes" with their values are saved under a name, loaded again
