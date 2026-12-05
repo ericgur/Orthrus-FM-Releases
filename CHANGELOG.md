@@ -3,6 +3,30 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.58.6 (2026-12-05): label fixes
+- Options > Icons: the label "Icon size (pixels)" showed a stray "&"; Alt+Z now moves to the size
+  box. The same fix for the labels Command, Start path and Icon file of the button and user command
+  dialogs (Alt+M, Alt+S, Alt+I).
+
+## 0.58.5 (2026-12-05): faster file icons on Windows
+- **Folders with many file types and programs show their icons about three times sooner on
+  Windows** (here: a folder with 30 file types, 5 programs and a shortcut is painted 307 instead
+  of 949 ms after the start). File icons come from the system's icon lists without overlays.
+  Before, each new file type and each program needed shell requests with overlays, 10-40 ms
+  each, and program icons were requested again when painted.
+- Shortcuts show Orthrus-FM's link arrow (option "Show link arrows on the icons of links and
+  shortcuts") instead of the shell's; with the option off they have no arrow.
+
+## 0.58.4 (2026-12-05): faster start on Windows
+- **The window appears and the file lists are filled about 2.5 times sooner on Windows** (here:
+  window shown after 159 instead of 389 ms, lists filled after 212 instead of 543 ms with saved
+  settings; 225 instead of 645 ms on a first start):
+  - Drive icons (drive buttons, drive list, panel header) come from the system's icon lists.
+    Before, each drive needed five shell requests with overlays, about 10 ms each. Drive icons no
+    longer show overlay badges such as the sharing badge of a shared drive.
+  - The graphics driver, which Qt loads before it creates the first window, is now loaded in the
+    background while the program starts.
+
 ## 0.58.3 (2026-12-05): smaller, blue switches
 - **Switches are 2 pixels lower and blue when on** (the macOS accent color) instead of green.
 
