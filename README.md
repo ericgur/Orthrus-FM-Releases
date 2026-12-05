@@ -86,8 +86,14 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   the Multi-Rename Tool, Enter starts (the Multi-Rename Tool closes when it is done).
   "Only files of this type" takes masks with exclusions (`*.txt | old\`), paths (`\sub\*.txt`,
   `sub\**\`; `| \` leaves out the files of the current folder), related files (`*.jpg>*.cr2`) and
-  saved searches of Find Files (`>Name`, also in Select Group and Synchronize Directories);
-  Shift+F5 with several files can ask a new name for each file. When a file
+  saved searches of Find Files (`>Name`, also in Select Group, Synchronize Directories and
+  the colors by file type);
+  Shift+F5 with several files can ask a new name for each file. Options (F5/F6 dialog) sets
+  what happens with existing files for the whole operation (Save makes it the default) and
+  whether read-only, hidden and system files are overwritten and unreadable files skipped
+  without asking; Verify compares every copy with its original. Copies from search results or
+  the branch view can keep their subdirectories, and with folders selected in the target panel
+  F5 copies into all of them. When a file
   exists, the dialog offers overwrite, skip, rename, append and more; F3 / Shift+F3 view the two
   files and Ctrl+F3 compares them, "Custom fields" shows more about both (e.g. picture sizes).
   Dragging with Ctrl+Shift (macOS: Command+Option) creates links. Files dragged out of an
@@ -124,7 +130,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   the system is dark; without it, one set of colors serves both modes and the page shows the
   colors as the current mode draws them: with "Invert the brightness" (the default) a color
   chosen in dark mode is shown as chosen there and inverted in light mode, and a color chosen in
-  light mode is inverted in dark mode. Options > Icons sets the icons (kind, size, extra space, marks on hidden
+  light mode is inverted in dark mode. Colors by file type take masks (`*.zip *.7z`, `*\` for
+  folders) or saved searches of Find Files (`>Name`), which color by size, date, age ("not
+  older than", "older than") and attributes too. Options > Icons sets the icons (kind, size, extra space, marks on hidden
   files, menu icons), Options > Data Formats the size, date and time formats and the column
   widths (dragged widths are kept; with "adjust to the width" a dragged divider takes the room
   from the column right of it).
@@ -162,9 +170,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   tabs with locking; directory tree; quick view; breadcrumbs, history and hotlist.
 - **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
-  attributes and timestamps (also in parts), checksums (CRC32, MD5, SHA1/2/3, BLAKE3; checked from
+  attributes, owners (macOS, Linux) and timestamps (also in parts), checksums (CRC32, MD5, SHA1/2/3, BLAKE3; checked from
   files, the clipboard or names), split/combine, encode/decode (MIME, UUE, XXE, BinHex, yEnc), file
-  comments that follow the files, print lists.
+  comments that follow the files, print lists (marked entries, subdirectories to a depth, with a
+  preview, font, margins, header and duplex).
 - **Find files** with text search (also inside archives and Office documents), path masks
   (`dir1\**\dir2\*.dll`), list files, searches in the marked entries or the last results, a history
   of results, duplicates, saved searches and Everything (Windows);
@@ -177,16 +186,21 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   master password), firewalls and proxies, commands after connecting, keep-alive, custom server
   types, retries, background transfers with auto-resume, a log file and download lists.
 - **Multi-Rename Tool** laid out like Total Commander's, with placeholders, counters, search and
-  replace, regular expressions, undo and saved settings.
+  replace, regular expressions, undo and saved settings; `[T4][YMD]_[hms]` names photos and
+  videos after the time they were taken (EXIF of JPEG, HEIC, PNG, WebP, TIFF and raw files,
+  recording time of MP4/MOV) and leaves files without one as they are.
 - **Lister**: text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
-  search (whole words, regular expressions, hex), go to a position in percent and printing.
+  search (whole words, regular expressions, hex), go to a position in percent and printing (with
+  its own printer fonts and margins, or only the selected text).
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows) and content
   (WDX) plugins through TC's plugin interface; content plugin fields show in columns, file tips,
   below thumbnails and in the overwrite dialog, and are searched, compared (Synchronize
-  Directories, duplicates) and changed (Change Attributes).
+  Directories, duplicates) and changed (Change Attributes, with saved settings).
 - **Customization**: button bars, user commands, Start menu, main menu files (.mnu), redefined
   hotkeys, colors and fonts, eight languages, settings export/import, import of Total
-  Commander's settings.
+  Commander's settings. Buttons and user commands can pass TC's parameters to commands, e.g.
+  `cm_Copy /O1V T="d:\backup\" G` (copy without the dialog), `cm_Edit /T N="report.docx" G`
+  (a new file from the Templates folder), `cm_MkDir /N="a|b|c" G`.
 - **Platform integration**: Explorer's context menu, network shares and drive labels on Windows;
   Mac keyboard layouts and the menu bar on macOS; a desktop entry on Linux.
 

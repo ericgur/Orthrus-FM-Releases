@@ -3,6 +3,84 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.58.0 (2026-12-05): Change Attributes complete
+- **Saved plugin settings** in Change Attributes (TC F2 or the "Settings (F2)" button): the
+  fields of "Change plugin attributes" with their values are saved under a name, loaded again
+  from the menu and deleted there.
+- **OPENATTRIBUTES** applies its options (TC): `+a`/`-a`, `+r`/`-r`, `+h`/`-h`, `+s`/`-s`,
+  `+f`/`-f` (subfolders), `+c` (current date and time), `+dDate`, `+tTime`, `+L` / `+L2` (load from
+  the file under the cursor in this or the other panel) and the name of saved plugin settings at
+  the end; `=` at the start changes the files without showing the dialog, e.g.
+  `OPENATTRIBUTES =+c +t` sets today's date and keeps the times.
+- **Owner and group** on macOS and Linux: Change Attributes sets a new owner and group (names or
+  numbers, also recursively); "Load from file under cursor" fills them in.
+
+## 0.57.0 (2026-12-04): printing complete
+- **Print dialog** for file lists (Files > Print > File List / With Subdirectories, TC): the
+  preview with the **font**, the page and zoom shown, the **printer** and its **setup**,
+  **margins** (0 = the printer's smallest) and the **header** line (%p %t %d %D %T, empty = no
+  header), Print with a page range or the current page, and **duplex**: the odd pages first, then,
+  after the printed pages are put back, the even pages on their backs. The dialog keeps its
+  settings, as TC does.
+- The file list prints only the **marked entries** (all of them when none is marked); the Brief
+  and Thumbnails views print the names only. **With subdirectories** asks for the number of
+  levels (-1 = all) and the files to print (`*.doc *.txt`, `*.* | *.bak`).
+- **Lister: Print Options** (File menu): fixed and variable width printer fonts and margins;
+  printing uses them, prints the selected text when Selection is chosen, and prints pictures
+  in their own size, shrunk to the page only when larger.
+- **Print file** (Ctrl+F9) prints every marked file.
+- The TC import takes Lister's printer fonts and margins (`[Lister]` Font4, Font5,
+  LeftMargin, ...).
+- Fixed: printing a file list with subdirectories always stopped after reading the folders, as
+  if it had been cancelled.
+
+## 0.56.0 (2026-12-04): copy options, parameters of cm_Copy, cm_Edit, cm_MkDir, cm_CreateShortcut
+- **Copy dialog options** (F5/F6, TC): the Options button shows what happens with existing
+  files (ask, overwrite all, skip all, overwrite older, auto-rename copied or target files,
+  larger/smaller, ...) and whether read-only, hidden and system files are overwritten and files
+  that cannot be read are skipped without asking; Save makes them the dialog's defaults.
+  **Verify** reads every copy again and compares its BLAKE3 hash with the original's (a
+  difference is an error with Retry; a move deletes its source only after a good copy).
+  **Keep relative paths** appears for search results and the branch view: the files keep their
+  subdirectories in the target. When folders (or files, e.g. search results) are selected in the
+  target panel, F5 can **copy to all of them** at once.
+- **F2 Queue** in the copy dialog now also queues local copies in the background transfer
+  manager (it started them at once).
+- **cm_Copy / cm_RenMov parameters** (buttons, user commands, the command line): T="target",
+  W="filter", O0..8 (overwrite mode), V, H, S, R, A, B2 (queue) and G (start at once, without
+  the dialog), e.g. `cm_Copy /V0H1T="c:\test\"W="*.txt"G`.
+- **cm_Edit parameters**: C (create missing files), T (a copy of the first file with the same
+  extension in the Templates folder, or T="folder"), N="name|name" (or quoted names), G
+  (without asking), L0..L3 (only create, editor, associated program with the internal
+  associations first, the system's program) and V="verb" (Windows shell verbs such as print).
+- **cm_MkDir parameters**: several names, L0..L2 (only create, cursor on the folder, open it),
+  S="base" (created when missing) and s="base" (must exist), W (no warnings).
+- **cm_CreateShortcut parameters**: T="folder", W="mask", O1/O2/O4 (replace, skip or auto-rename
+  existing links) and G.
+
+## 0.55.0 (2026-12-04): Multi-Rename Tool: dates of photos and videos ([T4])
+- **[T4]** in the Multi-Rename Tool switches the date and time placeholders after it to the
+  time a photo was taken or a video recorded (TC): the EXIF date of JPEG, TIFF and TIFF-based
+  raw files (DNG, CR2, NEF, ARW, ...), PNG, WebP and HEIF/HEIC/AVIF images (DateTimeOriginal,
+  else DateTimeDigitized, else DateTime), and the creation time of MP4, MOV and 3GP movies.
+  Files without such a time keep their name (the preview says why in the tool tip). [T4] and
+  [T1] are in the "+" menu. Times are read once per file and remembered while the file does not
+  change.
+
+## 0.54.0 (2026-12-04): colors by saved searches, "older than" in Find Files
+- **Colors by file type by saved search** (TC color filters by search filter): a rule's file
+  types can be `>Name`, a saved search of Find Files, picked from the list that Add and Edit
+  now offer. Such a rule colors by everything a listing knows: name mask, date range, "not
+  older than", "older than", size and attributes (a search with only a name mask colors like
+  the mask). Text, plugin and duplicate conditions are left out. Ages are measured when the
+  folder is listed; saving or deleting a search updates the colors at once.
+- **Find Files: "Older than"** on the Advanced page, alone or together with "Not older than"
+  for files between two ages (TC).
+- **Import from Total Commander**: color filters that name a saved search (`>Name`) keep it
+  and bring the search along, and saved searches get their options from TC's `SearchFlags`:
+  date range, "not older than", size, attributes, duplicates, regular expressions, case and
+  whole words, archives (the fields were checked against TC 11's own color filters).
+
 ## 0.53.4 (2026-12-04): rounded splitter grip
 - **The separator between the panels** (and every other splitter) shows a short rounded bar
   in the Orthrus look instead of three dots; it gets darker while the mouse is over it and
