@@ -3,6 +3,33 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.61.0 (2026-12-06): Lister plugins complete
+- **Lister plugins (WLX) support all of Total Commander's plugin functions** (Windows):
+  - **Next file in the same window**: N / P in the Lister and moving the cursor under the quick
+    view let a plugin that supports it (ListLoadNext) show the next file in its open window,
+    without closing and reloading it (no flicker).
+  - **Printing** (Ctrl+P) goes to the plugin that shows the file; it opens its own print dialog
+    and gets the margins of Print Options. Plugins that cannot print say so.
+  - **Options and position**: ANSI / ASCII (A, S), the variable width font (V), wrap (W) and
+    fit to window (F) are passed to the plugin instead of switching to the built-in view; the
+    "xxx%" item shows the position the plugin reports and jumps to a position in the plugin.
+  - **Changes made in the plugin** (its own wrap, fit or font style, its position, "next file",
+    e.g. Space at the end of a picture) show in the Lister's menu and status.
+  - **Find**: plugins with a search dialog of their own (ListSearchDialog) use it for F7 and F3.
+  - Plugins with owner-drawn or notifying controls get those notifications
+    (ListNotificationReceived).
+- **Plugins menu in the Lister**, as in Total Commander: "Internal (no plugins)" shows the file
+  with the built-in viewer; below it are the plugins whose detect string accepts the file, then all
+  others. A plugin chosen there shows the file even when its detect string does not accept it;
+  nothing changes if it cannot show the file. The status bar names the plugin that shows the file.
+- **Thumbnails from Lister plugins**: in the Thumbnails view, files without a built-in preview
+  get the preview picture of a Lister plugin that makes them (ListGetPreviewBitmap), as in Total
+  Commander.
+- "Lister, File under Cursor" / "Lister, Marked Files" (`cm_ListInternalOnly`,
+  `cm_ListInternalMulti`) and the "Quick View (Internal)" commands now really skip the plugins.
+- Closing a Lister window no longer touches the half-closed window (it could crash when the
+  window was closed while showing a file in hex mode).
+
 ## 0.60.1 (2026-12-06): tab padlock color, parallel directory sizes
 - **The padlock of a locked folder tab has the color of the tab's text**: in dark mode the
   current tab is light with dark text, and its padlock was white, almost invisible. A text color

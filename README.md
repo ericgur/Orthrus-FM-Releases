@@ -197,10 +197,12 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Lister**: text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
   search (whole words, regular expressions, hex), go to a position in percent and printing (with
   its own printer fonts and margins, or only the selected text).
-- **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows) and content
-  (WDX) plugins through TC's plugin interface; content plugin fields show in columns, file tips,
-  below thumbnails and in the overwrite dialog, and are searched, compared (Synchronize
-  Directories, duplicates) and changed (Change Attributes, with saved settings).
+- **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows: in the
+  Lister and the quick view, with printing, the next file in the same window, a Plugins menu and
+  their preview pictures as thumbnails) and content (WDX) plugins through TC's plugin interface;
+  content plugin fields show in columns, file tips, below thumbnails and in the overwrite
+  dialog, and are searched, compared (Synchronize Directories, duplicates) and changed (Change
+  Attributes, with saved settings).
 - **Customization**: button bars, user commands, Start menu, main menu files (.mnu), redefined
   hotkeys, colors and fonts, eight languages, settings export/import, import of Total
   Commander's settings. Buttons and user commands can pass TC's parameters to commands, e.g.
