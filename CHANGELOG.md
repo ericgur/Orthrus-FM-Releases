@@ -3,6 +3,29 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.60.1 (2026-12-06): tab padlock color, parallel directory sizes
+- **The padlock of a locked folder tab has the color of the tab's text**: in dark mode the
+  current tab is light with dark text, and its padlock was white, almost invisible. A text color
+  of a view mode colors the padlock too.
+- **Calculate Size of All Directories** (Alt+Shift+Enter, `cm_CountDirContent`; Command+Shift+Enter
+  on the Mac) measures several directories at the same time (up to 8 threads), so the sizes
+  appear much sooner on SSDs and network drives. The measurement has threads of its own:
+  reading other directories meanwhile is not slowed down by it.
+
+## 0.60.0 (2026-12-06): overlay icons and cloud status
+- **Overlay icons of Explorer extensions (Windows)**: with overlays on (Options > Icons,
+  `cm_SwitchOverlayIcons`), file icons show the overlays of the shell's icon overlay handlers, as
+  in Total Commander and Explorer: version control (TortoiseGit, TortoiseSVN), backup and sync
+  tools. Asking the handlers costs 10-40 ms per file, so the panels never wait for it: the
+  overlays are looked up on a worker thread, the files on screen first, and drawn when known.
+  After a directory is read again its overlays are asked again; the known ones stay meanwhile.
+  "Reload file icons" (`cm_ReloadFileIcons`) asks for all of them again.
+- **Cloud status (Windows)**: files of cloud storage folders (OneDrive, Dropbox, Google Drive
+  and other clients of the Windows cloud files API) get a cloud when their data is in the cloud
+  only, and a green check when they are always kept on this device. These clients no longer use
+  overlay handlers for this; the state comes from the file attributes of the listing, at no cost.
+- Links and shortcuts keep their link arrow without other overlays.
+
 ## 0.59.0 (2026-12-05): F7 name templates
 - **The New Folder dialog (F7, Shift+F7) works like Total Commander's**:
   - **Several folders at once**: `a|b|c` creates three folders (a name in quotes may contain `|`).

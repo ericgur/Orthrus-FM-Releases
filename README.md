@@ -134,9 +134,13 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   light mode is inverted in dark mode. Colors by file type take masks (`*.zip *.7z`, `*\` for
   folders) or saved searches of Find Files (`>Name`), which color by size, date, age ("not
   older than", "older than") and attributes too. Options > Icons sets the icons (kind, size, extra space, marks on hidden
-  files, menu icons), Options > Data Formats the size, date and time formats and the column
+  files, menu icons, overlays), Options > Data Formats the size, date and time formats and the column
   widths (dragged widths are kept; with "adjust to the width" a dragged divider takes the room
-  from the column right of it).
+  from the column right of it). Overlays (on the Icons page, or the command `cm_SwitchOverlayIcons`) are the link
+  arrows on links and shortcuts and, on Windows, the overlay icons of Explorer extensions
+  (version control, backup and sync tools), looked up in the background, and a cloud or a green
+  check on the files of cloud storage folders (OneDrive, Dropbox, Google Drive): in the cloud
+  only, or always kept on this device.
 - **Languages**: English, German, French, Spanish, Hebrew, Japanese, Traditional and Simplified
   Chinese (Options > Language, from the next start).
 
