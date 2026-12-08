@@ -3,6 +3,58 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.63.2 (2026-12-08): color rule masks edited in the settings file
+- **Masks typed into the settings file with `;` between the patterns are kept whole.** Qt reads
+  a `;` outside quotes in an INI file as the start of a comment, so `ruleMasks=*.zip;*.rar;...`
+  was read as `*.zip` alone, and the next time any setting was saved that short value was
+  written back: most of the line was lost. On start the line is now read with its semicolons
+  and saved with spaces, before anything else is written.
+
+## 0.63.1 (2026-12-08): color rule masks, Alt+letters in the search box
+- **Colors by file type: patterns may be separated by semicolons** as in Total Commander
+  (`*.zip;*.7z`), besides spaces. Masks are saved with spaces. Rules imported from Total
+  Commander with semicolons color their files now (they matched nothing before), and rules
+  written by hand with semicolons are read the same way.
+- **The mask of a color rule refuses `,` and `=`**: they cannot be typed or pasted, the dialog
+  names them, and OK stays disabled for the mask of an older rule that has them until it is
+  corrected.
+- **Windows: Alt+letters keep searching while the quick search box is open** (Options > Quick
+  Search "Alt+Letters"). A second Alt+letter that is also a menu's mnemonic (Alt+H: Help) opened
+  that menu instead. Keys of commands keep their commands, and the menu is still reached with
+  F10 (or Alt alone), as in Total Commander.
+
+## 0.63.0 (2026-12-07): NTFS permissions, auditing and owner
+- **The three NTFS security commands open their own dialogs** on Windows, as in Total Commander
+  (they all opened the Security page of the properties before):
+  - **Permissions** (`cm_EditPermissionInfo`): Explorer's Security page of the entry under the
+    cursor, with its Advanced button (owner, permissions, auditing).
+  - **Auditing** (`cm_EditAuditInfo`): the auditing entries of the entry. Reading them needs
+    administrator rights (Restart as Administrator).
+  - **Owner** (`cm_EditOwnerInfo`): the advanced security settings with the owner and its
+    "Change" link, to take ownership.
+  - On `..` they show the security of the current directory; the panel is read again afterwards.
+    In archives, on servers and in other virtual folders a message says that NTFS security
+    belongs to files of the file system.
+
+## 0.62.0 (2026-12-07): Control Panel, Printers and Network in the panel
+- **Control Panel, Printers and Network are panel folders** on Windows, as in Total Commander
+  (Commands > Control Panel, Printers, Network; `cm_OpenControls`, `cm_OpenPrinters`,
+  `cm_OpenNetwork`). They opened in Explorer before.
+  - The items have the shell's icons. Enter runs a Control Panel item or opens a printer's
+    queue. A computer of the network opens its shares in the panel, and going up from them
+    returns to Network.
+  - The context menu is the shell's (e.g. "Set as default printer", "Printing preferences"),
+    with Orthrus-FM's menu as a submenu. Alt+Enter shows the shell's properties of the item, or
+    of the folder on `..`. The folder is listed again after a command of the menu.
+  - Two backslashes (`\\`, typed as a path, in `cd \\` or as a start parameter) and the new
+    "Network" entry of the drive list open the network neighborhood. The start parameters
+    `shell:PrintersFolder`, `shell:ControlPanelFolder`, `shell:NetworkPlacesFolder` and the
+    folders' `::{CLSID}` open the folders in the panel too, also with `cd`. The command line of a
+    shell folder runs programs in the home folder.
+  - The items cannot be copied, renamed or deleted (a message says so); the commands of the
+    context menu work on them.
+- The trash and the network no longer show up as open FTP connections in the drive list.
+
 ## 0.61.0 (2026-12-06): Lister plugins complete
 - **Lister plugins (WLX) support all of Total Commander's plugin functions** (Windows):
   - **Next file in the same window**: N / P in the Lister and moving the cursor under the quick

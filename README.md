@@ -106,7 +106,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   home (`~root`). macOS does not support programs with windows running as root, so the command is
   not offered there.
 - **Quick search**: by default Ctrl+Alt+letters (TC's default) jump to matching names, plain
-  letters go to the command line at the bottom; Options > Quick Search offers Alt+letters or plain
+  letters go to the command line at the bottom; Options > Quick Search offers Alt+letters (the
+  menu then opens with F10; further Alt+letters go on searching in the search box) or plain
   letters. Ctrl+S filters the list (the Filter switch in the search box stays on until switched
   off).
 - **Names to the clipboard**: Ctrl+Shift+Up copies the name under the cursor, Ctrl+Alt+Shift+Up
@@ -131,9 +132,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   the system is dark; without it, one set of colors serves both modes and the page shows the
   colors as the current mode draws them: with "Invert the brightness" (the default) a color
   chosen in dark mode is shown as chosen there and inverted in light mode, and a color chosen in
-  light mode is inverted in dark mode. Colors by file type take masks (`*.zip *.7z`, `*\` for
-  folders) or saved searches of Find Files (`>Name`), which color by size, date, age ("not
-  older than", "older than") and attributes too. Options > Icons sets the icons (kind, size, extra space, marks on hidden
+  light mode is inverted in dark mode. Colors by file type take masks (`*.zip *.7z` or
+  `*.zip;*.7z`, `*\` for folders; `,` and `=` are not allowed) or saved searches of Find Files
+  (`>Name`), which color by size, date, age ("not older than", "older than") and attributes too. Options > Icons sets the icons (kind, size, extra space, marks on hidden
   files, menu icons, overlays), Options > Data Formats the size, date and time formats and the column
   widths (dragged widths are kept; with "adjust to the width" a dragged divider takes the room
   from the column right of it). Overlays (on the Icons page, or the command `cm_SwitchOverlayIcons`) are the link
@@ -210,6 +211,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   (a new file from the Templates folder), `cm_MkDir /N="a|b|c" G`,
   `cm_MkDir /N="<[Y]-[M]-[D]" G` (a folder named after today's date).
 - **Platform integration**: Explorer's context menu, network shares and drive labels on Windows;
+  Control Panel, Printers and Network as panel folders (Commands > Control Panel, Printers,
+  Network, or `\\` and the drive list), where Enter runs an item or opens a computer's shares;
+  the NTFS permission, auditing and owner dialogs (`cm_EditPermissionInfo`, `cm_EditAuditInfo`,
+  `cm_EditOwnerInfo` for buttons and hotkeys);
   Mac keyboard layouts and the menu bar on macOS; a desktop entry on Linux.
 
 The complete list, compared with Total Commander, is in docs/TC_FEATURES.md;
