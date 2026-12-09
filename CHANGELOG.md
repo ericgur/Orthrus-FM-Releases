@@ -3,6 +3,31 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.64.0 (2026-12-09): size units, quick search and Esc like TC
+- **Size units: KB, MB, GB of 1024 bytes by default**, as Windows Explorer and Total Commander
+  show them. Options > Data Formats > Size units (moved there from Misc, below "Headers and
+  footers") also offers kB, MB, GB of 1000 bytes (as drives are labeled, macOS) and KiB, MiB,
+  GiB of 1024 bytes. A choice saved before stays; the import from TC takes TC's setting.
+- **Quick search**: each typed letter moves the cursor to the first matching name from the top
+  (it used to look on from the cursor). **Esc only closes the search box**: the cursor and a
+  quick filter stay, like after Enter but without opening anything; a second Esc in the list
+  removes the filter.
+- **Esc in a file list clears the command line**, as in TC.
+- **Column headers**: all captions are left-aligned (Size was right-aligned), and the sort mark
+  is drawn before the caption instead of above its middle.
+- **Options > Colors**: the table of colors by file type shows the rules on the file lists'
+  Background and Background 2 colors of the set being edited, as the panels will show them.
+- **Reset Page** in the Options dialog asks first.
+- **Import from Total Commander: colors are no longer inverted in dark mode.** The option
+  "Invert the brightness of custom colors in dark mode" stayed on after the import, so a TC color
+  set with a black background turned white in dark mode, and colors by file type without a dark
+  color of their own changed too. The import now turns the option off, as TC never inverts.
+
+## 0.63.3 (2026-12-08): libproxy bundled in the Linux package
+- **The portable Linux package brings libproxy** (Qt's lookup of the system's proxy settings)
+  with its backend and the libraries that needs (libcurl, GnuTLS, OpenSSL, LDAP, Kerberos,
+  libssh2, duktape). They came from the system before, which not every distribution installs.
+
 ## 0.63.2 (2026-12-08): color rule masks edited in the settings file
 - **Masks typed into the settings file with `;` between the patterns are kept whole.** Qt reads
   a `;` outside quotes in an INI file as the start of a comment, so `ruleMasks=*.zip;*.rar;...`

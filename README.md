@@ -30,8 +30,8 @@ First start of a download:
   `xattr -dr com.apple.quarantine /Applications/OrthrusFM.app`.
 - **Linux**: the portable build needs a C library (glibc) at least as new as the one of the
   build machine (Ubuntu 26.04 for the published packages). It brings Qt and its libraries but
-  uses what every desktop has from the system (GLib, GTK, fontconfig, X11/Wayland, CUPS,
-  libproxy); the setup script names any that are missing.
+  uses what every desktop has from the system (GLib, GTK, fontconfig, X11/Wayland, CUPS); the
+  setup script names any that are missing.
 
 **Updates**: every 7 days (Options > Misc) and with Help > Check for Updates, Orthrus-FM asks
 GitHub for the latest release; "Update Now" downloads it, closes the program, puts the new version
@@ -43,9 +43,9 @@ the release's .pkg into Applications (macOS asks for an administrator password) 
 new version. After the restart Orthrus-FM says whether the update was installed (and if not, where
 the log is).
 
-**Sizes** with a unit (free space, totals, progress) are shown in kB, MB, GB, TB of 1000 bytes, as
-drives are labeled and macOS counts; Options > Misc > Size units switches to KiB, MiB, GiB, TiB of
-1024 bytes. The releases are in the public
+**Sizes** with a unit (free space, totals, progress) are shown in KB, MB, GB, TB of 1024 bytes, as
+Windows and TC show them; Options > Data Formats > Size units switches to kB, MB, GB, TB of 1000
+bytes (as drives are labeled and macOS counts) or to KiB, MiB, GiB, TiB. The releases are in the public
 repository [Orthrus-FM-Releases](https://github.com/ericgur/Orthrus-FM-Releases), so no GitHub
 account is needed. To build from source, see DEVELOPMENT.md in the source
 repository.
@@ -108,8 +108,11 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Quick search**: by default Ctrl+Alt+letters (TC's default) jump to matching names, plain
   letters go to the command line at the bottom; Options > Quick Search offers Alt+letters (the
   menu then opens with F10; further Alt+letters go on searching in the search box) or plain
-  letters. Ctrl+S filters the list (the Filter switch in the search box stays on until switched
-  off).
+  letters. Each typed letter moves the cursor to the first matching name from the top; Up/Down
+  go to the other matches. Enter opens the entry, Esc only closes the search box and keeps the
+  cursor and a filter (a second Esc in the list removes the filter). Ctrl+S filters the list (the
+  Filter switch in the search box stays on until switched off).
+- **Esc in a file list** clears the command line, as in TC.
 - **Names to the clipboard**: Ctrl+Shift+Up copies the name under the cursor, Ctrl+Alt+Shift+Up
   its base name without extension.
 - **Commands everywhere**: every menu item is a named command (`cm_Copy`, ...) that can be typed in
@@ -165,8 +168,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   histories. `OrthrusFM --import-tc-settings wincmd.ini`
   does the same from a script.
 - Options dialog: Configuration > Options opens the page shown last; the search field above the
-  page list finds an option by its text, "Reset Page" restores the defaults of the shown page. On
-  macOS, Options is Settings in the application menu, which also has Check for Updates.
+  page list finds an option by its text, "Reset Page" restores the defaults of the shown page (after
+  asking). On macOS, Options is Settings in the application menu, which also has Check for Updates.
 
 ## Features
 
