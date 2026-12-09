@@ -176,7 +176,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Panels**: Brief, Full, Comments, Thumbnails and custom column views with automatic view modes
   (with their own colors, tab icon and auto-run commands); sorting, filters, natural sort, hidden
   files, colors by file type, extensions in their own column or directly after the name (the Ext column then still sorts); folder
-  tabs with locking; directory tree; quick view; breadcrumbs, history and hotlist.
+  tabs with locking; directory tree; quick view; breadcrumbs, history and hotlist; directory sizes
+  on Space or automatically for all shown subdirectories (Options > Operation).
 - **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
   attributes, owners (macOS, Linux) and timestamps (also in parts), checksums (CRC32, MD5, SHA1/2/3, BLAKE3; checked from
@@ -185,7 +186,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   preview, font, margins, header and duplex).
 - **Find files** with text search (also inside archives and Office documents), path masks
   (`dir1\**\dir2\*.dll`), list files, searches in the marked entries or the last results, a history
-  of results, duplicates, saved searches and Everything (Windows);
+  of results, duplicates, saved searches and Everything (Windows: the Everything option and the
+  ev:/ed: prefixes; directory sizes and the Alt+F10 tree can come from Everything too);
   **compare directories**, **synchronize directories** (with FTP), **compare files by content**:
   type into both files, copy differences across, align lines by hand, side by side or above each
   other, and save with backups.

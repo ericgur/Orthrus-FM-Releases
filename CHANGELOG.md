@@ -3,6 +3,47 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.65.1 (2026-12-09): release builds link the release libarchive
+- **Build**: in the CMake build tree (`configure.bat` / `configure.sh`, Ninja Multi-Config), the
+  Release and RelWithDebInfo configurations linked vcpkg's debug build of libarchive (without
+  optimizations), because vcpkg's toolchain searches its debug folder first when no single build
+  type is set. Each configuration now links its own build of every library. The packages
+  (`package.bat`, `package.sh`, single Release builds) and the Visual Studio solution were not
+  affected.
+
+## 0.65.0 (2026-12-09): Everything complete, automatic directory sizes
+- **Find Files: "Everything" option** (Windows). With it, the directories on drives are searched
+  with the program "Everything" (voidtools.com): the name patterns of the mask go into its query
+  when its syntax finds at least the same names, and every result is still checked against all
+  criteria (mask with paths and exclusions, depth, size, date, attributes, text, plugins). Other
+  places (list files, network shares) are searched as usual, and so is a search with "Search
+  archives". Everything is started when it is not running (Options > Operation > Program, TC's
+  `Everything=`; otherwise Everything.exe next to Orthrus-FM or the installed one). Saved searches
+  keep the option. Large result sets arrive in pages. `ev:` and `ed:` start Everything too, and
+  `ed:` keeps only results inside the start directories.
+- **Directory sizes from Everything** (Windows, Options > Operation, TC's `Everythingforsize`): Space and
+  Alt+Shift+Enter ask Everything once for the sizes of the subfolders, when it indexes folder sizes
+  (its option "Index folder size"). Folders it has no size for are counted as before.
+- **Automatic directory sizes** (Options > Operation > Directory sizes, TC's `GetDirSize`): the sizes
+  of all shown subdirectories, on local drives, also on network drives, or (Windows) only the
+  sizes Everything knows. Esc stops the counting.
+- **Directory tree (Alt+F10)**: TC's quick search field. Typed letters move to the next directory
+  starting with them (wildcards * and ?), Ctrl+Enter or Ctrl+Down go to the next match, Ctrl+Up
+  to the previous one, and Backspace and Esc edit the search. On Windows the switch "Load the tree with
+  Everything" (default from Options, TC's `EverythingForTree`) loads the whole drive at once. The
+  quick search then also finds directories in branches that were never opened.
+- **Options > Operation > "Everything"**: the Find Files option hidden, off or on when Everything is
+  available (TC's `UseEverything` -1/0/1), sizes, tree, program and instance name (TC's
+  `UseEverythingInstance`, for Everything started with `-instance "name"`). The import from Total
+  Commander takes all of these, and `GetDirSize`.
+- **Safer program icons** (Windows): the icons of programs, icon files, button bar programs and
+  the overwrite dialog are read from the files as data. The file's code never runs, its libraries
+  are not loaded, and the shell's icon handlers are not asked. Shortcuts (.lnk, .url) show the
+  icon they name only when it lies on a local drive, so that a shortcut whose icon is on another
+  computer no longer makes Orthrus-FM connect there. Shortcuts to folders show the folder icon,
+  .msc and .ani files the icon of their type. The Brief view no longer reads the icons of all entries of a
+  directory to lay them out: only entries on screen are asked for their icons.
+
 ## 0.64.0 (2026-12-09): size units, quick search and Esc like TC
 - **Size units: KB, MB, GB of 1024 bytes by default**, as Windows Explorer and Total Commander
   show them. Options > Data Formats > Size units (moved there from Misc, below "Headers and
