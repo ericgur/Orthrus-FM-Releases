@@ -3,6 +3,60 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.69.0 (2026-12-10): one look
+- **The native look is gone**: Orthrus-FM always uses its own look (the Orthrus theme, the default
+  since 0.53.2), the same on every platform, in light and dark. The "Theme" choice in Options >
+  Colors is removed; light, dark or the system's mode and the rounded corners stay. A settings
+  file that chose the native look shows the Orthrus look, and the old setting is dropped when the
+  settings are saved.
+
+## 0.68.0 (2026-12-10): 8.3 names lowercase, Enter in the quick filter, editor "%1"
+- **Show old 8.3 filenames lowercase** (Windows): Options > Display > File display, TC's option
+  of the same name (`Small83names`, also taken over by the TC settings import) and command
+  `cm_Switch83Names`. All uppercase names of up to 8 characters with an extension of up to 3 are
+  shown lowercase except the first letter: `TEST.TXT` as `Test.txt`, `README` as `Readme`. The
+  files keep their names; only the display changes.
+- **Enter in the quick search** opens the entry under the cursor (enters a directory, opens a
+  file) also when the quick filter is on; before, it only closed the search box. Esc is unchanged.
+- **Editor commands with "%1"**: an editor configured the TC way, e.g.
+  `"C:\Program Files\...\uedit64.exe" "%1"` (as the TC settings import takes it over), gets the
+  file in place of `%1`, one editor per file. Before, `%1` was passed literally and the file
+  appended, so F4 and Shift+F4 opened (and the editor created) a file named `%1`. The external
+  viewer (F3) understands `%1` the same way, and a program path with spaces typed without quotes.
+
+## 0.67.0 (2026-12-10): Lister on the taskbar, line spacing, [..]
+- **Lister windows have their own taskbar button** (Windows, Linux), as in Total Commander: F3
+  and the separate quick view open windows of their own instead of windows owned by the main
+  window. They no longer stay above the main window, and they still close when Orthrus-FM ends.
+- **Line spacing of the file lists**: Options > Font > "Line spacing" adds up to 20 pixels between
+  the lines of the file lists ("Normal", the default, keeps the usual height).
+- **[..]**: with "Show square brackets around directory names" the parent entry is shown as
+  `[..]`, as in TC.
+- **Vertical button bar**: its context menu offers the panel splits 20/80 ... 80/20, like the
+  menu of the separator it sits in.
+- **Path header buttons**: in the active panel, the drive, hotlist and history buttons light up in
+  a shade of the header color (the yellow of light mode) when the mouse is over them, instead of
+  the style's gray.
+- **Options search**: matching options are blue (darker in light mode, lighter in dark mode) and
+  underlined instead of bold.
+
+## 0.66.0 (2026-12-10): As administrator / as root
+- **"As Administrator" in failed operations** (macOS and Linux: "As Root"), like Total Commander's
+  button of the same name. When copying, moving or deleting fails for lack of rights (a file or
+  folder that cannot be written, created, removed or read), the error dialog offers to repeat the
+  step with full rights. After the system's password prompt (UAC on Windows, the administrator
+  prompt on macOS, pkexec on Linux) a helper without windows does it, and the rest of the
+  operation too; the password is asked once per session, and the helper ends with Orthrus-FM.
+  The window itself never runs as root, so this also works on macOS, where programs with windows
+  cannot run as root.
+- **F7 (Create directory)**: a folder that cannot be created offers the same.
+- Files and folders the helper creates belong to the owner of the folder they are created in
+  (macOS, Linux), so copies into your own folders stay yours; a replaced file keeps its owner.
+- Deleting to the trash offers it on Windows (the recycle bin); on macOS and Linux root's trash is
+  not yours, so there it is offered when deleting permanently (Shift+F8).
+- Copying a folder whose contents cannot be read now reports the error (it used to copy the
+  folder empty); "As Administrator" then reads it with full rights.
+
 ## 0.65.1 (2026-12-09): release builds link the release libarchive
 - **Build**: in the CMake build tree (`configure.bat` / `configure.sh`, Ninja Multi-Config), the
   Release and RelWithDebInfo configurations linked vcpkg's debug build of libarchive (without

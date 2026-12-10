@@ -64,7 +64,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   desktop's network places); a new installation's hotlist holds the home folder, Documents,
   Downloads, Desktop and Pictures, and the hotlist checks the current folder's entry. A right
   click on the separator between the panels picks a split (20/80 ... 80/20) or shows the vertical
-  button bar.
+  button bar; the vertical button bar's own right-click menu offers the splits too.
 - **Links**: symbolic links and Windows shortcuts show `<LNK>` as their size and their target in
   the tip; Enter on a shortcut to a folder opens the folder.
 - **Selecting**: Insert or Space marks files (Space on a folder also measures it; a spinner shows
@@ -72,7 +72,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   mark by pattern, Ctrl+A marks all, Alt+'+' / Alt+'-' (also of the main keyboard; Command on
   macOS) mark and unmark the extension under the cursor; with the option "Mark with the right mouse
   button", holding the right button for 0.7 seconds opens the context menu. Names sort naturally by
-  default (file2 before file10; Options > Display).
+  default (file2 before file10; Options > Display). On Windows, Options > Display can also show
+  old all uppercase 8.3 names lowercase except the first letter (`TEST.TXT` as `Test.txt`), as TC.
 - **File operations**: F3 view (Lister), F4 edit, F5 copy, F6 move/rename, F7 new folder
   (`a|b` several, `<1-10>[C]` or `<[YMD] photos` from name templates, see the "±" button),
   F8 delete (to the trash; Shift+F8 permanently), Shift+F6 rename in place, Ctrl+M Multi-Rename
@@ -100,16 +101,22 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Dragging with Ctrl+Shift (macOS: Command+Option) creates links. Files dragged out of an
   archive are unpacked as with F5 (packed, when dropped on another archive); other programs get
   them unpacked to a temporary folder.
+- **As administrator / as root**: when copying, moving, deleting or creating a folder (F7) fails
+  for lack of rights, the error offers "As Administrator" (macOS and Linux: "As Root"). After the
+  system's password prompt (UAC, macOS's administrator prompt, pkexec) a helper without windows
+  repeats the step and does the rest of the operation with full rights; the password is asked once
+  per session, and the helper ends with Orthrus-FM. Files the helper creates in your folders
+  belong to you (macOS, Linux: to the owner of the folder they are created in).
 - **Root / administrator** (Windows and Linux): Commands > Restart as Administrator (Linux: Restart
   as Root) starts Orthrus-FM again with full rights after the system's password prompt. A red
   strip below the button bar and the window title show it, and the drive list also offers root's
   home (`~root`). macOS does not support programs with windows running as root, so the command is
-  not offered there.
+  not offered there; use "As Root" in the operations instead.
 - **Quick search**: by default Ctrl+Alt+letters (TC's default) jump to matching names, plain
   letters go to the command line at the bottom; Options > Quick Search offers Alt+letters (the
   menu then opens with F10; further Alt+letters go on searching in the search box) or plain
   letters. Each typed letter moves the cursor to the first matching name from the top; Up/Down
-  go to the other matches. Enter opens the entry, Esc only closes the search box and keeps the
+  go to the other matches. Enter opens the entry (with the filter on too), Esc only closes the search box and keeps the
   cursor and a filter (a second Esc in the list removes the filter). Ctrl+S filters the list (the
   Filter switch in the search box stays on until switched off).
 - **Esc in a file list** clears the command line, as in TC.
@@ -128,9 +135,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **macOS keys**: by default TC's Ctrl is the Control key (⌃) and Alt the Command key (⌘), as on a
   PC keyboard and as VNC viewers send them, so no key needs Option; Options > Misc offers
   Command-based layouts instead (applies at the next start).
-- **Look**: Configuration > Options > Colors chooses light, dark or the system's mode and the
-  theme: the native look or the Orthrus look, which is the same on every platform (the default)
-  and has flat, rounded controls ("Rounded corners" sets the radius; 0 = Qt's Fusion
+- **Look**: Configuration > Options > Colors chooses light, dark or the system's mode. Orthrus-FM
+  has its own look, the same on every platform, with flat, rounded controls ("Rounded corners" sets the radius; 0 = Qt's Fusion
   style); "Separate colors for dark mode" keeps a second set of colors that applies whenever
   the system is dark; without it, one set of colors serves both modes and the page shows the
   colors as the current mode draws them: with "Invert the brightness" (the default) a color
@@ -144,7 +150,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   arrows on links and shortcuts and, on Windows, the overlay icons of Explorer extensions
   (version control, backup and sync tools), looked up in the background, and a cloud or a green
   check on the files of cloud storage folders (OneDrive, Dropbox, Google Drive): in the cloud
-  only, or always kept on this device.
+  only, or always kept on this device. Options > Font sets the fonts and the line spacing of the
+  file lists (extra space between the lines; "Normal" keeps the usual height).
 - **Languages**: English, German, French, Spanish, Hebrew, Japanese, Traditional and Simplified
   Chinese (Options > Language, from the next start).
 
@@ -168,7 +175,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   histories. `OrthrusFM --import-tc-settings wincmd.ini`
   does the same from a script.
 - Options dialog: Configuration > Options opens the page shown last; the search field above the
-  page list finds an option by its text, "Reset Page" restores the defaults of the shown page (after
+  page list finds an option by its text (the matching options are shown blue and underlined), "Reset Page" restores the defaults of the shown page (after
   asking). On macOS, Options is Settings in the application menu, which also has Check for Updates.
 
 ## Features
@@ -200,7 +207,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   replace, regular expressions, undo and saved settings; `[T4][YMD]_[hms]` names photos and
   videos after the time they were taken (EXIF of JPEG, HEIC, PNG, WebP, TIFF and raw files,
   recording time of MP4/MOV) and leaves files without one as they are.
-- **Lister**: text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
+- **Lister**: a window of its own with its own taskbar button, closed together with the main
+  window; text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
   search (whole words, regular expressions, hex), go to a position in percent and printing (with
   its own printer fonts and margins, or only the selected text).
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows: in the
