@@ -3,6 +3,52 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.70.0 (2026-12-10): branch view in archives, Multi-Rename keys, last settings and file properties
+- **Branch view inside archives**: Ctrl+B (`cm_DirBranch`) and Ctrl+Shift+B (`cm_DirBranchSel`)
+  now work in an archive shown in the panel, as in TC: all files of the archive directory and its
+  subdirectories (or of the marked directories, plus the marked files) in one list, named with
+  their path below the shown directory. Archives stored inside the archive are listed as files.
+  F3, Enter, F5 (unpack; with "Unpack path names" the subdirectories below the shown directory go
+  along, otherwise the files land side by side), F8 (delete from the archive; the list drops the
+  entry) and Alt+Enter work from the list; Ctrl+B again goes to the directory of the file under
+  the cursor. Before, both commands were refused inside archives.
+- **Multi-Rename Tool: Alt+letter inserts placeholders** of the buttons into the mask field with
+  the cursor (the name mask when neither has it): Alt+N `[N]`, Alt+D `[YMD]`, Alt+G the range
+  (`[N1-]`, in the extension field `[E1-]`), Alt+T `[hms]`, Alt+C `[C]`, Alt+E `[E]`; Alt+P opens
+  the plugin fields. The buttons' tooltips and the "?" help show the keys. Close lost its Alt+C
+  (Esc closes); Start! (Alt+S), Undo (Alt+U) and Result List (Alt+R) keep theirs. On macOS the
+  keys follow the Mac keyboard option (Command+letter by default); Command+C still copies a
+  selected text there.
+- **Multi-Rename Tool remembers its values**: the masks, search and replace with its switches,
+  upper/lowercase and the counter are kept when the tool closes (Esc, Close, the window's close
+  button, or after Start!), also across restarts, and the tool opens with them, as TC starts with
+  the last used settings. F2 > `<Default>` resets them; loaded or edited names are not kept.
+- **"Choose plugin property" dialog** as in TC, opened by the Multi-Rename Tool's "[=?] Plugin"
+  button (Alt+P) and wherever a field is inserted (custom columns, Find Files "same plugin
+  fields", Change attributes, thumbnail captions, fields by file type): the plugins on the left
+  ("All plugins", "tc" with the properties of the files themselves, then the content plugins),
+  their properties with type icons on the right (units below a property), and a filter that
+  also takes what is typed in the lists. Beside the filter it shows the selected property's
+  value for the file under the cursor (in the Multi-Rename Tool: the file under the cursor of its
+  list). Dates, times and sizes offer TC's units: `<default>` (the formats of Options > Data
+  formats), dates `YMD hms`, `Y-M-D h-m-s`, `D.M.Y h.m.s`, `M-D-Y h-m-s`, `YMD`, `Y-M-D`,
+  `D.M.Y`, `D-M-Y`, `M-D-Y`, `Y`, `M`, `D`, times `hms`, `h.m.s`, `h.m`, `a.m.sP`, `h`, `m`, `s`,
+  sizes `bytes`, `kbytes`, `Mbytes`, `Gbytes` and the dynamic `bkM`, `bkM2`, `bkMG`, `bkMG2`,
+  `bkMG3`, `bkMGT`, `bkMGT2`, `bkMGT3` (as TC's size display styles). A date or time without a
+  unit now follows the options also with a 12 hour clock (it lost "PM" before). Enter or a
+  double click inserts the property. Before,
+  the Multi-Rename Tool only offered installed content plugins (nothing without any), and the
+  other places showed long menus with entries like "tc.name - Name without extension".
+- **More file properties**: the built-in "tc" fields, now in TC's order, gained TC's missing
+  ones (in all the places above): `[=tc.path length]`,
+  `[=tc.attributestr]`, `[=tc.file type]` (the system's type name), the attribute flags
+  `archive`, `read only`, `hidden`, `system`, `compressed`, `encrypted`, `sparse`, `offline`,
+  `reparse point`, `directory` (Yes/No), `versionstring` / `versionnr` (version resource),
+  `dosname` (8.3 name), `Random number` and the download marks `ZoneId`, `HostUrl`,
+  `ReferrerUrl`. Field names work with or without TC's spaces (`path length`, `pathlength`).
+  Windows-only fields (version, 8.3 name, download marks and the Windows attributes) are empty
+  on macOS and Linux.
+
 ## 0.69.0 (2026-12-10): one look
 - **The native look is gone**: Orthrus-FM always uses its own look (the Orthrus theme, the default
   since 0.53.2), the same on every platform, in light and dark. The "Theme" choice in Options >

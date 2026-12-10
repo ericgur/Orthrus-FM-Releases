@@ -199,12 +199,18 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   type into both files, copy differences across, align lines by hand, side by side or above each
   other, and save with backups.
 - **Archives**: browse, unpack, test and pack ZIP, 7z, TAR (gz, bz2, xz, zst), RAR (read), ISO and
-  many more through libarchive, with encrypted ZIP and archive encodings.
+  many more through libarchive, with encrypted ZIP and archive encodings. The branch view
+  (Ctrl+B, Ctrl+Shift+B) works inside archives too.
 - **FTP, FTPS and SFTP** with saved connections in folders (passwords optionally encrypted with a
   master password), firewalls and proxies, commands after connecting, keep-alive, custom server
   types, retries, background transfers with auto-resume, a log file and download lists.
 - **Multi-Rename Tool** laid out like Total Commander's, with placeholders, counters, search and
-  replace, regular expressions, undo and saved settings; `[T4][YMD]_[hms]` names photos and
+  replace, regular expressions, undo and saved settings; it opens with the values it had when it
+  was last closed, and Alt+letter inserts the placeholders of its buttons (Alt+N `[N]`, Alt+C
+  `[C]`, Alt+D `[YMD]`, ...; tooltips show the keys); "[=?] Plugin" opens TC's "Choose plugin
+  property" dialog with a filter: file properties (path length, attributes, file type, version,
+  8.3 name, ...) and content plugin fields;
+  `[T4][YMD]_[hms]` names photos and
   videos after the time they were taken (EXIF of JPEG, HEIC, PNG, WebP, TIFF and raw files,
   recording time of MP4/MOV) and leaves files without one as they are.
 - **Lister**: a window of its own with its own taskbar button, closed together with the main
