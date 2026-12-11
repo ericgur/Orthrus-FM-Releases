@@ -3,6 +3,20 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.70.1 (2026-12-11): Lister taskbar button and icon, wrong ZIP passwords
+- **The Lister's own taskbar button also on a taskbar that combines buttons** (Windows): with
+  "Combine taskbar buttons" set to "Always" (the Windows 11 default), Windows put the Lister
+  windows of 0.67.0 under the main window's button. Lister windows now form a taskbar group of
+  their own (an application id of their own), so they get a button next to Orthrus-FM's. That
+  button cannot be pinned (pin the main program instead).
+- **Lister icon**: Lister windows have an icon of their own (a text page under a magnifying glass,
+  on a teal tile), so their taskbar button and title bar are told apart from the main window's.
+- **Wrong ZIP passwords are asked again**: ZIP's traditional encryption checks a password against
+  one byte only, so about one wrong password in 256 passed the check, and unpacking then failed
+  with "ZIP decompression failed" instead of asking for the password again. Orthrus-FM now reads
+  the file again and asks for the password once more (F5, F3/Enter on a file in an archive, test).
+- `tools/wsl_test.sh` reported success when a Linux test failed: it now returns the test result.
+
 ## 0.70.0 (2026-12-10): branch view in archives, Multi-Rename keys, last settings and file properties
 - **Branch view inside archives**: Ctrl+B (`cm_DirBranch`) and Ctrl+Shift+B (`cm_DirBranchSel`)
   now work in an archive shown in the panel, as in TC: all files of the archive directory and its

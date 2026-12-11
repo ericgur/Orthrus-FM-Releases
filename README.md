@@ -213,8 +213,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   `[T4][YMD]_[hms]` names photos and
   videos after the time they were taken (EXIF of JPEG, HEIC, PNG, WebP, TIFF and raw files,
   recording time of MP4/MOV) and leaves files without one as they are.
-- **Lister**: a window of its own with its own taskbar button, closed together with the main
-  window; text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
+- **Lister**: a window of its own with its own taskbar button and icon (on Windows also when the
+  taskbar combines buttons), closed together with the main window; text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
   search (whole words, regular expressions, hex), go to a position in percent and printing (with
   its own printer fonts and margins, or only the selected text).
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows: in the
