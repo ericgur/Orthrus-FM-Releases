@@ -172,7 +172,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   wincmd.ini (on Windows the one TC uses is preselected) and takes over the chosen parts: options,
   colors and fonts (also the dark mode set), icons and data formats, custom columns, hotkeys, saved
   searches, hotlist, Start menu and user commands, associations, plugins, folder tabs and
-  histories. `OrthrusFM --import-tc-settings wincmd.ini`
+  histories, and the FTP connections and options of the wcx_ftp.ini next to it (without passwords:
+  Orthrus-FM asks for them on the first connect). `OrthrusFM --import-tc-settings wincmd.ini`
   does the same from a script.
 - Options dialog: Configuration > Options opens the page shown last; the search field above the
   page list finds an option by its text (the matching options are shown blue and underlined), "Reset Page" restores the defaults of the shown page (after

@@ -3,6 +3,22 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.71.0 (2026-12-11): FTP connections from Total Commander
+- **Import from Total Commander also takes the FTP connections**: the category "FTP/SFTP
+  connections" reads the wcx_ftp.ini next to the wincmd.ini (or in TC's program folder) and stores
+  everything in Orthrus-FM's own settings file: the saved connections with their folders (TC's
+  `Folder\Site` names become `Folder|Site`; empty folders too), host and port, TLS (TC's
+  `ftpes://`, `ftpis://` and `ftps://` hosts and SpecialFlags), user (none for anonymous ones),
+  remote and local directory, passive mode, firewall use, "Send commands", the keep-alive command,
+  the server type, and the user-defined server types. The FTP options come along: retries, wait
+  delay, auto-resume, log file, transfer mode, "show hidden files", the panel new connections open
+  in, the port range of active mode, passive mode of new connections, certificate checks and the
+  firewall (USER user@host, USER user@fwuser@host, SOCKS4, SOCKS5, HTTP CONNECT).
+- **Passwords are not imported**, neither TC's scrambled ones nor those under its master password:
+  Orthrus-FM asks for them when connecting, and can save them then. A connection whose name
+  Orthrus-FM already has is replaced but keeps the password saved in Orthrus-FM. Connections to
+  file system plugins or local folders (TC 11.50) and web addresses are left out.
+
 ## 0.70.1 (2026-12-11): Lister taskbar button and icon, wrong ZIP passwords
 - **The Lister's own taskbar button also on a taskbar that combines buttons** (Windows): with
   "Combine taskbar buttons" set to "Always" (the Windows 11 default), Windows put the Lister
