@@ -3,6 +3,15 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 0.71.1 (2026-12-13): symbolic links to directories that were unreachable
+- **Enter on a symbolic link checks where it leads at that moment** (macOS, Linux): a link to a
+  folder that could not be reached when the panel was read (a network volume mounted for root
+  only, a volume not mounted yet) was listed as a file and kept that until Ctrl+R. Enter then did
+  nothing while the target was unreachable, and handed the "file" to the system once it could be
+  reached, so macOS opened the folder in Finder. Enter now follows the link again (one stat call,
+  only for links listed as files) and opens the folder in the panel; an unreachable target gives
+  a message with the reason (e.g. "Permission denied") instead of nothing.
+
 ## 0.71.0 (2026-12-11): FTP connections from Total Commander
 - **Import from Total Commander also takes the FTP connections**: the category "FTP/SFTP
   connections" reads the wcx_ftp.ini next to the wincmd.ini (or in TC's program folder) and stores

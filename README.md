@@ -66,7 +66,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   click on the separator between the panels picks a split (20/80 ... 80/20) or shows the vertical
   button bar; the vertical button bar's own right-click menu offers the splits too.
 - **Links**: symbolic links and Windows shortcuts show `<LNK>` as their size and their target in
-  the tip; Enter on a shortcut to a folder opens the folder.
+  the tip; Enter on a shortcut to a folder opens the folder. Enter checks a symbolic link again
+  when it is pressed: a link listed while its folder could not be reached (a network volume
+  mounted without permission) opens the folder once it can be reached, without Ctrl+R, and an
+  unreachable target gives a message.
 - **Selecting**: Insert or Space marks files (Space on a folder also measures it; a spinner shows
   in its Size column when that takes longer than half a second, Esc stops), Num+ / Num- / Num*
   mark by pattern, Ctrl+A marks all, Alt+'+' / Alt+'-' (also of the main keyboard; Command on
