@@ -6,9 +6,8 @@
 A fast, keyboard-driven, cross-platform dual-panel file manager in the spirit of Total Commander,
 for Windows, macOS and Linux. Written in C++20 with Qt 6.
 
-> Status: early development. The long-term goal is feature parity with
-> Total Commander; see the feature inventory, the roadmap
-> and the [changelog](CHANGELOG.md) for what each version brought.
+> Status: version 1.0, feature match with Total Commander; see the
+> feature inventory, the roadmap and the [changelog](CHANGELOG.md) for what each version brought.
 
 ## Installing
 

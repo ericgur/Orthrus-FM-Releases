@@ -3,6 +3,17 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.0.0 (2026-12-16): feature match with Total Commander
+- **Orthrus-FM 1.0.0**: every row of the feature inventory (docs/TC_FEATURES.md) is done, apart
+  from the features that are out of scope (obsolete or DOS-only ones) and those that exist on
+  Windows only. This version has the features and fixes of 0.71.1 and nothing new: the version
+  number says that the goal of the 0.x series, feature match with Total Commander, is reached.
+- From now on feature steps raise the minor version (1.1.0, 1.2.0, ...) and fix steps the patch
+  version (1.0.1, ...).
+- Building on macOS after an Xcode update: `build.sh` and `package.sh` start a build tree over
+  when the macOS SDK it was configured with is gone (as they already did for a removed Qt),
+  instead of failing with "includes non-existent path".
+
 ## 0.71.1 (2026-12-13): symbolic links to directories that were unreachable
 - **Enter on a symbolic link checks where it leads at that moment** (macOS, Linux): a link to a
   folder that could not be reached when the panel was read (a network volume mounted for root
