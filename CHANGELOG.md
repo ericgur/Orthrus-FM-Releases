@@ -3,6 +3,14 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.0.1 (2026-12-16): cd to a file or a missing folder
+- **cd with the path of a file** (e.g. `cd C:\GitHub\Orthrus-FM\issues.txt`) gave an error,
+  because the file was taken for an archive. Like Total Commander, cd now goes to the file's folder
+  and puts the cursor on the file. A path that does not exist goes to its nearest existing parent
+  folder instead of giving an error; only a path of which nothing exists (e.g. a missing drive)
+  still does. Archives (zip, 7z, ...) and folders inside them are entered as before. The same
+  applies to cd in buttons, the hotlist and user commands.
+
 ## 1.0.0 (2026-12-16): feature match with Total Commander
 - **Orthrus-FM 1.0.0**: every row of the feature inventory (docs/TC_FEATURES.md) is done, apart
   from the features that are out of scope (obsolete or DOS-only ones) and those that exist on

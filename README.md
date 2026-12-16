@@ -122,6 +122,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   cursor and a filter (a second Esc in the list removes the filter). Ctrl+S filters the list (the
   Filter switch in the search box stays on until switched off).
 - **Esc in a file list** clears the command line, as in TC.
+- **cd in the command line** takes folders, archives and folders inside them; the path of a file
+  goes to its folder with the cursor on the file, and a path that does not exist goes to its
+  nearest existing parent folder (as in TC).
 - **Names to the clipboard**: Ctrl+Shift+Up copies the name under the cursor, Ctrl+Alt+Shift+Up
   its base name without extension.
 - **Commands everywhere**: every menu item is a named command (`cm_Copy`, ...) that can be typed in
