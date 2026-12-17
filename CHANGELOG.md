@@ -3,6 +3,31 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.1.0 (2026-12-17): syntax highlighting in the Lister
+- **The Lister colors source code and markup**: keywords, types, strings, numbers, comments,
+  preprocessor lines, tags and attributes have colors of their own in the text view (F3, the quick
+  view and the Lister window), for the 93 languages and file formats of Notepad++: C, C++, C#,
+  Java, Python, JavaScript, TypeScript, HTML (with embedded scripts and styles), XML, JSON, CSS,
+  PHP, SQL, shell and batch scripts, PowerShell, Perl, Ruby, Rust, Go, Swift, Visual Basic,
+  Pascal, Fortran, assembler, Makefile, CMake, INI and registry files, diff/patch, YAML, TOML,
+  LaTeX, Lua, R, Markdown and many more. Like Notepad++ it uses Lexilla, the lexer library of
+  Scintilla, with SciTE's keyword lists.
+- The language comes from the file name (extensions, and names like `Makefile`,
+  `CMakeLists.txt`, `.bashrc`), else from the first line (`#!/usr/bin/env python`,
+  `<?xml ...?>`). `.txt` and `.log` files stay plain text.
+- **Language menu** in the Lister window: Automatic, None (Plain Text), or any language from the
+  alphabetical submenus. The choice holds for the file shown; the next file chooses again. A
+  language chosen in the hex, binary or HTML view switches to the text view. The status bar shows
+  the language.
+- Colors for light and dark backgrounds; they follow the Lister's background color.
+- Option: Configuration > Options > Edit/View, Lister: "Highlight the syntax of source code and
+  markup" (on by default; a language chosen in the menu still applies when it is off).
+- Files of up to 4 million characters are highlighted; only the visible part of the text is
+  colored, so scrolling stays smooth. Larger files are shown as before.
+- Translations: texts added since 0.67.0 (line spacing, 8.3 names, plugin fields of the
+  Multi-Rename Tool, an unreachable link target) were shown in English in every language; they
+  are translated now.
+
 ## 1.0.1 (2026-12-16): cd to a file or a missing folder
 - **cd with the path of a file** (e.g. `cd C:\GitHub\Orthrus-FM\issues.txt`) gave an error,
   because the file was taken for an archive. Like Total Commander, cd now goes to the file's folder

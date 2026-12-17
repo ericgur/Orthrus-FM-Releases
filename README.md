@@ -222,7 +222,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
 - **Lister**: a window of its own with its own taskbar button and icon (on Windows also when the
   taskbar combines buttons), closed together with the main window; text (code pages, wrap, hex, binary) of files of any size, HTML and images, with
   search (whole words, regular expressions, hex), go to a position in percent and printing (with
-  its own printer fonts and margins, or only the selected text).
+  its own printer fonts and margins, or only the selected text). Source code and markup are
+  colored (syntax highlighting) for the 93 languages of Notepad++ (C, C++, C#, Java, Python,
+  JavaScript, HTML, XML, JSON, SQL, shell scripts, ...); the language comes from the file name or
+  its first line, and the Language menu chooses another one or none.
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows: in the
   Lister and the quick view, with printing, the next file in the same window, a Plugins menu and
   their preview pictures as thumbnails) and content (WDX) plugins through TC's plugin interface;
@@ -248,6 +251,30 @@ the changes of each version in [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+The Lister's syntax highlighting uses [Lexilla](https://www.scintilla.org/Lexilla.html) and the
+keyword lists of [SciTE](https://www.scintilla.org/SciTE.html), under this license:
+
+```
+Copyright 1998-2021 by Neil Hodgson <neilh@scintilla.org>
+
+All Rights Reserved
+
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose and without fee is hereby granted,
+provided that the above copyright notice appear in all copies and that
+both that copyright notice and this permission notice appear in
+supporting documentation.
+
+NEIL HODGSON DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS, IN NO EVENT SHALL NEIL HODGSON BE LIABLE FOR ANY
+SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE
+OR PERFORMANCE OF THIS SOFTWARE.
+```
 
 Total Commander is a trademark of Christian Ghisler. Orthrus-FM is an independent project and is
 not affiliated with or endorsed by Total Commander or its author.
