@@ -3,6 +3,34 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.2.1 (2026-12-18): attributes in the trash
+- **The trash panel shows attributes**: the entries of the trash's top level had empty
+  attribute columns (permissions on macOS and Linux, "rahs" on Windows); they now show those of
+  the trashed files and folders. Size, name and the deletion time are unchanged.
+
+## 1.2.0 (2026-12-17): macOS trash, network volumes, stable signature
+- **F8 on a network volume** (SMB, NFS, AFP or WebDAV shares on macOS; network drives and
+  `\\server\share` paths on Windows): these volumes have no trash. macOS refused with "unknown
+  error 3328"; now the confirmation says that the deletion is permanent ("This volume has no
+  trash: the deletion cannot be undone.") and F8 deletes, as Shift+F8, without a second question.
+  If a selection is partly on such a volume (search results), the question names how many
+  entries will be deleted permanently.
+- **The trash on macOS**: the drive list and Commands > Trash (`cm_OpenRecycled`) show it as a
+  panel, as on Windows and Linux: ~/.Trash and the trashes of the other mounted volumes. F5
+  copies out, F8 deletes for good, the column shows the deletion time, and Restore from Trash
+  (`om_RestoreFromTrash`) moves entries back where the Finder's Put Back would: the original
+  folder comes from the trash's .DS_Store file. Entries without one cannot be restored and say so.
+  Reading the trash needs Full Disk Access; without it the panel says so.
+- **Permissions after updates (macOS)**: the app is signed with a self-signed certificate instead
+  of ad-hoc, so every version has the same identity and macOS keeps Full Disk Access and the
+  folder permissions (Documents, Downloads, Music, ...) after an update. After updating from an
+  older version they are asked for once more. Builders: `bash tools/macos_codesign.sh setup` creates
+  the certificate on the build Mac; without it the install step signs ad-hoc as before.
+- **Command line options without a window**: `--help`, `--version`, `--export-settings`,
+  `--import-settings`, `--import-tc-settings` and command lines with errors no longer create a
+  GUI application, so on macOS no second, bouncing Dock icon appears (and stays) when the program
+  is run from a terminal.
+
 ## 1.1.0 (2026-12-17): syntax highlighting in the Lister
 - **The Lister colors source code and markup**: keywords, types, strings, numbers, comments,
   preprocessor lines, tags and attributes have colors of their own in the text view (F3, the quick

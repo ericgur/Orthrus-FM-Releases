@@ -24,9 +24,11 @@ platform has a **portable** package (unpack and run; nothing else to install) an
 First start of a download:
 
 - **Windows**: the program is not code-signed, so SmartScreen may warn: "More info" > "Run anyway".
-- **macOS**: the app is ad-hoc signed only (no Apple Developer ID, not notarized). Open it the
-  first time with Control-click > Open, or remove the quarantine flag:
-  `xattr -dr com.apple.quarantine /Applications/OrthrusFM.app`.
+- **macOS**: the app is signed with a self-signed certificate (no Apple Developer ID, not
+  notarized). Open it the first time with Control-click > Open, or remove the quarantine flag:
+  `xattr -dr com.apple.quarantine /Applications/OrthrusFM.app`. Since 1.2.0 every version has the
+  same signature, so the permissions you give (Full Disk Access, Documents, Downloads, ...) stay
+  after updates; give them once more after updating from a version before 1.2.0.
 - **Linux**: the portable build needs a C library (glibc) at least as new as the one of the
   build machine (Ubuntu 26.04 for the published packages). It brings Qt and its libraries but
   uses what every desktop has from the system (GLib, GTK, fontconfig, X11/Wayland, CUPS); the
@@ -60,7 +62,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   to go there, a separator for the subdirectories, beside the path to type one, a double click
   on it for the hotlist; Alt+F11 / Alt+F12 open it from the keyboard. The mouse's back and forward buttons walk the history of the panel
   under the mouse. The drive list includes network shares and removable media (on Linux also the
-  desktop's network places); a new installation's hotlist holds the home folder, Documents,
+  desktop's network places) and the trash; a new installation's hotlist holds the home folder, Documents,
   Downloads, Desktop and Pictures, and the hotlist checks the current folder's entry. A right
   click on the separator between the panels picks a split (20/80 ... 80/20) or shows the vertical
   button bar; the vertical button bar's own right-click menu offers the splits too.
@@ -78,7 +80,8 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   old all uppercase 8.3 names lowercase except the first letter (`TEST.TXT` as `Test.txt`), as TC.
 - **File operations**: F3 view (Lister), F4 edit, F5 copy, F6 move/rename, F7 new folder
   (`a|b` several, `<1-10>[C]` or `<[YMD] photos` from name templates, see the "±" button),
-  F8 delete (to the trash; Shift+F8 permanently), Shift+F6 rename in place, Ctrl+M Multi-Rename
+  F8 delete (to the trash; Shift+F8 permanently; on network volumes, which have no trash, F8 asks
+  to delete permanently), Shift+F6 rename in place, Ctrl+M Multi-Rename
   Tool, Alt+F5 pack (macOS: Control+Command+F5, since Command+F5 is VoiceOver), Alt+F9 unpack,
   Alt+F7 find files ("Feed to listbox" shows the results in the panel; F2, Ctrl+R or the back button
   return to the folder), Ctrl+F FTP/SFTP. In the Pack dialog the archive name follows the chosen
@@ -135,8 +138,13 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   iTerm2, Ghostty, WezTerm, kitty; GNOME Terminal, Konsole, Ptyxis, ...) or your own command line,
   in which `%P` stands for the folder.
 - **macOS privacy**: without Full Disk Access, macOS asks before Orthrus-FM opens Desktop,
-  Documents, Downloads and external volumes and keeps some folders closed; at the start Orthrus-FM
-  offers to open the System Settings page (Configuration > Full Disk Access does it any time).
+  Documents, Downloads and external volumes and keeps some folders closed (the trash too); at the
+  start Orthrus-FM offers to open the System Settings page (Configuration > Full Disk Access does
+  it any time).
+- **Trash**: Commands > Trash or the drive list shows the trash in a panel (Windows recycle bin,
+  Linux and macOS trash): F5 copies out, F8 deletes for good, Restore from Trash in the context
+  menu moves entries back (on macOS where the trash recorded the original folder, as the Finder's
+  Put Back).
 - **macOS keys**: by default TC's Ctrl is the Control key (⌃) and Alt the Command key (⌘), as on a
   PC keyboard and as VNC viewers send them, so no key needs Option; Options > Misc offers
   Command-based layouts instead (applies at the next start).
