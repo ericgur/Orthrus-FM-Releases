@@ -245,7 +245,10 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Commander's settings. Buttons and user commands can pass TC's parameters to commands, e.g.
   `cm_Copy /O1V T="d:\backup\" G` (copy without the dialog), `cm_Edit /T N="report.docx" G`
   (a new file from the Templates folder), `cm_MkDir /N="a|b|c" G`,
-  `cm_MkDir /N="<[Y]-[M]-[D]" G` (a folder named after today's date).
+  `cm_MkDir /N="<[Y]-[M]-[D]" G` (a folder named after today's date). Placeholders such as `%P%N`
+  work in the Parameters field and behind the program in the Command field. On macOS a button can
+  start an application bundle (`.app`) with parameters (it runs `open -n <app> --args ...`), and
+  its browse buttons offer to pick an application or a file inside one (program or icon).
 - **Platform integration**: Explorer's context menu, network shares and drive labels on Windows;
   Control Panel, Printers and Network as panel folders (Commands > Control Panel, Printers,
   Network, or `\\` and the drive list), where Enter runs an item or opens a computer's shares;

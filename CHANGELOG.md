@@ -3,6 +3,28 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.2.3 (2026-12-21): macOS buttons for applications
+- **Placeholders in the Command field**: parameters written behind the program in a button's,
+  user command's or Start menu item's Command field (`script.sh %P%N %T`) are now replaced like
+  those of the Parameters field; before, the program received "%P" and "%N" as they were (all
+  platforms).
+- **Application bundles get their parameters (macOS)**: a button whose program is an `.app` bundle
+  ignored its parameters. With parameters it now starts the application with
+  `open -n <app> --args <parameters>`, so they also arrive when the application is already open
+  (which would not see them otherwise); files dropped onto such a button are opened as its
+  documents. Without parameters the application is opened (or brought to the front) as before.
+- **Browse into bundles (macOS)**: the "..." buttons of the Command and Icon file fields open a
+  menu. "Choose Application..." / "Choose Icon File..." pick an application bundle as a whole (the
+  icon file type filter now includes `.app`, which was hidden before); "Choose File Inside
+  Application..." / "Choose Icon Inside Application..." show bundles as folders, so a double-click
+  enters them to pick the program in `Contents/MacOS` or an `.icns` icon in `Contents/Resources`
+  (the icon browser starts there for an application's command).
+- **Icons of applications (macOS)**: choosing an application bundle, or a program inside one, fills
+  the Icon file field with the bundle (unless it holds an icon of your own), and a program inside a
+  bundle shows the application's icon on its button when no icon is set.
+- **Options icon (macOS)**: the Options button (cm_Config) shows the cog wheel of the system's
+  settings.
+
 ## 1.2.2 (2026-12-21): security review of the inputs
 A review of everything that reaches the program from outside: archives, FTP/SFTP servers, the
 update check, file names passed to commands, the command line and the helper with administrator
