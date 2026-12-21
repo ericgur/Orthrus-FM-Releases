@@ -3,6 +3,35 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.2.2 (2026-12-21): security review of the inputs
+A review of everything that reaches the program from outside: archives, FTP/SFTP servers, the
+update check, file names passed to commands, the command line and the helper with administrator
+rights. Fixed:
+- **Archives with symbolic links (macOS, Linux)**: links are now created after all other entries
+  of an archive, and no entry is written through a link that the same unpack job created. Before,
+  a link "lnk -> ~/.ssh" in one archive and "lnk/authorized_keys" in the next archive of one Alt+F9
+  could write outside the target folder (also "Lnk" beside "lnk/file" on a case-insensitive
+  volume). Such entries are reported as errors.
+- **Hostile FTP/SFTP servers**: listed names such as "../../x" (or "..\x" on Windows) no longer
+  appear in the panel, so downloading a folder cannot write outside the target.
+- **SFTP host keys**: connections opened by typing a URL (`cd sftp://host`) instead of through the
+  connection dialog did not check the server's key at all; they now use the same `known_hosts` file
+  (new hosts are remembered, changed keys refused).
+- **Helper with administrator rights**: it accepts only the program that started it (checked
+  through the connection's process id), not any program of the user that read its session file
+  while the password prompt was open; the session token is compared in constant time.
+- **File names in commands**: user commands, buttons and the Start menu put names in quotes when
+  `cmd.exe` would read them as commands or separators (`Tom&Jerry.txt` used to start "Jerry.txt"
+  when the command was a batch file). On macOS and Linux a double quote in a name no longer ends
+  the argument (a file named `x" -c "cmd` reached the program as several arguments), and
+  Ctrl+Enter / Ctrl+P put names like `$(cmd)` into the command line in single quotes, so the shell
+  does not run them.
+- **Update check**: the release's version may only be a plain version (it names a folder that is
+  emptied before the download) and packages are downloaded only over https. The Windows update
+  also works when the temporary folder's path contains an apostrophe.
+- Tests: the FTP active-mode test picks ports Windows has not reserved (Hyper-V and WSL reserve
+  ranges where binding fails), so it no longer fails now and then.
+
 ## 1.2.1 (2026-12-18): attributes in the trash
 - **The trash panel shows attributes**: the entries of the trash's top level had empty
   attribute columns (permissions on macOS and Linux, "rahs" on Windows); they now show those of
