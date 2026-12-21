@@ -3,6 +3,37 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.3.0 (2026-12-22): the standard macOS keys
+- **macOS key scheme**: a new choice in Options > Misc > Mac keyboard, "macOS standard", and the
+  default of new installations on macOS. Command (⌘) takes Total Commander's Ctrl keys, so ⌘C,
+  ⌘X, ⌘V, ⌘A, ⌘T, ⌘W, ⌘R, ⌘D (hotlist) and ⌘U work as Mac users expect; TC's Alt keys are on
+  Option (⌥): ⌥F7, ⌥←, ⌥Enter...
+- **The Finder's and Safari's keys** win where they mean something else than TC's key, which then
+  stays on the Control key: ⌘↑ parent folder, ⌘↓ / ⌘O open, ⌘⇧↓ open the folder in a new tab
+  (TC's Ctrl+Up), ⌘⇧[ / ⌘⇧] previous / next tab, ⌘F search (FTP Connect moves to ⌘K, the
+  Finder's "Connect to Server"), ⌘⌫ move to the trash, ⌘⌥⌫ delete immediately, ⌘⇧N new folder,
+  ⌘I properties, ⌘Y view in the Lister (Quick Look), ⌘⇧P quick view panel, ⌘M minimize, ⌘Q quit,
+  ⌘⇧. hidden files, ⌘⇧G edit the path ("Go to Folder"), ⌘⌥C copy the full names, ⌘⌥V move the
+  files on the clipboard here, ⌘P print, ⌘1 / ⌘2 / ⌘3 thumbnails / detailed / brief view,
+  ⌘⇧H / ⌘⇧D / ⌘⇧O home, desktop, documents. ⌘Z is left free.
+- **TC's Ctrl keys also on Control (⌃)**: ⌃C, ⌃Q (quick view), ⌃M (multi-rename), ⌃P (path to
+  the command line), ⌃Tab (next tab), ⌃Z (comment)..., where they sit on a PC keyboard. Keys macOS
+  keeps for itself are never used (⌘Tab, ⌘Space, ⌃Space, ⌃ arrows, ⌘⇧3/4/5, ⌘H, ⌘⇧Q, ⌃F1-⌃F8);
+  TC keys that would land there keep their other key (⌘← / ⌘→ for Ctrl+Left/Right).
+- **Text fields** (command line, path, quick search, dialogs): the Control key keeps the Mac's text
+  keys there (⌃A, ⌃E, ⌃B, ⌃F, ⌃D, ⌃H, ⌃K, ⌃Y, ⌃T) and ⌘⌫ deletes to the start of the line, never
+  files; TC's command-line keys are on Command (⌘E previous command, ⌘Y clear, ⌘K delete to the
+  end).
+- **Lister and Compare**: ⌘W closes, ⌘G / ⌘⇧G find next / previous (all Mac keyboard layouts).
+- **Quick search by typing letters**, as in the Finder, is the default of new installations on
+  macOS.
+- Existing installations keep their keys (the PC layout unless another one was chosen) and their
+  quick search mode; the scheme is one choice away in Options > Misc.
+- New commands on all platforms: om_PasteMove ("Move Here": the files on the clipboard are moved,
+  also when they were copied), om_OpenHome and om_OpenDocuments (Commands menu).
+- Configuration > Options > Misc > Redefine hotkeys shows the keys of the platform as defaults
+  (before, TC's Alt keys were shown as Alt there, also where a Mac keyboard layout moved them).
+
 ## 1.2.3 (2026-12-21): macOS buttons for applications
 - **Placeholders in the Command field**: parameters written behind the program in a button's,
   user command's or Start menu item's Command field (`script.sh %P%N %T`) are now replaced like

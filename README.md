@@ -145,9 +145,15 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   Linux and macOS trash): F5 copies out, F8 deletes for good, Restore from Trash in the context
   menu moves entries back (on macOS where the trash recorded the original folder, as the Finder's
   Put Back).
-- **macOS keys**: by default TC's Ctrl is the Control key (⌃) and Alt the Command key (⌘), as on a
-  PC keyboard and as VNC viewers send them, so no key needs Option; Options > Misc offers
-  Command-based layouts instead (applies at the next start).
+- **macOS keys**: the standard Mac keys work: ⌘C / ⌘X / ⌘V copy, cut and paste files, ⌘T / ⌘W
+  open and close tabs, ⌘⇧[ / ⌘⇧] switch tabs, ⌘↑ goes to the parent folder, ⌘↓ or ⌘O opens,
+  ⌘F searches, ⌘⌫ moves to the trash, ⌘⇧N makes a folder, ⌘I shows properties, ⌘Y views the
+  file, ⌘1 / ⌘2 / ⌘3 switch the view, ⌘⇧. shows hidden files, ⌘⇧G edits the path, ⌘K connects
+  to a server. Total Commander's other Ctrl keys are on Command too, and all of them also on
+  Control (⌃), where they sit on a PC keyboard; its Alt keys are on Option (⌥F7 searches). Quick
+  search: just type a name. Options > Misc > Mac keyboard offers TC-only layouts instead (Ctrl on
+  Control and Alt on Command, as on a PC keyboard, and others; applies at the next start);
+  installations from before 1.3.0 keep the PC layout until changed there.
 - **Look**: Configuration > Options > Colors chooses light, dark or the system's mode. Orthrus-FM
   has its own look, the same on every platform, with flat, rounded controls ("Rounded corners" sets the radius; 0 = Qt's Fusion
   style); "Separate colors for dark mode" keeps a second set of colors that applies whenever
