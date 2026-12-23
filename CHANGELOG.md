@@ -3,6 +3,18 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.4.0 (2026-12-23): archives in the background queue
+- **F2 Queue for archives**: the Pack dialog (Alt+F5, F5 into an archive) and the Unpack dialog
+  (Alt+F9, F5 out of an archive) have the "F2 Queue" button of the copy dialog. It hands the job to
+  the background transfer manager, which runs it after the transfers already waiting there, with its
+  pause and speed limit. The packer options (test after packing, date of the newest file, keep
+  damaged files) apply there too, and the panels are read again when the job has ended.
+- **Queued copies take the comments along** (descript.ion), as copies in the foreground do.
+- **Copied text reaches other Macs (macOS)**: file names and paths (and any other plain text)
+  copied in Orthrus-FM are now written to the clipboard at once. Before, the clipboard held only a
+  promise to deliver the text on request, which local programs could paste, but Screen Sharing and
+  Apple Remote Desktop did not carry to the other Mac.
+
 ## 1.3.0 (2026-12-22): the standard macOS keys
 - **macOS key scheme**: a new choice in Options > Misc > Mac keyboard, "macOS standard", and the
   default of new installations on macOS. Command (⌘) takes Total Commander's Ctrl keys, so ⌘C,

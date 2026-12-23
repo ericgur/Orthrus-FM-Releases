@@ -205,7 +205,7 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   files, colors by file type, extensions in their own column or directly after the name (the Ext column then still sorts); folder
   tabs with locking; directory tree; quick view; breadcrumbs, history and hotlist; directory sizes
   on Space or automatically for all shown subdirectories (Options > Operation).
-- **Files**: copy/move/delete in the background with queue and speed limit, overwrite and
+- **Files**: copy/move/delete/pack/unpack in the background with queue and speed limit, overwrite and
   confirmation dialogs, trash, clipboard and drag and drop with other programs, link creation,
   attributes, owners (macOS, Linux) and timestamps (also in parts), checksums (CRC32, MD5, SHA1/2/3, BLAKE3; checked from
   files, the clipboard or names), split/combine, encode/decode (MIME, UUE, XXE, BinHex, yEnc), file
