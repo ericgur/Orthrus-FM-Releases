@@ -3,6 +3,33 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.5.0 (2026-12-23): retry, parent directory or abort
+- **A dialog for network drives that do not respond**: after the 5 seconds a dialog says that the
+  directory cannot be reached and offers **Retry** (waits another 5 seconds), **Parent Directory**
+  (not available at the top of a drive) and **Abort** (also Esc). After Abort the panel stays where
+  it is; if it shows the drive that does not respond, it goes to the root directory of the system
+  drive, as 1.4.1 did without asking. The dialog also comes for `cd`, typed paths, tabs and directories
+  of the last session, and paths given at the start of the program. With both panels on the drive,
+  each is asked about in turn.
+- **Translations**: French, Spanish and Simplified Chinese now use one word for "directory" and
+  "parent directory" everywhere.
+
+## 1.4.1 (2026-12-23): network drives that do not respond
+- **A network drive that stops responding no longer blocks the program.** A panel that shows it
+  waits 5 seconds, then goes to the root directory of the system drive (`C:\`, or `/` on macOS and
+  Linux) with a message. Opening such a drive from another directory gives the message after
+  5 seconds and the panel stays where it is. Large directories of slow drives that do respond are
+  still listed completely, however long that takes.
+- The start of the program, the drive buttons and the drive menu do not wait for such drives
+  either: tabs and directories of the last session on them are checked in the background. The
+  drives stay in the list, so choosing one tries again.
+- Network drives have the system's network drive icon on Windows too, as on macOS and Linux
+  (reading a drive's own icon could block).
+- **F2 Queue after drag and drop**: the button in the copy/move dialog of a drop was ignored and
+  the job ran in the foreground; it now goes to the background transfer manager.
+- **F2 Queue for local copies next to a server**: also ignored when the other panel showed a server
+  and a local target directory was typed.
+
 ## 1.4.0 (2026-12-23): archives in the background queue
 - **F2 Queue for archives**: the Pack dialog (Alt+F5, F5 into an archive) and the Unpack dialog
   (Alt+F9, F5 out of an archive) have the "F2 Queue" button of the copy dialog. It hands the job to
