@@ -3,6 +3,25 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.7.0 (2026-12-25): HTML files look as in a browser
+- **The Lister and the quick view show HTML files as a browser does**: with their style sheets,
+  colors, fonts, columns, floating and hidden parts, background pictures, inline drawings (SVG) and forms.
+  Pages in Hebrew and Arabic run from right to left, tables and mixed text included. Before, only simple
+  formatting was shown, in the colors and the fixed width font of the Lister. Pages keep their
+  own colors (black on white unless they say otherwise) in the dark mode, too.
+- **Style sheets and pictures on the web are loaded only if you want it**: looking at a file does not
+  tell any server about it. When a page uses them, a bar above it names the servers and has a
+  **Load** button. **Options > Edit/View** can load them without asking (off by default). Files on the
+  local disk (as saved by "Save page as, complete") are used right away.
+- The character set a page names (e.g. `windows-1255`) is recognized. Text is selected letter by letter,
+  links to local files open in the same Lister, links to a place in the page scroll, Tab and Enter
+  follow links, and the zoom scales pictures as well.
+- Printing uses the page's own layout and its rules for paper, and does not cut lines at the end of
+  a sheet.
+- Scripts never run, so a page that builds its contents with JavaScript stays incomplete. Fonts from
+  the web, videos and animations are not shown. A page that would take longer than 10 seconds to be laid
+  out is shown as plain text.
+
 ## 1.6.0 (2026-12-25): rendered Markdown and colored CSV columns in the Lister
 - **Markdown files open rendered** in the Lister and the quick view, as in the preview of VS Code:
   headings, lists and task lists, tables, quotes, GitHub's alerts and footnotes, pictures, and code
