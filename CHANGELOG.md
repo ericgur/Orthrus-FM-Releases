@@ -3,6 +3,19 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.5.1 (2026-12-25): copies and updates with a dead network drive
+- **A running copy no longer hangs when its network drive dies.** The progress window and the
+  background transfer manager say after about 6 seconds that the drive is not responding, and the
+  copy goes on when the drive is back. **Cancel** ends it within a few seconds, also while the
+  drive is gone; before, neither the operation nor the program could be ended. The same holds for
+  moving, deleting, packing and unpacking.
+- **Updates on Windows no longer wait for mapped network drives that are not connected.** With such
+  a drive, PowerShell needs about 20 seconds to start: the installer does not wait any more for its
+  command that adds the Microsoft Defender exclusion, and the portable version unpacks an update
+  itself.
+- **The program closes at once with a dead network drive**; an update waits for that, too. Directory
+  trees that are not shown no longer read the drives, at the start either.
+
 ## 1.5.0 (2026-12-23): retry, parent directory or abort
 - **A dialog for network drives that do not respond**: after the 5 seconds a dialog says that the
   directory cannot be reached and offers **Retry** (waits another 5 seconds), **Parent Directory**
