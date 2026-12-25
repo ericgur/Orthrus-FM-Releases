@@ -3,6 +3,27 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.8.0 (2026-12-25): several connections for FTP and SFTP transfers
+- **Large files are downloaded in several parts at the same time, and several files are transferred
+  at the same time**, downloads as well as uploads, without asking. Servers that limit the speed of each
+  connection become several times faster. This holds for copying, moving, download lists, background
+  transfers and synchronizing directories. The progress window shows how many connections are in use, and a
+  speed limit applies to all of them together.
+- **At most 8 connections**, to one server and to all servers together. If a server accepts
+  fewer, the program notices, keeps its number in the saved connection and does not try more again.
+  **Connection Details** has the new field **Maximum connections**: 1 turns the
+  parallel transfers of a server off, "automatic" finds the number out again. A panel or an operation that
+  has no connection yet always gets one, and transfers with several give one back for it.
+- **A single large file is uploaded in parts (from 32 MB) if the server can do it.** This is tried
+  out once per server with a small file (`.orthrus-test-...`, deleted at once). Many FTP servers lock
+  a file while it is written: there a single file goes over one connection as before, and only
+  several files go at the same time.
+- A download has the name `<name>.orthrus-part` until it is complete, so an unfinished file
+  is not mistaken for a complete one, and an existing file is only replaced by a complete one. After a
+  cancelled download the part from the beginning is kept under the real name, for **Resume**
+  (unless it was to replace an existing file).
+- Synchronizing asks an FTP server for the times of uploaded files once per directory, not once per file.
+
 ## 1.7.0 (2026-12-25): HTML files look as in a browser
 - **The Lister and the quick view show HTML files as a browser does**: with their style sheets,
   colors, fonts, columns, floating and hidden parts, background pictures, inline drawings (SVG) and forms.

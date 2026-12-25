@@ -223,7 +223,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   (Ctrl+B, Ctrl+Shift+B) works inside archives too.
 - **FTP, FTPS and SFTP** with saved connections in folders (passwords optionally encrypted with a
   master password), firewalls and proxies, commands after connecting, keep-alive, custom server
-  types, retries, background transfers with auto-resume, a log file and download lists.
+  types, retries, background transfers with auto-resume, a log file and download lists. Large
+  files (in parts) and several files are transferred over up to 8 connections at the same time; if a
+  server accepts fewer, the number is found out and kept in the connection details.
 - **Multi-Rename Tool** laid out like Total Commander's, with placeholders, counters, search and
   replace, regular expressions, undo and saved settings; it opens with the values it had when it
   was last closed, and Alt+letter inserts the placeholders of its buttons (Alt+N `[N]`, Alt+C
