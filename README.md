@@ -239,7 +239,9 @@ Orthrus-FM works like Total Commander: two file panels side by side, the active 
   its own printer fonts and margins, or only the selected text). Source code and markup are
   colored (syntax highlighting) for the 93 languages of Notepad++ (C, C++, C#, Java, Python,
   JavaScript, HTML, XML, JSON, SQL, shell scripts, ...); the language comes from the file name or
-  its first line, and the Language menu chooses another one or none.
+  its first line, and the Language menu chooses another one or none. CSV files show each column in
+  its own color. Markdown files open rendered (key M; 1 or 7 show the source), with pictures from
+  the local disk, highlighted code and links that can be followed; Options > Edit/View turns both off.
 - **Total Commander plugins**: packer (WCX), file system (WFX), Lister (WLX, Windows: in the
   Lister and the quick view, with printing, the next file in the same window, a Plugins menu and
   their preview pictures as thumbnails) and content (WDX) plugins through TC's plugin interface;
@@ -268,6 +270,9 @@ the changes of each version in [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+The Lister reads Markdown with [MD4C](https://github.com/mity/md4c), Copyright (c) 2016-2026 Martin
+Mitáš, under the MIT license as well.
 
 The Lister's syntax highlighting uses [Lexilla](https://www.scintilla.org/Lexilla.html) and the
 keyword lists of [SciTE](https://www.scintilla.org/SciTE.html), under this license:

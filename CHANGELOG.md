@@ -3,6 +3,21 @@
 What each version of Orthrus-FM brought, newest first. Not every version is released on its own: the
 notes of a [release](https://github.com/ericgur/Orthrus-FM-Releases/releases) list all versions since the previous release.
 
+## 1.6.0 (2026-12-25): rendered Markdown and colored CSV columns in the Lister
+- **Markdown files open rendered** in the Lister and the quick view, as in the preview of VS Code:
+  headings, lists and task lists, tables, quotes, GitHub's alerts and footnotes, pictures, and code
+  blocks with syntax highlighting, in light and dark colors. HTML in the text works as well. **M** (Options >
+  Markdown) switches any text to this mode, **1** or **7** show the source. Links to headings
+  scroll, links to local files open them in the same Lister, web links open the browser. Search, copy, zoom
+  and printing work as in the other modes. Pictures are read from the local disk only: a picture on
+  the web is shown as a link with its description. Files over 1 MB open as text. Math formulas and
+  diagrams (Mermaid) are not drawn.
+- **Every column of a CSV file has its own color**, as the VS Code extension Rainbow CSV shows
+  them (`.csv`, `.tsv`, `.psv`). The separator (comma, semicolon, tab or `|`) is found
+  automatically, also from Excel's `sep=;` line; quoted fields may hold separators and line breaks. Files of any
+  size are colored. Language > CSV colors other files, None turns the colors off.
+- Both are on by default; **Options > Edit/View** has a switch for each.
+
 ## 1.5.1 (2026-12-25): copies and updates with a dead network drive
 - **A running copy no longer hangs when its network drive dies.** The progress window and the
   background transfer manager say after about 6 seconds that the drive is not responding, and the
